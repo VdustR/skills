@@ -179,6 +179,10 @@ Capture a still screenshot or a demo video: a screenshot of a running interface,
 
 Review recent agent work to discover workflow, instruction, and skill improvements.
 
+### vp-review-refiner
+
+Turn firsthand notes into natural, copy-ready consumer reviews while preserving the writer's voice and practical details.
+
 ### vp-session-management
 
 Classify independent tasks and subtasks, coordinate delivery and responsibility transfers, and manage authorized session names and groups. Harness failures do not block the underlying task.
