@@ -1,0 +1,4 @@
+interface:
+  display_name: "VP Stretch Goals"
+  short_description: "Find a testable path to a substantially better outcome"
+  default_prompt: "Use $vp-stretch-goals to challenge a limiting assumption, preserve the outcomes that matter, and identify the evidence that would justify pursuing a substantially different approach."

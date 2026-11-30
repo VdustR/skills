@@ -208,6 +208,10 @@ Select compatible stacks for new projects, full-system refactors, rewrites, and 
 
 Build, submit, merge, and repair stacks of dependent pull requests, merge requests, or branches. Native automation on GitHub, manual Git rebase on any other host.
 
+### vp-stretch-goals
+
+Challenge a limiting assumption and identify the evidence needed to pursue a substantially better outcome.
+
 ### vp-svg-art
 
 Create, reconstruct, adapt, edit, and review genuine editable SVG logos,
