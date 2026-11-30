@@ -136,6 +136,12 @@ compare viable approaches against the goal and constraints, including keeping
 the current design when viable. Explain the trade-offs and recommend an option;
 do not invent numerical scores or requirements to justify a preference.
 
+When the user invites a fundamentally different approach and the candidates
+share a changeable assumption, use
+[vp-stretch-goals](https://github.com/VdustR/skills/tree/main/skills/vp-stretch-goals)
+to challenge it. Bring the alternative or feasibility bound back into the
+original comparison and complete the requested decision.
+
 Resolve decisions that block correctness before implementation. A missing retry,
 cancellation, consistency, or ownership guarantee remains an explicit unknown,
 not a feature supplied by the model. A design request grants no authority to
@@ -178,5 +184,5 @@ this synthesis; they do not impose a universal notation or mandatory workshop.
   when architecture decisions require choosing a technology stack.
 - [`vp-css-best-practices`](https://github.com/VdustR/skills/tree/main/skills/vp-css-best-practices)
   when web CSS implements content, sizing, disclosure, and scroll decisions.
-- [`vp-typescript-best-practices`](https://github.com/VdustR/skills/tree/main/skills/vp-typescript-best-practices)
-  when valid-state modeling needs TypeScript implementation or compiler checks.
+- [`vp-stretch-goals`](https://github.com/VdustR/skills/tree/main/skills/vp-stretch-goals)
+  when a design comparison needs an alternative that challenges a shared assumption.
