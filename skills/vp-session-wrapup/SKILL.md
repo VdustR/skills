@@ -107,6 +107,21 @@ for other work. An AUTO Flow offer or acceptance never bypasses a risk gate.
 
 ### Closeout decision
 
+Before reporting BYE readiness, completed closeout, or that a session can be
+archived, check for live background work in that session. Reconcile the
+host's current background tasks or terminals, where available, with the jobs
+the session launched. Check surviving children, listeners, or managed jobs
+when a launcher exited or its handle disappeared. Use the owning tool and
+target-specific runtime evidence when the host has no task list.
+
+During authorized cleanup, stop each finished task's session-only background
+work and read back its terminal state and any known child or listener. Refresh
+the inventory after the last cleanup or verification command that could start
+work. A known leftover blocks closeout. If a relevant job's state or ownership
+cannot be established, report readiness as unverified. Preserve shared work
+and authorized ongoing services with a verified owner and continued purpose.
+For a readiness question alone, report what still needs stopping.
+
 Use the first applicable state below after completing safe, authorized work.
 Report any additional blockers alongside it; the primary state must not hide
 them. Risk means a concrete unresolved risk relevant to closing this session,
