@@ -29,7 +29,7 @@ than trusting the bot summary. Read only the relevant reference:
 - `references/repo-conventions.md`
 - `references/context7-integration.md`
 - `references/confidence-index.md`
-- `references/deps-bot-handling.md`
+- [Dependency-bot PRs](references/deps-bot-handling.md), including Vite+ toolchain alignment.
 
 ## Related skills
 
