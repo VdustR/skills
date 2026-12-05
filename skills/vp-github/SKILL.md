@@ -80,7 +80,8 @@ For a local image or video bound for an issue, pull request, or comment, use the
 repeatable `--attach` flag on `gh issue create`, `gh issue edit`,
 `gh issue comment`, `gh pr create`, `gh pr edit`, or `gh pr comment`. Read
 `references/attachments.md` for version, permissions, partial-failure, body
-rewrite, and fallback behavior. Do not reconstruct the upload request when the
+rewrite, and fallback behavior. The body rewrite covers Markdown image syntax
+only; HTML `<img src="./...">` references need a manual fix afterward. Do not reconstruct the upload request when the
 supported CLI path is available.
 
 ## Verify before claiming a limit
