@@ -40,14 +40,14 @@ follow `#` in the flag value; video has no alt text.
 
 Only Markdown image syntax is rewritten. An HTML reference such as
 `<img src="./out/login.png" width="320">`, used to size or place images side by
-side, keeps its relative `src` and renders broken, and the file is appended
+side, keeps its relative `src`, which does not resolve on GitHub, and the file is appended
 again as `![login](https://github.com/user-attachments/assets/<uuid>)` at the
 end of the body. Observed with GitHub CLI v2.106.0 on `gh pr create`. To repair
 it, read the body back with `gh pr view <n> --json body --jq .body`, replace
 each relative `src` with the matching appended asset URL, delete the appended
 duplicates, and write the result with `gh pr edit <n> --body-file <file>`.
-Alternatively, upload first, for example through the standalone fallback below,
-and put the returned asset URL in the `<img>` directly.
+Alternatively, upload first and put the returned asset URL in the `<img>`
+directly.
 
 Supported commands are `gh issue create`, `gh issue edit`, `gh issue comment`,
 `gh pr create`, `gh pr edit`, and `gh pr comment`. Uploads use the OAuth token
