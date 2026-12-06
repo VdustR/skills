@@ -4,41 +4,43 @@ Reusable Agent Skills by [VdustR](https://github.com/VdustR).
 
 ## Installation
 
+If Bun is unavailable, replace `bun x --bun` with `npx -y` and keep the package version and arguments.
+
 Preview available skills:
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --list
+bun x --bun skills@1.5.3 add VdustR/skills --list
 ```
 
 Install all skills globally for all supported agents:
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent '*' -y
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent '*' -y
 ```
 
 Install all skills globally for Codex:
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent codex
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent codex
 ```
 
 Install all skills globally for Claude Code:
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent claude-code
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent claude-code
 ```
 
 Install all skills globally for Antigravity:
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent antigravity
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent antigravity
 ```
 
 Install selected skills:
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --skill vp-cspell --skill vp-git -g --agent codex
-npx -y skills@1.5.3 add VdustR/skills --skill vp-cspell --skill vp-git -g --agent claude-code
+bun x --bun skills@1.5.3 add VdustR/skills --skill vp-cspell --skill vp-git -g --agent codex
+bun x --bun skills@1.5.3 add VdustR/skills --skill vp-cspell --skill vp-git -g --agent claude-code
 ```
 
 Install to the current project instead of globally by omitting `-g`.
@@ -47,14 +49,14 @@ When upgrading from a release that provided the superseded Git skills, remove
 them explicitly before installing `vp-git`:
 
 ```bash
-npx -y skills@1.5.3 remove vp-git-cleanup vp-gitignore-builder vp-stacked-pr-rebase -g -y
+bun x --bun skills@1.5.3 remove vp-git-cleanup vp-gitignore-builder vp-stacked-pr-rebase -g -y
 ```
 
 When upgrading from `vp-chrome-profiles`, remove it explicitly before installing
 `vp-agent-browser-session`:
 
 ```bash
-npx -y skills@1.5.3 remove vp-chrome-profiles -g -y
+bun x --bun skills@1.5.3 remove vp-chrome-profiles -g -y
 ```
 
 Stacked-change guidance moved out of `vp-git` into `vp-stacked-pr`. Install both
@@ -65,8 +67,8 @@ in `vp-clear-writing`. Replace `$vp-tldr` calls and instruction-file references
 with `$vp-clear-writing`, then remove the superseded installation explicitly:
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --skill vp-clear-writing -g --agent '*' -y
-npx -y skills@1.5.3 remove vp-tldr -g -y
+bun x --bun skills@1.5.3 add VdustR/skills --skill vp-clear-writing -g --agent '*' -y
+bun x --bun skills@1.5.3 remove vp-tldr -g -y
 ```
 
 Installing `vp-clear-writing` does not make it an always-on writing policy;
@@ -198,7 +200,7 @@ Summarize a session before archiving it and clear leftover files, processes, and
 
 ### vp-skills
 
-Manage agent skills using the `npx skills` CLI.
+Manage agent skills using the pinned `skills` CLI with Bun or Node.js.
 
 ### vp-stack-selection
 
@@ -233,7 +235,7 @@ Implement and review TypeScript, verify runtime and API contracts, diagnose cost
 
 Skills live under `skills/vp-<skill-name>/` and each skill must include `SKILL.md` with valid `name` and `description` frontmatter.
 
-Use the pinned `npx skills@1.5.3` CLI for installation and management. Agent-specific plugin adapters, if needed, should live outside this repository or be generated from these canonical skill sources.
+Use the pinned `skills@1.5.3` CLI for installation and management. Agent-specific plugin adapters, if needed, should live outside this repository or be generated from these canonical skill sources.
 
 Install locked development tooling:
 

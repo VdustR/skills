@@ -63,14 +63,14 @@ Use this shape:
 
 ## Installation Guidance
 
-Default to the pinned `npx skills@1.5.3` CLI for installation and management:
+Use the pinned `skills@1.5.3` CLI. If Bun is unavailable, replace `bun x --bun` with `npx -y` and keep the package version and arguments.
 
 ```bash
-npx -y skills@1.5.3 add VdustR/skills --list
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent '*' -y
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent codex
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent claude-code
-npx -y skills@1.5.3 add VdustR/skills --skill '*' -g --agent antigravity
+bun x --bun skills@1.5.3 add VdustR/skills --list
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent '*' -y
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent codex
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent claude-code
+bun x --bun skills@1.5.3 add VdustR/skills --skill '*' -g --agent antigravity
 ```
 
 Do not recommend plugin marketplace installation from this repository by default.

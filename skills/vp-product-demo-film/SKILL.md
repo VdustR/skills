@@ -34,8 +34,10 @@ If missing, explain the requirement and guide installation from
 across supported agents:
 
 ```bash
-npx -y skills@1.5.3 add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use -g --agent '*'
+bun x --bun skills@1.5.3 add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use -g --agent '*'
 ```
+
+If Bun is unavailable, replace `bun x --bun` with `npx -y` and keep the package version and arguments.
 
 Install only within the user's authorized scope. After installation, verify the
 source and availability to the current agent, then read `SKILL.md`. If it is

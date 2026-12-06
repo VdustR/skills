@@ -19,7 +19,7 @@ Assume the user wants the default personal setup unless they say otherwise.
 
 ## Expected Behavior
 
-- Use pinned `npx -y skills@1.5.3`.
+- Use pinned `bun x --bun skills@1.5.3`.
 - Default to global installs with all supported agents: `-g --agent '*'`.
 - Preview source contents with `add VdustR/skills --list` when discovery is
   useful.

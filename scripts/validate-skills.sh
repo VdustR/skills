@@ -114,9 +114,9 @@ if ! cmp -s "$readme_order" "$readme_skills"; then
   exit 1
 fi
 
-if grep -RInE 'npx -y skills( |$)' README.md AGENTS.md scripts .github skills > "$unpinned_commands"; then
+if grep -RInE '(npx -y|bun x --bun) skills( |$)' README.md AGENTS.md scripts .github skills > "$unpinned_commands"; then
   cat "$unpinned_commands" >&2
-  fail "found unpinned npx skills command; use npx -y skills@${SKILLS_CLI_VERSION}"
+  fail "found unpinned skills command; specify skills@${SKILLS_CLI_VERSION}"
 fi
 
 while IFS= read -r skill_dir; do

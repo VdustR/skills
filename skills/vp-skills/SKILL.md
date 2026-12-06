@@ -1,7 +1,7 @@
 ---
 name: vp-skills
 description: >-
-  Manage agent skills with the npx skills CLI: discover, inspect, install,
+  Manage agent skills with the skills CLI: discover, inspect, install,
   update, remove, verify, or repair skill installations. Boundary: not for
   authoring skill content.
 ---
@@ -11,6 +11,8 @@ description: >-
 Use the known-good `skills@1.5.3` CLI by default, including outside this
 repository. Use another or latest version only for an explicitly requested
 compatibility check. Inspect the selected version's current help before acting.
+
+Run `bun x --bun skills@1.5.3 <command>` by default. If Bun is unavailable, replace `bun x --bun` with `npx -y` and keep the package version and arguments. Honor an explicitly requested runner.
 
 ## Defaults
 

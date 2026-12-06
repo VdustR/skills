@@ -136,7 +136,7 @@ sizing, clipping, full-content disclosure, and scroll ownership. Run
 and installed browsers:
 
 ```sh
-node scripts/probe-css.cjs <playwright-package-directory> <output-directory> chromium,firefox,webkit
+./scripts/probe-css.cjs <playwright-package-directory> <output-directory> chromium,firefox,webkit
 ```
 
 Run that command from this skill's directory. It creates a JSON report and
