@@ -64,12 +64,14 @@ Every path has dependencies, and a missing one fails late, after a long render.
 Confirm what the chosen path needs is present and working first, and install or
 ask about anything missing before starting.
 
+The bundled JavaScript helpers use Bun when available and Node.js otherwise.
+
 | Path | Depends on |
 |---|---|
-| Still of a web UI | Supported lossless original export in the authorized session, or Node and Playwright with a browser binary. No ffmpeg. A display too, but only when the capture needs an interactive login |
+| Still of a web UI | Supported lossless original export in the authorized session, or a JavaScript runtime and Playwright with a browser binary. No ffmpeg. A display too, but only when the capture needs an interactive login |
 | Still of a macOS window | Screen Recording permission for the calling process, and Swift for the bundled window-id script or a desktop automation tool that lists window ids. An accessibility-capable automation tool as well, if the paired text assertion is read from the window rather than written by hand |
-| Browser walkthrough | Node, Playwright with a browser binary, ffmpeg with H.264 |
-| Generated render | Node, Playwright with a browser binary, ffmpeg with H.264 |
+| Browser walkthrough | JavaScript runtime, Playwright with a browser binary, ffmpeg with H.264 |
+| Generated render | JavaScript runtime, Playwright with a browser binary, ffmpeg with H.264 |
 | macOS window capture | Screen Recording permission for the calling process, and ffmpeg for verifying and converting the `.mov`. Window-id lookup needs either Swift for the bundled script or a desktop automation tool. An input tool as well, but only if the app has to do something on camera |
 
 The browser paths, still and video, run on any platform and inside a container,

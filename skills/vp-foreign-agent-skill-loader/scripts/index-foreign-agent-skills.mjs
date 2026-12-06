@@ -1,4 +1,5 @@
-#!/usr/bin/env node
+#!/bin/sh
+':' //; if command -v bun >/dev/null 2>&1; then exec bun "$0" "$@"; else exec node "$0" "$@"; fi
 
 import fs from "node:fs";
 import path from "node:path";

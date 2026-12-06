@@ -1,4 +1,5 @@
-#!/usr/bin/env node
+#!/bin/sh
+':' //; if command -v bun >/dev/null 2>&1; then exec bun "$0" "$@"; else exec node "$0" "$@"; fi
 import { spawnSync } from "node:child_process";
 import {
   closeSync,
@@ -112,7 +113,7 @@ function parseArgs(argv) {
 }
 
 function runSkillsList(scope) {
-  const args = ["-y", "skills@1.5.3", "list", "--json"];
+  const args = ["skills@1.5.3", "list", "--json"];
   if (scope === "global") args.push("-g");
 
   // skills@1.5.3 can exit before a large piped stdout finishes flushing.
@@ -123,10 +124,14 @@ function runSkillsList(scope) {
 
   try {
     outputFd = openSync(outputPath, "w", 0o600);
-    const result = spawnSync("npx", args, {
+    const options = {
       encoding: "utf8",
       stdio: ["ignore", outputFd, "pipe"],
-    });
+    };
+    let result = spawnSync("bun", ["x", "--bun", ...args], options);
+    if (result.error?.code === "ENOENT") {
+      result = spawnSync("npx", ["-y", ...args], options);
+    }
 
     const completedOutputFd = outputFd;
     outputFd = undefined;

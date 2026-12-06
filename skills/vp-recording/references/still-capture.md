@@ -327,7 +327,7 @@ ceilings. Successful Markdown rendering does not establish image clarity.
 
 ## Synthetic regression exercise
 
-With this skill's existing Node and Playwright dependencies, run
+With Bun or Node.js and the existing Playwright dependencies, run
 `scripts/still-capture-poc.cjs <output-directory>`. It uses a synthetic local page,
 small text, controls, and generated illustrations only. It writes a 1x JPEG named
 `.png`, a genuine insufficient 1x PNG, a 2x PNG, and a local intended-size preview.
