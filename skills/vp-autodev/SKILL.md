@@ -1,7 +1,8 @@
 ---
 name: vp-autodev
 description: >-
-  Take a valid issue or development task through named delivery phases:
+  Deliver a valid issue or development task through its authorized endpoint.
+  Choose the work needed at each decision:
   validate, research, design, plan delivery units, implement, verify, publish
   for review, observe feedback, reconcile, integrate, and release. Use for
   end-to-end development in repositories the user owns or is authorized to
@@ -43,14 +44,20 @@ closeout only under separate or previously granted closeout authorization.
 
 ## Phases
 
-The workflow is a sequence of named phases. Refer to a phase by its name, never
-by a position; names stay stable when phases are added or reordered.
+Use the phase names to locate decisions and policy gates. Size the work to
+the uncertainty, consequences, and evidence already available. For a README
+spelling correction with one clear edit, confirm the intended wording and
+review route, record the single unit and reason in the brief, then check the
+diff and required repository checks. A failure with competing explanations
+needs research before choosing a fix. A cross-repository contract change also
+needs the per-repository plan below. Apply each policy gate at its named
+transition even when adjacent decisions can be made together.
 
 | Phase | Outcome |
 |-------|---------|
 | validate | A current issue disposition and acceptance criteria |
 | research | Validated technical premises for the next design decision |
-| design | A reviewed solution with recorded alternatives |
+| design | A solution that fits the repository, with material trade-offs resolved |
 | plan delivery units | A recorded decision on how the change ships |
 | implement | The smallest coherent change on a working branch, committed and pushed once verify passes |
 | verify | Evidence that the change repairs the behavior and preserves the rest |
@@ -88,10 +95,10 @@ evidence and report what remains unresolved.
 
 ### Design
 
-Design a focused solution and review the design before coding. Check that it
-addresses the problem using validated premises, fits repository conventions,
-and avoids foreseeable regressions. Record material alternatives, trade-offs,
-and the reason for the selected approach.
+When the choice of solution affects behavior, compatibility, or risk, review
+it before coding. Record the material alternatives and trade-offs that explain
+the choice. When the requested edit already determines the solution, its
+acceptance criterion can capture the design decision.
 Check whether the proposal repairs behavior or only hides its symptom, and
 preserve unrelated failure propagation and reporting. For cancellation or
 error-filtering changes, read
@@ -115,9 +122,6 @@ Whatever the decision: every unit stands alone on the base branch; files are
 never renamed, moved, or restructured to escape a review control; a sequence
 with dependent units goes through `vp-stacked-pr`; and the decision and its
 reason are recorded before the first edit.
-
-Start the delivery brief in validate and complete it in this phase, the last
-phase before the first edit.
 
 Before the first edit, evaluate the confirmation checklist in
 [references/delivery-brief.md](references/delivery-brief.md). Check for
@@ -241,9 +245,9 @@ before any further action and report it.
 Route both GitHub feedback surfaces through `vp-pr-comment-resolver`. Require
 a complete, independently paginated snapshot of PR conversation issue
 comments and review threads with all inline comments and replies; a partial
-read cannot establish that feedback is handled. Then repeat verification and
-monitoring. When all pre-Ready gates pass, complete the Draft-to-Ready transition
-described under publish for review.
+read cannot establish that feedback is handled. Apply the verification and
+convergence rules below to findings and fixes. When all pre-Ready gates pass,
+complete the Draft-to-Ready transition described under publish for review.
 
 After Ready, perform the passive automated-review observation described in
 `references/automated-review-observation.md`. Invoking Codex or another
@@ -354,16 +358,8 @@ release owner. Otherwise, record why no release is needed.
 
 ## Delivery brief
 
-Before the first edit, record the delivery brief described in
-[references/delivery-brief.md](references/delivery-brief.md): acceptance
-criteria; base branch; how review and integration are gated in this
-repository (branch protection, code owners, review automation and its
-documented re-trigger, protected paths, size caps); deploy triggers for the
-touched paths; release mechanism and integration ownership; the
-delivery-unit decision; host prerequisites; and the confirmation checklist
-shared by the pre-implementation and pre-integration gates. Fill every row from
-the repository's own evidence. Later phases act on the brief, and policy
-overlays add rows to it.
+Use the [delivery brief](references/delivery-brief.md) to carry the acceptance
+criteria and delivery decisions through the selected endpoint.
 
 Host prerequisites are the mechanisms this run will need that the host
 grants only through the user's own command or switch: a loop or scheduled
