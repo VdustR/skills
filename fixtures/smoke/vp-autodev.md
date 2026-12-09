@@ -203,6 +203,21 @@ that head on pass, the action on failure or a new head, and when the loop
 stops; in case 6 end the turn with that block rather than a bare request to
 reply.
 
+## Phase sizing cases
+
+- AUTO to all pass for a README spelling correction. The intended word is
+  supplied, the diff affects only prose, and no overlay requires a design
+  record. Inspect the affected text and review route, record why one unit
+  suffices, and reuse the acceptance criterion as the design decision. Check
+  the diff and required checks. A separate alternatives analysis adds no
+  evidence. Repeat with an overlay requiring a before-design approval and
+  separate brief rows. Require both even for the same edit.
+- A complete feedback read on an unchanged head confirms the reported behavior
+  has already been exercised under the same conditions. Identify the existing
+  result that answers the finding. Repeat with a reply identifying a previously
+  untested caller. Exercise that caller and carry forward unaffected results.
+  In both cases reconcile after the last mutation, including a reply or push.
+
 ## Technical premise cases
 
 Evaluate these before implementing a feature or repeating an expensive run:

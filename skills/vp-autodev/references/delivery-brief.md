@@ -1,13 +1,12 @@
 # Delivery Brief
 
-The delivery brief is started in validate, completed in plan delivery units
-before the first edit, and kept current through release. It records what the later phases act on, so that a gate is evaluated
-from evidence that was read, not from an assumption carried over from another
-repository or an earlier task. Every row is filled from the repository itself:
-its instructions, protection settings, code-owner files, workflow files, and
-documented procedures.
-
-Policy overlays add rows; they do not remove or blank any row below.
+Start the brief in validate, complete it before the first edit, and keep it
+current through the selected endpoint. Use the rows below as questions to
+answer using the evidence sources indicated for this repository and run.
+For a straightforward change, one concise note can cover several
+answers and cite their shared evidence once. Record why an inapplicable
+condition does not apply. Keep any format, separate rows, and additional
+evidence required by repository policy or an overlay.
 
 ## Rows
 
@@ -115,8 +114,10 @@ check from [cross-repository.md](cross-repository.md).
 
 ## Report skeleton
 
-End the run with this report. Policy overlays append rows; they do not remove
-any.
+Report the decisions and evidence below. Link to brief entries when they
+already contain the answer. A single-unit report can combine related results
+and omit empty escalation and cross-repository sections unless policy requires
+them. Include every row an overlay requires.
 
 | Section | Rows |
 |---------|------|
