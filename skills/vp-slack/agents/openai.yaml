@@ -1,0 +1,4 @@
+interface:
+  display_name: "VP Slack"
+  short_description: "Post, draft, format, and verify Slack messages"
+  default_prompt: "Use $vp-slack to choose the Slack path, write the text in its dialect, attach files, and verify the posted message."
