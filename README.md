@@ -202,6 +202,10 @@ Summarize a session before archiving it and clear leftover files, processes, and
 
 Manage agent skills using the pinned `skills` CLI with Bun or Node.js.
 
+### vp-slack
+
+Post, draft, format, and verify Slack messages as the user, including mentions, threads, link previews, and attached images.
+
 ### vp-stack-selection
 
 Select compatible stacks for new projects, full-system refactors, rewrites, and ports. Default new JS-ecosystem code to TypeScript and lightweight Node scripts to native execution, with tsx for extra capabilities, required strictest/ts-reset checks, and TypeScript/Rust preferences across comparable ecosystems.
