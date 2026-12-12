@@ -10,9 +10,13 @@ description: >-
 
 Use the known-good `skills@1.5.3` CLI by default, including outside this
 repository. Use another or latest version only for an explicitly requested
-compatibility check. Inspect the selected version's current help before acting.
+compatibility check.
 
 Run `bun x --bun skills@1.5.3 <command>` by default. If Bun is unavailable, replace `bun x --bun` with `npx -y` and keep the package version and arguments. Honor an explicitly requested runner.
+
+Before acting, run the selected version with `--help` at the top level
+(`bun x --bun skills@1.5.3 --help` by default). In `skills@1.5.3`,
+`update --help` starts the update workflow and can modify installed skills.
 
 ## Defaults
 
