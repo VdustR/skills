@@ -119,7 +119,6 @@ say it is sent.
 
 ## Tier 4: Desktop app through computer use
 
-The fallback when no earlier tier can do the operation. Pick and run the
-computer use tool through `vp-interaction-routing`; the Slack-specific steps
-are in [computer use](computer-use.md). Text-only sends and pasted images
-were both verified on 2026-12-10.
+When no earlier tier can do the operation, follow the [desktop app
+steps](computer-use.md). Text-only sends and pasted images were both
+verified on 2026-12-10.

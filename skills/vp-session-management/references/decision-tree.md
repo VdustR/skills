@@ -19,8 +19,7 @@ flowchart TD
     H -->|No| J[Discover capability for this operation and target]
     J --> K{Complete eligible semantic interface?}
     K -->|Yes| L[Recheck relevant state; apply smallest change]
-    K -->|No| M[Use interaction routing to assess UI]
-    M --> N{Eligible UI with exact targeting and readback?}
+    K -->|No| N{Eligible UI with exact targeting and readback?}
     N -->|Yes| L
     N -->|No| O[Skip operation; optional verified manual action; continue task]
     L --> P[Read back title or membership]

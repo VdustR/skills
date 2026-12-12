@@ -8,8 +8,8 @@ description: >-
   date tokens, escaping), or confirm how a posted message rendered. Routes
   every operation through a fixed order: Slack connector first, then a Web API
   token, then the web client in a browser, and computer use as the fallback.
-  Boundary: grants no permission to post; does not decide what a message
-  says; vp-interaction-routing owns general automation tool choice.
+  Boundary: grants no permission to post and does not decide what a message
+  says.
 ---
 
 # Slack
@@ -19,7 +19,8 @@ description: >-
 Walk the tree for each operation in the task: text, each attachment, the
 send itself, and the check afterwards. Stop at the first path that can do the
 operation with the identity the user wants. Never skip to a later tier
-because it is familiar.
+because it is familiar. For tiers 3 and 4, use the tool the user specifies
+or, if unspecified, any computer use solution that supports that tier.
 
 ```text
 What does this operation need?
@@ -134,8 +135,6 @@ seen after deletion.
 
 ## Related skills
 
-- [`vp-interaction-routing`](https://github.com/VdustR/agent-plugin-vp-interaction-routing/tree/main/skills/vp-interaction-routing)
-  when picking the browser tool in tier 3 or the computer use tool in tier 4.
 - [`vp-clear-writing`](https://github.com/VdustR/skills/tree/main/skills/vp-clear-writing)
   when writing the message text.
 - [`vp-recording`](https://github.com/VdustR/skills/tree/main/skills/vp-recording)

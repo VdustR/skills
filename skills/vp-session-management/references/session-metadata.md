@@ -91,12 +91,13 @@ when they already fit. Reuse a suitable existing group; create one only when
 group management is authorized and no suitable group exists. Leave conflicting
 user organization in place unless the request authorizes changing it.
 
-Choose an eligible interface through `vp-interaction-routing`. A missing API
-can justify inspecting a supported UI; an action denial cannot justify routing
-around it. Do not install integrations, change permissions, or resume a running
-conversation merely to manufacture a metadata operation. A user-facing command
-may be operated through an authorized, owned interactive client, but it is not
-therefore a tool the target agent can call on itself.
+Use the tool the user specifies. If no tool is specified and the API cannot
+complete the operation, use any computer use solution that supports the UI
+and can verify the result. Never bypass a denial. Do not install
+integrations, change permissions, or resume a running conversation merely to
+manufacture a metadata operation. A user-facing command may be operated
+through an authorized, owned interactive client, but it is not therefore a
+tool the target agent can call on itself.
 
 Recheck the relevant state immediately before mutation when discovery took time
 or another writer may have changed it. Use the supported operation for the exact

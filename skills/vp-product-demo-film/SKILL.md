@@ -157,10 +157,10 @@ verified local video file and its retrieval path with the source location.
 Use `vp-recording`'s file checks, then review the whole story for pacing,
 readability, sound, claims, and credits. Report what was actually inspected.
 
-An upload is a separate application interaction. Use `vp-interaction-routing`
-to verify its destination and resulting state within the existing authorization.
-A local-file request ends at local delivery; a draft request does not authorize
-sending or publishing.
+For an authorized upload, use the tool the user specifies or, if unspecified,
+any computer use solution. Verify the destination before uploading and the
+result afterward. A local-file request ends at local delivery. A draft request
+does not authorize sending or publishing.
 
 ## Related skills
 
@@ -170,5 +170,3 @@ sending or publishing.
   when the required HyperFrames skills need installation or repair.
 - [`vp-recording`](https://github.com/VdustR/skills/tree/main/skills/vp-recording)
   for producing and inspecting the footage and encoded file.
-- [`vp-interaction-routing`](https://github.com/VdustR/agent-plugin-vp-interaction-routing/tree/main/skills/vp-interaction-routing)
-  when delivering the film into an application or service.

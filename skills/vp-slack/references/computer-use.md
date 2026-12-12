@@ -1,9 +1,7 @@
 # Computer Use Fallback
 
 Tier 4: drive the Slack desktop app through computer use when no earlier tier
-can attach the files or send. Which computer use tool to run, and how, belongs
-to `vp-interaction-routing` and the tool's own skill; this page covers only
-what is specific to Slack.
+can attach the files or send.
 
 Computer use can hold the user's screen, pointer, keyboard, and clipboard.
 Say so before starting, and check that the user is not in the middle of using
