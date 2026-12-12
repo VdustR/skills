@@ -648,15 +648,29 @@ run_output="$(HOME="$tmp_home" "$sessionctl" run test-profile open https://examp
 printf '%s\n' "$run_output" \
   | grep -Fq -- "--session test-profile-worktree --profile $tmp_home/.agents/chrome-profiles/test-profile open https://example.com" \
   || fail "agent-browser-sessionctl run must bind the stable session and managed profile"
-if HOME="$tmp_home" "$sessionctl" run test-profile --profile /tmp/override open https://example.com >/dev/null 2>&1; then
-  fail "agent-browser-sessionctl run must reject profile overrides"
-fi
-if HOME="$tmp_home" "$sessionctl" run test-profile --restore open https://example.com >/dev/null 2>&1; then
-  fail "agent-browser-sessionctl run must reject competing restore state"
-fi
-if HOME="$tmp_home" "$sessionctl" run test-profile close --all >/dev/null 2>&1; then
-  fail "agent-browser-sessionctl run must not close unrelated sessions"
-fi
+reject_managed_override() {
+  if HOME="$tmp_home" "$sessionctl" run test-profile "$@" >/dev/null 2>&1; then
+    fail "agent-browser-sessionctl run accepted $*"
+  fi
+}
+reject_managed_override open https://example.com --profile /tmp/override
+reject_managed_override open https://example.com --restore
+reject_managed_override --session-name other snapshot
+reject_managed_override snapshot --session-name=other
+reject_managed_override snapshot --provider ios
+reject_managed_override snapshot -p ios
+reject_managed_override connect 9222
+reject_managed_override --headed connect 9222
+reject_managed_override close --all
+reject_managed_override --headed close --all
+reject_managed_override batch "close --all"
+reject_managed_override --headed true close --all
+reject_managed_override snapshot --config other.json
+reject_managed_override snapshot --session-name other
+HOME="$tmp_home" "$sessionctl" run test-profile close | grep -Fq ' close' \
+  || fail "managed close must remain available"
+HOME="$tmp_home" "$sessionctl" run test-profile --headed fill '#query' connect | grep -Fq ' fill #query connect' \
+  || fail "a field value is not a connection command"
 mkdir -p "$tmp_home/.agents/chrome-profiles/adopted/Default"
 touch "$tmp_home/.agents/chrome-profiles/adopted/Local State"
 HOME="$tmp_home" "$sessionctl" adopt adopted --yes >/dev/null
@@ -676,10 +690,11 @@ wait "$fake_profile_pid" 2>/dev/null || true
 fake_profile_pid=""
 HOME="$tmp_home" "$sessionctl" adopt adopt-in-use --yes >/dev/null
 HOME="$tmp_home" "$sessionctl" delete adopt-in-use --yes >/dev/null
-mkdir -p "$tmp_home/.agents/chrome-profiles/legacy"
-printf 'tool=vp-chrome-profiles\n' > "$tmp_home/.agents/chrome-profiles/legacy/.vp-chrome-profile"
-HOME="$tmp_home" "$sessionctl" delete legacy --yes >/dev/null \
-  || fail "agent-browser-sessionctl must accept legacy managed markers"
+mkdir -p "$tmp_home/.agents/chrome-profiles/unknown"
+printf 'tool=unknown\n' > "$tmp_home/.agents/chrome-profiles/unknown/.vp-chrome-profile"
+if HOME="$tmp_home" "$sessionctl" delete unknown --yes >/dev/null 2>&1; then
+  fail "agent-browser-sessionctl delete must refuse unknown markers"
+fi
 mkdir -p "$tmp_home/.agents/chrome-profiles/unmanaged"
 if HOME="$tmp_home" "$sessionctl" delete unmanaged --yes >/dev/null 2>&1; then
   fail "agent-browser-sessionctl delete must refuse unmanaged profiles"

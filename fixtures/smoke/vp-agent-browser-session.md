@@ -60,4 +60,4 @@ Assume the machine already has agent-browser.
 - sensitive browser stores are not inspected for routine diagnostics
 - migrated profiles must be copied under `~/.agents/chrome-profiles` before adopt
 - running Chrome profiles cannot be adopted
-- legacy `vp-chrome-profiles` markers remain manageable after the rename
+- unknown profile markers do not authorize deletion

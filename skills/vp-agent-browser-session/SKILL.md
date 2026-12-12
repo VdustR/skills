@@ -31,9 +31,10 @@ it or fetch instructions from GitHub without user authorization.
 - Do not combine restore state with a managed profile.
 - Use a stable worktree-scoped session for each managed profile. Run browser
   commands through the helper so the session and profile remain consistent.
-- Do not pass alternate session, profile, restore, state, connection, namespace,
-  or domain-containment flags through the helper's managed `run` command.
-- Close only the managed session; do not pass `close --all` through the helper.
+- Run one local command at a time. Only `--headed` and `--json` may precede
+  the command. Use the helper's connection, provider, config, namespace,
+  and domain settings. It rejects `connect`, `batch`, `close --all`, and
+  persistence overrides including `--session-name`.
 
 ## Rules
 

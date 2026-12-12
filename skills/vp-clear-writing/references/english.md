@@ -1,11 +1,6 @@
 # English Mechanics and Prose Checks
 
-The main skill is language-neutral. The ambiguity checks below concern
-English grammar and do not transfer to other languages. The procedure,
-pattern, and glossary sections apply in any language. These are checks of
-what a sentence can mean, not a controlled vocabulary, and the main skill's
-rule still holds: judge the function of a phrase, and do not infer AI
-authorship from a pattern.
+Use these checks when English wording leaves the actor, scope, or sequence unclear.
 
 ## Leave no English sentence open to two readings
 
@@ -51,26 +46,17 @@ carries one thought with its condition or consequence. A document in which
 every sentence is clipped to the same length hides the relationships between
 facts.
 
-## Patterns that add nothing, by what they do to the reader
+## Check for empty claims
 
-Each pattern is named by its function. Keep an instance when it carries a real
-distinction, uncertainty, or navigation cue; delete it when it only adds drama
-or repeats what the text already established.
+Try the sentence in an unrelated project. If it still fits, identify the
+specific change or consequence the reader needs. Omit the sentence if the
+surrounding text already says it.
 
-| Pattern | What it does | Fix |
-| --- | --- | --- |
-| Binary contrast: "It's not X. It's Y." | Sets up a strawman to make Y land | State Y directly |
-| Throat-clearing opener: "Here's the thing", "Let me be clear" | Delays the point | Delete and state the point |
-| Faux-insight setup: "What nobody tells you" | Flatters the writer as the lone expert | Let the claim stand alone |
-| Colon reveal: "The best part: it learns." | Manufactures drama from a plain fact | Write a plain sentence. Keep a colon that introduces a list, label, quote, or elaboration |
-| Importance puffery: "marks a pivotal moment" | Tells the reader how to feel | State the fact and let the reader judge |
-| Interpretive metadiscourse: "This distinction matters" | Steps outside the subject to grade it | Show why with support, or delete |
-| Weasel attribution: "experts agree", "studies show" | Borrows authority without a source | Name the source or cut the claim |
-| Synonym cycling | Makes one thing read as three | Repeat the clear word |
-| Dramatic fragmentation: "X. And Y. And Z." | Mimics emphasis | Use complete sentences |
-| Fake-profound kicker | Ends on a metaphor instead of the point | End on the last concrete sentence or the next action |
-| Summary-recap ending | Restates what the reader just read | Delete |
-| Portability failure | A sentence that could move unchanged to another project says nothing about this one | Replace with a fact, mechanism, number, or consequence specific to this subject |
+> The new error message marks a major step forward.
+
+> The error now names the row and field to correct.
+
+Use the second version only when the source establishes that behavior.
 
 ## Settle a term in the project's glossary
 
@@ -96,9 +82,7 @@ reference selects from them and does not adopt any of them whole.
   supplied the imperative, active-voice, and condition-first conventions
   for procedures.
 - [Peter Yang's no-ai-slop](https://github.com/petergyang/no-ai-slop) (MIT)
-  supplied the function-described pattern catalog and the portability test.
-  Its list of banned words is not adopted; the main skill judges a phrase by
-  its function.
+  inspired the check for empty claims.
 - [Matt Pocock's wait-what](https://github.com/mattpocock/skills/blob/main/docs/productivity/wait-what.md)
   supplied the project-glossary pointer and the observation that naming the
   reader's state ("you lost me") asks for context, while naming the output

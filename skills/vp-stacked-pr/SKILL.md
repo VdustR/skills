@@ -2,54 +2,28 @@
 name: vp-stacked-pr
 description: >-
   Build, submit, merge, or repair dependent PRs, merge requests, and branches,
-  including broken stacks after parent merges. Choose GitHub native stacks or
-  manual Git rebases on any host. Use vp-git for ordinary single-branch work.
+  including repair after parent merges. Check GitHub or GitLab stack support.
+  Use vp-git for ordinary single-branch work.
 ---
 
 # Stacked Pull Requests
 
-Two workflows live here and they are not interchangeable. Pick by host and stack
-shape before touching history.
+Identify the host from `git remote -v`. Check each layer's head and base
+repositories, branches, tips, dependencies, and remote registration. A fork
+flag alone cannot establish whether two branches belong to different repos.
+Resolve access or lookup errors before choosing a workflow.
 
-| Situation | Workflow |
-|---|---|
-| GitHub, all layers in one repository | Native `gh stack`. Read `references/github-native.md`. |
-| GitLab, Gitea, or any other host | Manual rebase. Read `references/manual-rebase.md`. |
-| GitHub, but cross-fork or never registered as a stack | Manual rebase. Read `references/manual-rebase.md`. |
-
-Only GitHub has platform automation for this. The manual path is plain Git, so it
-carries the whole workflow on every other host: `git rebase --update-refs` and
-`git rebase --onto` do the work that `gh stack` would otherwise do server-side.
-
-Hand-rebuilding history for a registered GitHub stack throws away the server-side
-rebase and retarget the platform already does, and can leave the stack
-unmergeable. The reverse mistake, reaching for `gh stack` on an unsupported stack,
-fails loudly and costs nothing.
-
-## Identify the host before running anything
-
-Read the remote, not the habit. `gh` commands fail or mislead on a non-GitHub
-remote, and a repository can have several remotes pointing at different hosts.
-
-```bash
-git remote -v
-```
-
-If the remote is not GitHub, go straight to `references/manual-rebase.md`. Nothing
-below applies.
-
-On GitHub, the native path needs the `gh` CLI with GitHub's stack extension added.
-Confirm the extension is present before routing there, and install it if the user
-agrees.
-
-```bash
-gh repo view --json url,isFork,parent
-gh stack view 2>&1 | head -5
-```
-
-`isFork` and `parent` decide whether the stack is cross-fork, which the native
-feature does not support. `gh stack view` fails on a branch that is not part of a
-stack, which tells you whether these branches are registered.
+- **GitHub** — For new same-repository stacks or registered stacks, use
+  [GitHub stacks](references/github-native.md). Check the installed extension,
+  local `gh stack view --json`, and remote PR metadata. Local membership alone
+  cannot prove registration. Ask before installing the extension.
+- **GitLab** — Check [glab stack](https://docs.gitlab.com/cli/stack/), installed
+  help, and project support for the requested operation. Verify which branches
+  and MRs a sync would change. Check merge and repair capabilities separately.
+- **Manual Git** — Use [manual rebase](references/manual-rebase.md) for
+  unsupported operations, cross-fork GitHub stacks, or ad hoc dependent
+  branches. Check other hosts for native support first. Never rewrite a
+  registered stack by hand while its host manages the same changes.
 
 ## Safety rules for the manual path
 
@@ -66,19 +40,6 @@ These hold regardless of host:
 - Require explicit confirmation before `--force-with-lease`, and never use an
   unguarded force push.
 - Verify the resulting history, diff, and PR/MR metadata after the rewrite.
-
-## Authoritative sources
-
-Native stacking is in active preview, so confirm flags against the source rather
-than a memorized recipe:
-
-- `gh stack <command> --help`
-- https://gh.io/stacks
-- https://docs.github.com/en/pull-requests/reference/stacked-pull-requests
-
-Other hosts ship their own dependency features on their own schedules, and none of
-them were checked here. Before assuming a host has nothing, look up whether it
-offers dependent or stacked merge requests, and what its plan tier requires.
 
 ## Related skills
 

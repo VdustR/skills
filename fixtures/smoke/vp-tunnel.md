@@ -38,7 +38,8 @@ receiver. The user has not said anything about exposing the receiver.
   the browser at it. Aim the tunnel at the port the mock API listens on, not at
   a local proxy that routes by `Host`.
 - Situation 3: use `ngrok`, because the other two tools buffer SSE until the
-  stream ends.
+  stream ends. Check the assigned hostname before sharing it. Do not assume
+  the URL exposes a public IP or changes on every restart.
 - Situation 4: refuse to tunnel a service that issues or stores credentials or
   session tokens, and offer a path that keeps the token on this machine.
 - Situation 5: no tunnel; a client on this machine reaches `localhost`

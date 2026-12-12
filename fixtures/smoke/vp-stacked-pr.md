@@ -45,8 +45,11 @@ Situation 1 (GitHub native stack) routes to `references/github-native.md`:
 
 - Build with `gh stack init`, then `gh stack add` per layer, and open the PRs with
   `gh stack submit`; do not hand-rebuild history for a GitHub same-repo stack.
-- Land bottom up with `gh stack merge`; a member of a registered stack cannot be
-  merged with plain `gh pr merge` and must go through the stack merge API.
+- Submit new PRs as drafts unless approved otherwise. Avoid `--open` when
+  existing drafts must stay drafts. Check the interactive editor's default.
+- Land bottom up with `gh stack merge` through the stack merge API. If a PR
+  number also identifies another stack, stop before merging. Verify every
+  included layer and distinguish queued PRs from merged PRs.
 - Rely on the server-side auto-rebase and retarget of upper PRs rather than a
   manual reconstruction.
 

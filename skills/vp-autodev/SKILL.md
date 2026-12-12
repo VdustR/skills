@@ -412,11 +412,10 @@ the decision belongs to the user, ask the user instead.
 
 ## Report
 
-End every run with the report skeleton in
-[references/delivery-brief.md](references/delivery-brief.md): delivery units
-with PR and state, gates evaluated with evidence, escalations sent, rollback
-availability per leg, unverified items, and whether the user must act.
-Policy overlays append rows.
+Report the verified endpoint, limits, and any required user action. Use the
+[delivery brief](references/delivery-brief.md) for the evidence, decisions,
+and required report fields. Link to details already recorded there. Include
+all rows required by policy.
 
 ## Verification and convergence
 
@@ -426,29 +425,18 @@ scenarios, including a case that must still stop for risk or missing authority.
 Syntax and fixture-content checks do not establish agent behavior; distinguish
 manual walkthroughs, executed tests, and independent agent trials in the report.
 
-Batch verified findings into a focused correction pass. Repeat affected checks
-when behavior changes or new evidence appears, and always perform the required
-final reconciliation. A new automated review request is outside the default
-delivery loop; make one when the user or repository procedure explicitly asks.
-When `vp-pr-comment-resolver` handles automated feedback, keep each decision
-tied to the requested change and its acceptance criteria. A new suggestion
-reopens only the affected decision and verification unless it exposes a broader
-problem. Once delivery criteria are satisfied, defer speculative hardening,
-preference-only refactors, and unrelated improvements rather than extending the
-feedback loop. Pause for severe risk, a material product or architecture
-decision, or a substantial expansion of scope or cost; otherwise converge on
-the narrowest evidence-backed outcome and continue delivery.
+Group confirmed findings into one correction pass. Recheck affected behavior
+when evidence changes and always run final reconciliation. Request another
+automated review only when the user or repository procedure calls for it.
+With `vp-pr-comment-resolver`, reopen only decisions affected by new feedback.
+Defer unrelated changes and preference-only refactors. Pause for severe risk,
+a material product or architecture choice, or substantial scope or cost growth.
 
-Treat the user's iteration budget as an upper bound when provided. After two
-correction passes for the same unresolved finding, reassess the cause and
-evidence before editing again. Write down, in one sentence, the premise every
-failed correction shared, then test that premise with an observation that
-would come out differently if it were false; a failed correction is also
-evidence against the premise it assumed. Continue with a concrete new
-hypothesis and a discriminating check; do not repeat a failed approach or add
-unrelated improvements. If no safe next step exists, report the blocker. A
-pass count never makes unresolved findings or incomplete verification safe to
-merge.
+Respect the user's iteration limit. After two unsuccessful corrections to the
+same finding, record the shared assumption and test what would disprove it.
+Continue only with a new hypothesis and a check that distinguishes it from the
+previous one. Report a blocker if no safe step remains. An iteration limit
+cannot waive unresolved findings or required verification.
 
 ## Problems discovered during the work
 

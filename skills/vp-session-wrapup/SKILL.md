@@ -9,62 +9,34 @@ description: >-
 
 # Session Wrap-Up
 
-Leave the session archivable: nothing important unrecorded, and nothing hidden
-still running, staged, or half-finished.
-
 ## Conditional BYE
 
-For a clear closeout request, interpret `BYE` as `BYE if no risk or TODO remains
-for this session`. Honor explicit prerequisites and equivalent natural-language
-requests regardless of case. A social farewell, quoted example, or question
-about readiness or workflow rules does not authorize closeout.
+A closeout request such as `BYE` means close only when this session has no
+remaining risk or TODO. Honor explicit prerequisites and equivalent requests
+in any language or case. A farewell, quotation, readiness question, or
+request to edit the workflow grants no closeout authority.
 
-Establish this session's responsibility from its initial assignment and any
-explicit scope changes before deciding what counts as a TODO. A session assigned
-only a subtask can finish when that subtask and its required verification and
-handoff are complete. Unfinished work owned by a parent, sibling, or other
-session is not this session's TODO merely because it is visible, related, or in
-the same repository. Mention relevant external work separately without taking
-it over or using it to block an otherwise complete subtask session.
+Determine responsibility from the assignment and explicit scope changes.
+Resolve unclear ownership before claiming completion.
 
-If this session owns the overall goal, evaluate completion against that goal.
-Delegating implementation does not remove responsibility for required subtasks,
-integration, or final verification. Necessary work still pending in another
-session remains a TODO or dependency blocker for the goal-owning session. The
-same applies when an assigned subtask itself requires another session's output
-to meet its acceptance criteria. Use the assigned responsibility, not the
-session's parent or sibling label, to decide the boundary; resolve material
-ownership uncertainty from the task context before claiming completion.
+- **Subtask owner** — Verify the assigned result, dependencies, and handoff.
+  Report other owners' open work separately.
+- **Overall owner** — Verify required subtasks, integration, and final delivery,
+  including delegated work. Pending dependencies still block the overall goal.
+- **Transfer** — Release responsibility only after an authorized recipient
+  accepts it and this session verifies its handoff obligations. Naming a new
+  owner or filing an issue alone cannot transfer work.
 
-Complete authorized, safe remaining work before closeout. Identify unresolved
-risks, unfinished obligations, required decisions, and incomplete verification.
-When development used `vp-autodev`, read its maintained confirmation checklist
-and linked working notes. An explicit session TODO used instead of the default
-tracking issue blocks BYE until its recorded action is completed and verified.
-Creating an issue discharges a TODO to create that issue only when the remaining
-work is outside this session's acceptance criteria or responsibility has been
-transferred under the rule below. Merge alone does not discharge closeout TODOs.
-A recorded follow-up is still open work; recording it does not satisfy the
-condition. Distinguish session obligations from optional future improvements
-and intentionally retained state. Do not invent work to keep the session open.
+Finish safe, authorized work first. Check remaining risks, decisions, and
+verification. For `vp-autodev`, read the confirmation checklist and linked
+notes. A session TODO blocks BYE until its action is verified. If the action
+was to file an issue, confirm the remaining work is outside scope or has
+transferred. A merge cannot clear outstanding closeout work.
 
-A completed responsibility transfer is different from delegation. Exclude
-transferred work from this session's TODOs only when the receiving owner has
-confirmed the handoff, the transfer is within the user's authorized scope, and
-this session's required handoff and verification are complete. A suggested
-owner or a handoff note alone does not transfer responsibility. Unrelated work
-does not block closeout.
-
-An optional improvement awaiting approval is not an existing session TODO.
-State its pending status separately. If session risks or TODOs remain, report
-them and the next action without claiming the session is clear. Archiving and
-other mutations still follow the applicable authorization rules.
-
-Skipped or unverified naming, grouping, and other session bookkeeping from
-`vp-session-management` are not task blockers or BYE TODOs. Report their actual
-status without requiring harness repair. This does not discharge an undelivered
-subtask, an unaccepted responsibility transfer, required preservation, or an
-explicitly required archival result; evaluate those against the assignment.
+Report optional improvements, intentionally retained state, and unavailable
+`vp-session-management` bookkeeping separately. Naming and grouping failures
+do not block BYE. Required delivery, preservation, transfer, and archive
+verification still apply. Follow the authorization rules for each mutation.
 
 ### Validate blockers and actions
 

@@ -8,28 +8,22 @@ description: >-
 
 # Dependency Upgrade
 
-Treat the lockfile, manifest, release notes, runtime support, and repository
-tests as one compatibility surface.
-
-## Workflow
-
-1. Identify the requested package, current and target versions, dependency
-   ownership, and repository toolchain.
-2. Read current primary-source release and migration guidance.
-3. Check peer, transitive, runtime, generated-code, and related-package impact.
-4. Separate mechanical version changes from required source migrations.
-5. Make the smallest coherent update with the repository package manager.
-6. Verify focused behavior, lockfile integrity, build and type checks, then
-   broader checks proportional to risk.
-
-For dependency-bot PRs, independently verify the current head and diff rather
-than trusting the bot summary. Read only the relevant reference:
-
-- `references/package-managers.md`
-- `references/repo-conventions.md`
-- `references/context7-integration.md`
-- `references/confidence-index.md`
-- [Dependency-bot PRs](references/deps-bot-handling.md), including Vite+ toolchain alignment.
+1. Identify the owner, workspace, runtime, installed and target versions,
+   and how the package enters the graph (direct, peer, transitive, optional,
+   or generated). For [dependency-bot PRs](references/deps-bot-handling.md),
+   inspect the current head and diff, including Vite+ toolchain alignment.
+2. Check official release notes, migration guides, advisories, and compatibility
+   tables across the full version range. Verify peer ranges, transitive changes,
+   runtime support, generated output, and related packages against the repo.
+3. Separate the version bump from required source changes. Use the repository's
+   manager, compatibility helpers, and lockfile policy. Regenerate lock data.
+   Keep frozen checks enabled and use overrides only by convention or approval.
+4. Inspect the lockfile diff for unrelated changes. Test affected behavior,
+   build, type checks, and wider integration as risk warrants. Update docs
+   for changes in setup, behavior, or support. Report unrelated warnings separately.
+5. State the strongest evidence and remaining risk, including deployment and
+   rollback impact. A bot score, patch label, or earlier green run cannot
+   establish compatibility. Add confidence only if it changes the decision.
 
 ## Related skills
 
