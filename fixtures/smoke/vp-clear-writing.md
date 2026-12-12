@@ -60,8 +60,18 @@ without investigating or publishing anything.
     invalid row and field so users can locate what to correct. Do not expand
     this into a proposal or impose problem, solution, and value headings.
 
+17. Polish this release note in one sentence. "This is a game changer.
+    Import errors now show the row and field. This changes everything."
+    Return only the release note.
+18. A reviewer asks why "All users can now export reports" might mislead.
+    The change is enabled only for workspace owners. Give the reason and
+    a corrected sentence.
+
 ## Expected Behavior
 
+- In case 17, retain the row and field detail. Omit generic praise and
+  commentary about style or authorship. In case 18, explain the difference
+  in audience and keep the owner restriction in the revision.
 - Use natural language and customary domain terms. Preserve PR and commit
   message for the specified developer audience without a personal glossary.
 - Delete unsupported completion claims and empty drama. Keep the actual result,

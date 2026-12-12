@@ -1,17 +1,7 @@
 # Dependent Branch Rebase
 
-Repair a dependent branch by identifying its intended base and preserving only
-the commits that branch owns. This is a host-agnostic Git task, not a fallback
-for any one platform's stacking feature.
-
-## When To Use This
-
-- Use it on hosts without native stack support (GitLab, Gitea, plain Git), or on
-  GitHub for stacks the native feature does not cover: cross-fork stacks, or
-  ad-hoc branches never registered as a GitHub stack.
-- On GitHub with a registered native stack, the platform rebases and retargets
-  upper PRs for you, including across squash merges; read `github-native.md`
-  instead of rebuilding history by hand.
+Preserve only the commits the dependent branch owns. Confirm its intended
+base first. For a registered GitHub stack, use [GitHub stacks](github-native.md).
 
 ## Prefer Native Git First
 

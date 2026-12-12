@@ -38,15 +38,11 @@ owns the affected code or in the user's chosen internal tracker. For a
 third-party problem, record it on the user's side first; do not post to the
 third-party tracker without separate authorization.
 
-Write for a maintainer who needs to decide or act quickly:
-
-- Open with a concise TL;DR stating the problem, impact, evidence status, and
-  next action.
-- Use short sections and bullets where they improve scanning. Include only the
-  context, evidence or reproduction, expected and actual behavior, scope, and
-  links needed to decide or implement.
-- Link duplicates and related work, and explain the relationship briefly.
-- Preserve uncertainty and name missing verification instead of filling gaps.
+Use `vp-clear-writing` for the issue. Lead with the observed problem,
+impact, and evidence limits. Include the relevant environment, reproduction,
+expected and actual behavior, and any decision the maintainer needs to make.
+Link related work and explain the connection. For a longer issue, summarize
+the finding once at the top.
 
 Before writing externally, show or verify the final target and content when the
 host's authorization rules require it. Read the created issue back and report
@@ -59,9 +55,7 @@ request did not separately say to upload it.
 ## Related skills
 
 - [`vp-clear-writing`](https://github.com/VdustR/skills/tree/main/skills/vp-clear-writing)
-  for selecting and writing the opening summary.
-- [`no-ai-slop`](https://github.com/petergyang/no-ai-slop/tree/main/skills/no-ai-slop)
-  for editing the issue body.
+  for the issue summary and body.
 - [`vp-minimal-repro`](https://github.com/VdustR/skills/tree/main/skills/vp-minimal-repro)
   when a repeatable reproduction would materially improve the evidence.
 - [`vp-github`](https://github.com/VdustR/skills/tree/main/skills/vp-github) when

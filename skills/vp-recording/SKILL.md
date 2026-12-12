@@ -12,13 +12,9 @@ description: >-
 
 # Capture
 
-Pick the producer by what is being captured and whether it moves. Every path ends
-at a file on disk, which is what a destination such as vp-github takes as input.
-
-For a story-driven product film, use `vp-product-demo-film` to establish the
-story and choreography before choosing capture or render mechanics here.
-For captions or other visible copy, apply the viewer-copy guidance in
-`references/subtitles.md`; production notes are not automatically film content.
+Choose a path for the requested file. For a narrative film, plan the story
+with `vp-product-demo-film` first. Use `references/subtitles.md` to separate
+viewer copy from production notes.
 
 | Capturing | Path | Unattended |
 |---|---|---|
@@ -35,10 +31,6 @@ Add only the overlays that clarify the requested evidence:
 - Read `references/subtitles.md` when the recording needs explanation, steps, or
   an accessible text track.
 
-These are independent layers. A recording may use one, two, or all three. Do not
-add all of them by default: competing overlays obscure the interface and make a
-short demonstration harder to follow.
-
 Run `scripts/annotation-poc.cjs <output-directory>` to preview all three layers
 in a self-contained Konami Code walkthrough. It writes an H.264 MP4 and a WebVTT
 sidecar and uses the same Playwright and ffmpeg dependencies as the browser path.
@@ -54,9 +46,8 @@ applies to a still as well.
 
 ## Check the environment before capturing
 
-Every path has dependencies, and a missing one fails late, after a long render.
-Confirm what the chosen path needs is present and working first, and install or
-ask about anything missing before starting.
+Check the selected path's dependencies before recording. Follow installation
+and permission rules for missing tools.
 
 The bundled JavaScript helpers use Bun when available and Node.js otherwise.
 
@@ -68,81 +59,35 @@ The bundled JavaScript helpers use Bun when available and Node.js otherwise.
 | Generated render | JavaScript runtime, Playwright with a browser binary, ffmpeg with H.264 |
 | macOS window capture | Screen Recording permission for the calling process, and ffmpeg for verifying and converting the `.mov`. Window-id lookup needs either Swift for the bundled script or a desktop automation tool. An input tool as well, but only if the app has to do something on camera |
 
-The browser paths, still and video, run on any platform and inside a container,
-with one exception: an isolated still capture that needs an interactive login
-needs a display for the whole capture, so it does not run on a displayless
-runner; the section "Prefer the browser path" has the details. The macOS window
-paths depend on macOS system tools and have no equivalent
-here for Linux or Windows.
+## Choose the session
 
-## Prefer the browser path
+Prefer a supported original export from the authorized session for stills.
+Honor tool restrictions and stop at security denials. If export is unavailable,
+use the browser path for web content and window capture for native macOS apps.
 
-For a still, first check the authorized session for a supported original file
-export using `references/still-capture.md`. Preserve tool constraints and stop at
-security denials. If export is unavailable, use the capture paths below.
+- Without interactive login, a browser can record headlessly without moving
+  the user's pointer. For a one-time interactive login, keep the same visible
+  window and display throughout the capture. See `references/still-capture.md`
+  for disposable profiles and when a later capture can run headlessly.
+- Use `vp-agent-browser-session` for profiles that must persist beyond the task
+  or need complete Chrome state such as IndexedDB, service workers, or SSO.
+- To drive a native app, prefer the session's computer-use tool, then Peekaboo.
+  Read current help. If neither is available, use a browser when possible or
+  ask the user to drive the app. Passive recording needs no input tool.
+  A visible system cursor takes control of the user's pointer. Background
+  accessibility actions leave no visible cursor. A virtual display captures
+  its own windows.
 
-If the subject runs in a browser, use the browser path for a still or a video,
-even when a desktop recorder is already open. Without a login it is fully
-headless, so it never takes window focus or moves the real pointer, and it
-survives being run from a scheduled job.
+## Verify the saved file
 
-Two conditions route a login away from this path before it applies. Use
-vp-agent-browser-session when the profile has to survive the task instead of being
-discarded, and when the login needs complete Chrome state such as IndexedDB,
-service workers, or SSO. It owns managed profile identity, permissions, and
-deletion. The throwaway-profile sequence in `references/still-capture.md` is for a
-login that begins and ends inside one capture.
+Inspect every result before delivery. For a still, check type and decoded
+dimensions, then view the original and intended display size. Confirm the
+window and state. Pair the image with a text assertion from the same state
+after the expected result appears. Use the page or the target window's
+accessibility tree. If native accessibility is unavailable, describe what
+the image shows by hand. See `references/still-capture.md`.
 
-An isolated still capture behind a login is the exception for the whole
-sequence. The interactive sign-in needs a visible window and a display, and
-Playwright cannot switch that running context to headless afterwards, so the
-capture happens in the same visible window. Plan for a display for the entire
-run, and expect it to take focus. It does not run from a scheduled job or a
-headless container. `references/still-capture.md` has the sequence and the one
-case where a later capture can go headless.
-
-A tool that drives the local machine cannot show a visible cursor without
-interfering, because the machine has one system cursor and drawing it in the
-frame means moving it away from whoever is at the keyboard. Driving the app in
-the background through accessibility actions leaves no cursor in the frame at
-all. A tool with its own virtual display escapes both, but then that display is
-what you record, and the user's own window never appears.
-
-## Pick the input tool by session, not by habit
-
-Recording a macOS window needs no automation tool. Driving the app on camera
-does, and which one depends on the agent. Prefer the first:
-
-1. The session's own computer-use tool, when the agent has one. Codex computer
-   use is an example.
-2. Peekaboo, which any macOS session can install.
-
-With neither available, use the browser path, or ask the user to drive while the
-recorder runs.
-
-Read the tool's own skill or `--help` for current syntax. This skill names no
-input commands, because flags get renamed and a copied invocation goes stale.
-
-## Check what you produced
-
-Never hand over a file you have not looked at. Capture silently produces
-plausible garbage: a blank first frame, a cursor parked off-target, a click that
-missed, a window that was not the one you named.
-
-For a still, verify the saved file type and decoded dimensions against its
-intended display size, then inspect the original and intended-size rendering.
-Confirm it is the window you meant and the state you are claiming. Visual
-inspection is mandatory on every path; an image viewer is sufficient for that
-part of the check.
-
-Pair the image with a text assertion as well, so the caption and the pixels have
-to agree. A browser still reads it from the page. A native window reads it from
-that window's accessibility tree, which needs an accessibility-capable automation
-tool; without one, write the claim out by hand from what the image shows rather
-than skipping the pairing. Take the assertion from the state the image was taken
-in, after waiting for the thing the image is evidence for.
-`references/still-capture.md` has both producers and the waiting rule. The rest of
-this section is the video check.
+For video, check the opening, actions, cursor targets, and final state.
 
 Derive the sampling rate from the duration so the sheet spans the whole file. A
 fixed `fps=2` into a 4x2 tile covers the first four seconds and nothing else,
@@ -185,25 +130,15 @@ ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames \
 
 ## Never capture the wrong pixels
 
-Only a window id names one window. A screen rectangle, a display, the frontmost
-window, an application name, and a process id all leave the selection to the
-capturer. A rectangle records whatever is composited on top of it. An application
-name or a process id selects one of that application's windows, and the selection
-is the tool's. This is how an unrelated conversation ends up in a capture that was
-supposed to show a test page.
+For native capture, select the exact window ID and compare it with the ID
+in the tool's structured output. A rectangle can capture an overlapping
+window. A process or app name can select a different window. When another
+person's content might appear, read both `references/macos-window-capture.md`
+and `references/still-capture.md` before capture.
 
-Name the window by id, then confirm the result before using it. Ask for the
-tool's machine-readable output and compare the window id it reports against the
-id you intended; a plain success message does not carry that evidence.
-`references/macos-window-capture.md` has the lookup and the command,
-`references/still-capture.md` has the measured targeting table, and both are
-mandatory when anyone else's content could be on screen.
-
-Confirming the file is not optional when it is bound for a GitHub attachment. The
-upload has no documented deletion path. vp-github records that access depends on
-repository visibility and whether posted content references the asset, and a
-later reference or visibility change can expand that access. Discarding a draft
-does not provide a reliable way to recall a capture of the wrong window.
+Inspect the file before attaching it to GitHub. Repository visibility and
+later references can expand access. Discarding a draft cannot reliably recall
+the upload. See `vp-github` for attachment handling.
 
 ## Related skills
 

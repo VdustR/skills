@@ -1,9 +1,7 @@
 # GitHub Stacked Pull Requests
 
-GitHub-native stacked pull requests (public preview, 2026-07-30) split a change
-into an ordered chain of dependent PRs and let the platform keep them consistent.
-This is a GitHub-only feature. For other hosts, or for stacks the native feature
-does not cover, read `manual-rebase.md`.
+Check [gh-stack](https://github.com/github/gh-stack) and installed
+`gh stack <command> --help` before using preview features.
 
 ## Prerequisites
 
@@ -17,32 +15,26 @@ Verify before starting:
 
 ## Build And Submit
 
-- Start the stack before adding layers: `gh stack init <branch>`. `gh stack add`
-  and `gh stack view` fail on a branch that is not yet part of a stack.
-- Commit each layer, then stack the next: `gh stack add -Am "<message>" <branch>`.
-- Create or update the PRs with `gh stack submit`. Use `--auto` to skip the
-  editor (implicit in non-interactive runs); add `--open` to mark new PRs ready
-  instead of draft.
-- Each PR targets the layer below it, and GitHub records the set as one stack.
+1. Confirm the base and layer order. Use `gh stack init` to start a stack and
+   `gh stack add` for subsequent layers. Inspect staged changes before committing.
+   `-A` includes untracked files.
+2. Before `gh stack submit`, verify authorization to push every branch and
+   update existing PR bases. The interactive editor defaults new PRs to ready.
+   Select draft explicitly. With `--auto` or noninteractive submission, new PRs
+   default to draft and titles are generated. Use `--open` only when authorized
+   to mark **both existing and new** PRs ready.
+3. Read back every PR's base, head, draft state, and stack membership.
 
-## Merge And Restack
+## Merge and restack
 
-- Merge from the bottom up: `gh stack merge [<pr-or-stack>] --squash|--rebase|--merge --yes`.
-  Every layer up to and including the chosen PR merges in one all-or-nothing step.
-- A member of a registered stack cannot be merged with plain `gh pr merge` or the
-  web merge button; GitHub requires the stack merge API. Use `gh stack merge`.
-- Merging a lower layer auto-rebases and retargets the PRs above it server-side,
-  including across squash merges: the parent's now-integrated commits are dropped
-  rather than replayed, so the squash-orphan problem does not occur and the next
-  PR retargets the trunk automatically. Genuine content conflicts with the updated
-  base still surface — resolve them with `gh stack rebase` (`--continue` /
-  `--abort`).
+Use the stack merge API through `gh stack merge` for registered members.
+Verify the intended repository, stack, PRs, and head commits immediately
+before merging. A bare number resolves to a stack number first, then a PR
+number. Stop if it could select a different target. Without an argument,
+noninteractive execution or `--yes` merges the entire current stack.
 
-## Authoritative Reference
-
-The feature is in active preview; confirm current behavior and flags against the
-official sources rather than memorized recipes:
-
-- Command help: `gh stack <command> --help`
-- Docs: https://gh.io/stacks and
-  https://docs.github.com/en/pull-requests/reference/stacked-pull-requests
+Confirm authorization for every layer through the selected PR. Specify the
+merge method explicitly. GitHub merges those layers atomically or queues
+them when required. Verify completion and check the remaining PRs' bases
+and heads after server-side rebasing, including squash merges. For conflicts,
+inspect `gh stack rebase --help` before resolving, continuing, or aborting.

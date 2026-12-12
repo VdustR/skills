@@ -76,8 +76,8 @@ external write:
   the tunnel, including `Authorization` tokens, cookies, and production data.
 - The URL is public. Anyone who has it reaches the service, including any
   debug, admin, or mock-control endpoints the service exposes.
-- Default `ngrok` URLs and `tmole` URLs contain this machine's public IP
-  address, so sharing the URL also shares that address.
+- Inspect the assigned hostname before sharing it. Some generated names
+  include the machine's public IP address.
 
 Before starting a tunnel, get explicit approval from the user that covers
 three things: the local service, the data that crosses it (for example,
@@ -136,13 +136,9 @@ Rules that change the order:
   Neither suits a load test: the Quick Tunnel returns `429` beyond 200 requests
   in flight, and ngrok's free plan caps the request rate. Run the load
   generator on this machine or the same network instead.
-- **A URL that must survive restarts favors `ngrok`.** By default, all three
-  tools give a new URL on every start. When the URL must survive, as for a
-  registered webhook, an OAuth redirect allowlist, or a link given to
-  teammates, use a fixed hostname. ngrok's free plan includes one development
-  domain that stays the same when requested explicitly. With `cloudflared`, a
-  fixed hostname needs an account-backed named tunnel. Set either up from the
-  tool's documentation with the user's approval.
+- **Stable URLs.** For registered webhooks or redirect allowlists, verify the
+  account's assigned ngrok dev domain or an approved named Cloudflare Tunnel.
+  Confirm the actual hostname after restart before relying on it.
 
 Other relays, such as Tailscale Funnel, VS Code port forwarding, or
 localtunnel, are outside this skill. Use one only when the user asks

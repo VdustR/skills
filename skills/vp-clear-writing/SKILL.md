@@ -9,183 +9,92 @@ description: >-
 
 # Clear Writing
 
-Preserve the requested scope, language, format, template, and permissions.
-Choose the shortest wording that keeps the meaning clear.
+Write in the requested language, register, and format. Give the reader the
+answer early, with enough context to understand it outside this conversation.
+If the reader is confused, supply the missing premise or sequence.
 
-## Establish the reader's need
+## Match the request
 
-Identify the audience, purpose, and format. Ask only about gaps that would
-materially change the result. For polishing, make the smallest edit that
-preserves supported claims, useful structure, purpose, and voice. For a
-rebuild, organize around reader needs and current authoritative sources.
-Recover still-valid facts, evidence, and decisions from earlier drafts.
-Replace superseded conclusions and flag consequential conflicts. Recency
-alone does not establish authority.
+- **Polish** the smallest passage that needs work. Preserve the writer's voice,
+  supported claims, useful structure, and template. Return the edited text
+  directly. Explain edits only on request or when a material change needs review.
+- **Rebuild** from the audience's purpose and current authoritative sources.
+  Recover valid decisions and evidence from earlier drafts. Resolve conflicting
+  claims by authority and applicability. Flag consequential gaps and ask only
+  when the answer would change the result.
+- **Summarize** using [summary selection](references/summaries.md) for a
+  summary, executive summary, TL;DR, or opening that serves that purpose.
+  Leave the body alone for a summary-only request. Skip unsolicited recaps.
+- **Explain** what happened, to whom, under what conditions, and why it matters.
+  For a proposal, connect the change to the difficulty it could address.
+  A reply may need one sentence. A review comment may need the trigger,
+  consequence, and correction. Keep code comments focused on the constraint
+  a maintainer could miss.
 
-Write for someone outside the session. Give the answer, finding, decision,
-or action early, supplying any premise the reader needs first. If a reader
-is confused, find the missing context. Pair identifiers and links with
-descriptive names. Replace local aliases and unexplained numbers with their
-meaning. Keep exact handles in evidence or reproduction notes when needed.
-Retain details that affect judgment, such as physical device versus emulator,
-model, OS, environment, tested behavior, and limits.
+Writing grants no permission to investigate, publish, or change the underlying
+work. Preserve explicit scope and permissions.
 
-## Choose what belongs before rewriting
+## Choose what readers need
 
-Keep what helps the reader understand, decide, act, or experience the work.
-Omit drafting history, withdrawn suggestions, and resolved misunderstandings
-unless requested or needed to explain causes, options, tradeoffs, evidence,
-risk, or action. A decision record may need rejected options and an incident
-report may need a timeline. For comparisons, identify the requested baseline
-and each side's status. Distinguish drafts, proposals, approved changes,
-and released behavior. Ask if a missing baseline changes the comparison.
+Use drafting instructions to guide the result. Include them in the text,
+labels, or captions only if readers need them. Keep production details in
+delivery notes when useful. Omit resolved misunderstandings and discarded
+ideas unless they explain a decision, timeline, risk, or requested comparison.
+Identify the baseline and status of each option.
 
-Let authoring instructions shape the work, including labels and captions.
-Include an instruction as content only when the audience needs it, as in
-an editor's checklist. Put production details in delivery notes only when
-useful to the recipient. Keep material limitations, attribution, and necessary
-disclosures with the claims they qualify, even in standalone excerpts.
+Distinguish observation, inference, and uncertainty. Keep symptoms separate
+from proven causes, proposals from releases, and expected benefits from
+measured results. Preserve conditions, sequence, attribution, disclosures,
+and limits alongside each claim, even in excerpts. A passing test on an
+emulator establishes only what ran there. Name the device type, model,
+OS, environment, and untested cases when they affect judgment.
 
-Never invent facts or attribute unsupported opinions to real people. In
-authorized fiction and examples, use plausible details and enough context
-to distinguish illustration from real identities, events, endorsements,
-or evidence. Avoid repeating labels when context suffices. Keep deliberate
-template placeholders for values readers must supply. See
-[context and wording examples](references/examples.md) for paired cases.
+Never invent facts, quotes, opinions, or endorsements. Make fictional examples
+recognizable as illustrations. Retain intentional template placeholders.
+See [worked examples](references/examples.md) for borderline cases.
 
-## Build an explanation the reader can follow
+## Edit for meaning and voice
 
-For a problem or proposal, show who encounters what difficulty, when, and
-with what consequence. Connect the response to the specific improvement it
-enables. Distinguish symptoms from proven causes, proposals from implemented
-changes, and expected benefits from observed results. Preserve gaps or ask
-when essential. Avoid unsupported promises and generic claims of value.
+Follow the project's glossary. Use one name per concept and keep official
+names and familiar terms such as `PR` and `commit` in the form readers use.
+Explain unfamiliar terms once. Replace improvised labels with the behavior
+they describe.
+Pair identifiers with descriptive links and keep exact handles where readers
+need them to act or reproduce a result.
 
-Introduce concepts before using them. Give each paragraph one point and
-connect it to the next through cause, consequence, response, tradeoff, or
-evidence. Keep implementation details near the behavior they explain.
-Move distracting detail later. Use concrete examples to clarify triggers,
-behavior, or benefits. Fit the reasoning to the form. A short reply may
-need only a result and reason, while a proposal may need the full argument.
+Read each sentence in context. Cut generic praise, staged contrasts, dramatic
+openings, and closing verdicts that repeat the point. Replace vague claims
+with a supported detail or omit them. Keep a qualification, contrast, or
+colloquial phrase when it changes the meaning or preserves the writer's voice.
+Avoid diagnosing authorship or labeling the prose. When asked for critique,
+quote the passage, explain what the reader could misunderstand, and offer a
+revision.
 
-## Explain visually when useful
+Keep related conditions and consequences together. Vary sentence length
+naturally. Read [English mechanics](references/english.md) for English
+ambiguity and procedure checks. Use the target language's own conventions
+for other languages.
 
-Proactively add a diagram when relationships, flows, states, timing, or branching
-choices become easier to understand visually; do not wait for the reader to ask.
-Choose the representation for the question, then a tool the destination supports.
-Use the [visual explanation guide](references/visual-explanations.md) for user
-flows, workflows, state diagrams, decision trees, architecture, and data views.
-Keep the explanation, evidence limits, and accessible text alongside the visual.
-Preserve explicit format constraints and focused edits; a single fact or simple
-sentence does not need a decorative diagram. A diagram must not invent missing
-behavior or imply that a proposed system has been tested.
+## Choose the form
 
-Tables, diagrams, and pseudocode can also help form an explanation before its
-conclusion is settled. If constructing one exposes an unresolved concept, rule,
-handoff, or state transition, use
+Respect the template and requested length. Use a list for independent items,
+numbered steps for a sequence, and a table for comparisons. Choose a document
+structure by the reader's task, such as learning, doing, looking up a fact,
+or understanding a decision ([Diátaxis](https://diataxis.fr/)).
+
+Use [visual explanations](references/visual-explanations.md) when a diagram
+clarifies a flow, dependency, state, or timing question. Read
+[tables and pseudocode](references/tables-and-pseudocode.md) when choosing
+a comparison, decision table, or algorithm sketch. Work through the model
+while drafting. If a rule or relationship is unclear, use
 [vp-design-reasoning](https://github.com/VdustR/skills/tree/main/skills/vp-design-reasoning)
-to investigate that part of the model. Reuse the working representation and
-evidence; do not invent a missing relationship for a smoother explanation or
-restart completed analysis. Choose which views belong in the final text by the
-reader's need and requested format.
+to investigate that gap within scope. Reuse existing evidence.
 
-## Preserve meaning and evidence
+Show only views that help the reader and fit the destination. Supply accessible
+text and label unknowns. A diagram of a proposal conveys no test results.
 
-- Keep conditions, causes, sequence, limitations, and uncertainty that affect
-  interpretation or action. Name the actor or referent when it would be unclear.
-- State observed facts directly. Distinguish supplied claims, inference, and
-  unknowns when the distinction matters; preserve useful source references.
-- Prefer concrete behavior and consequences to broad labels or praise. Use only
-  details supported by the source. A precise qualitative statement is better
-  than an invented number.
-- Split sentences with competing points. Keep the logical connection explicit;
-  do not turn complete explanations into clipped status fragments.
-
-## Use the language and terms readers recognize
-
-Write naturally in the requested language, including its grammar and punctuation.
-Do not impose English word counts, syntax, or a controlled vocabulary on other
-languages.
-
-Use standard terminology customary in the subject area and for the intended
-audience. Keep one term per concept; do not cycle through synonyms or invent
-names for ordinary concepts. Preserve identifiers and official names. When the
-repository keeps a glossary, use its terms before coining new ones.
-
-Do not force translations of terms commonly used in their original language, or
-introduce uncommon literal translations. In software development, keep terms
-such as `pull request`, `PR`, and `commit` in English where that is the audience's
-customary usage. Use established translations where those are customary. When
-readers need help, explain the concept briefly without replacing its name or
-automatically pairing every term with a translation.
-
-## Remove wording that adds no information
-
-Remove ceremonial openings and closings, repeated conclusions, vague attribution,
-unsupported intensifiers, invented importance, and dramatic setups. Prefer direct
-verbs and concrete referents when they make the sentence clearer.
-
-Judge the function of a phrase rather than maintaining a banned-word list. A
-contrast, hedge, transition, summary, or emphasis can stay when it conveys a real
-distinction, uncertainty, relationship, or navigation cue. Delete it when it only
-adds drama or repeats what the text already establishes. Do not infer AI
-authorship from these patterns.
-
-## Fit the form to the job
-
-Use paragraphs for connected explanations, bullets for parallel information,
-numbered steps for ordered actions, and tables for comparisons. Add headings
-when they help readers navigate. Avoid fixed sentence lengths, list limits, and
-mandatory sections or next actions.
-
-Choose tables for comparable attributes, mappings, or rule coverage; choose
-pseudocode when ordered conditions, iteration, or data transformations need
-precision without a language-specific implementation. Read
-[tables and pseudocode](references/tables-and-pseudocode.md) when choosing these
-forms, including decision/transition tables and runnable-code boundaries. Do not
-force sequential human instructions into a table or disguise pseudocode as a
-tested implementation.
-
-Let the context determine what the reader needs:
-
-- A reply gives the answer and relevant state; add a next action only if needed.
-- A document supplies the purpose, context, conditions, and detail needed to use it.
-  When writing or restructuring a document, decide which need it serves: a
-  tutorial teaches by doing, a how-to gives steps to a goal, a reference
-  states facts for lookup, and an explanation gives context and reasons.
-  Prefer one need per document and link to another document for the rest. A
-  how-to that stops to explain, or a reference that argues, makes the document
-  harder for each of those readers to use. This follows
-  [Diátaxis](https://diataxis.fr/).
-- A code comment explains a non-obvious reason, constraint, or tradeoff rather
-  than narrating the code.
-- A review comment identifies the problem, trigger, consequence, and proposed
-  correction without claiming an unverified cause as fact.
-- A pull request description explains the problem, resulting behavior, and
-  relevant verification or limitations for a reader without the conversation.
-
-When writing or rewriting a summary, TL;DR, executive summary, or an opening
-whose purpose is to summarize a larger source, read and apply
-[summary selection](references/summaries.md). Apply it only to the summary
-portion; a summary-only request does not authorize rewriting the body. Do not
-add a summary to every artifact or load summary guidance for ordinary prose
-edits that do not need one. Read [references/examples.md](references/examples.md)
-when an example would help resolve a wording or context decision. Read
-[references/english.md](references/english.md) for procedure wording, patterns
-that add nothing, and, for an English artifact, ambiguity checks.
-
-## Check the result
-
-Read without the conversation or local setup. Can the reader identify the
-main point, its basis, any action, and the limits? For a proposal, check the
-problem, consequences, response, and supported or expected value.
-
-Check content separately from wording. Verify each point against the sources
-and baseline. Restore missing history, conditions, or uncertainty. Check
-labels, captions, asides, and standalone excerpts for necessary context and
-unnecessary process notes. Confirm clear referents, customary terms, format,
-and editing scope. Explain edits only on request or when it helps the reader
-assess a material change.
+Before delivery, read the result on its own. Check that the reader can identify
+the point, its basis, relevant limits, and any action they need to take.
 
 ## Related skills
 

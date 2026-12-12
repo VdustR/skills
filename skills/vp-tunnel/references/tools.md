@@ -16,8 +16,8 @@ recheck a fact after a major upgrade or a plan change.
 | `Host` header at the service | Tunnel hostname | Tunnel hostname, plus `X-Forwarded-Host` | Tunnel hostname |
 | `X-Forwarded-Proto` | `https` | `https` | Not sent |
 | New URL ready | Can take a minute or more | Immediately | Immediately |
-| URL on restart | New random hostname | New, unless the dev domain is requested | New random prefix |
-| URL contents | Random words | Default: hex prefix and the public IP address | Random prefix and the public IP address |
+| URL on restart | New random hostname | Assigned dev domain on the free plan | New random prefix |
+| URL contents | Random words | Verify the assigned hostname | Random prefix and the public IP address |
 
 ## `cloudflared` Quick Tunnel
 
@@ -45,12 +45,9 @@ recheck a fact after a major upgrade or a plan change.
 - Needs a signed-in account with a verified email. An unverified account is
   refused with `ERR_NGROK_123`, and only a person can verify it in the ngrok
   dashboard.
-- Free-plan limits: 1 GB of data transfer, 20,000 HTTP requests, and 5,000 TCP
-  connections a month; 4,000 HTTP requests a minute; three online endpoints.
-- Each free account has one development domain, `<name>.ngrok-free.dev`, listed
-  on the dashboard's Domains page. A default start ignores it and gets a new
-  `<hex>-<public IP>.ngrok-free.app` URL. Passing the development domain to
-  `--url` keeps the same URL across restarts and leaves the IP address out.
+- Check the linked free-plan limits for current quotas. The free plan assigns
+  one persistent dev domain that `ngrok http` uses automatically. Verify the
+  account, client output, and actual URL before sharing or registering it.
 - ngrok documents a warning page before HTML browser traffic on the free plan.
   It does not affect `fetch`, WebSocket, or other non-HTML traffic, and it may
   not appear at all. The `ngrok-skip-browser-warning` request header skips it.

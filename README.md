@@ -45,32 +45,6 @@ bun x --bun skills@1.5.3 add VdustR/skills --skill vp-cspell --skill vp-git -g -
 
 Install to the current project instead of globally by omitting `-g`.
 
-When upgrading from a release that provided the superseded Git skills, remove
-them explicitly before installing `vp-git`:
-
-```bash
-bun x --bun skills@1.5.3 remove vp-git-cleanup vp-gitignore-builder vp-stacked-pr-rebase -g -y
-```
-
-When upgrading from `vp-chrome-profiles`, remove it explicitly before installing
-`vp-agent-browser-session`:
-
-```bash
-bun x --bun skills@1.5.3 remove vp-chrome-profiles -g -y
-```
-
-Stacked-change guidance moved out of `vp-git` into `vp-stacked-pr`. Install both
-if you work with stacks.
-
-Summary selection formerly provided by `vp-tldr` is now an on-demand reference
-in `vp-clear-writing`. Replace `$vp-tldr` calls and instruction-file references
-with `$vp-clear-writing`, then remove the superseded installation explicitly:
-
-```bash
-bun x --bun skills@1.5.3 add VdustR/skills --skill vp-clear-writing -g --agent '*' -y
-bun x --bun skills@1.5.3 remove vp-tldr -g -y
-```
-
 Installing `vp-clear-writing` does not make it an always-on writing policy;
 reference it from your agent instructions when that is the desired behavior.
 
@@ -175,7 +149,8 @@ Create a story-driven product film, from a rough story cut through coordinated a
 
 ### vp-recording
 
-Capture a still screenshot or a demo video: a screenshot of a running interface, a scripted browser walkthrough, a frame-accurate render of generated motion, or a macOS window capture.
+Save and verify screenshots, browser walkthroughs, generated motion, or
+macOS window recordings. Use `vp-product-demo-film` for story and direction.
 
 ### vp-retro
 
@@ -189,14 +164,10 @@ Turn firsthand notes into natural, copy-ready consumer reviews while preserving 
 
 Classify independent tasks and subtasks, coordinate delivery and responsibility transfers, and manage authorized session names and groups. Harness failures do not block the underlying task.
 
-Replaces `vp-session-organization`. When adopting the rename, update personal
-instruction links and any hook or integration paths, then refresh the installed
-skill through the normal installation workflow. Repository edits alone do not
-update installed copies.
-
 ### vp-session-wrapup
 
-Summarize a session before archiving it and clear leftover files, processes, and state.
+Check BYE readiness, preserve deliverables, and handle authorized cleanup,
+handoff, and archival.
 
 ### vp-skills
 
@@ -208,11 +179,14 @@ Post, draft, format, and verify Slack messages as the user, including mentions, 
 
 ### vp-stack-selection
 
-Select compatible stacks for new projects, full-system refactors, rewrites, and ports. Default new JS-ecosystem code to TypeScript and lightweight Node scripts to native execution, with tsx for extra capabilities, required strictest/ts-reset checks, and TypeScript/Rust preferences across comparable ecosystems.
+Compare stacks for new projects, rewrites, and ports. Prefer TypeScript and
+Bun for new JS/TS projects. Check project constraints before switching to
+Node.js and pnpm.
 
 ### vp-stacked-pr
 
-Build, submit, merge, and repair stacks of dependent pull requests, merge requests, or branches. Native automation on GitHub, manual Git rebase on any other host.
+Build, merge, or repair dependent branches and PRs. Check GitHub or GitLab
+stack support before choosing a manual rebase.
 
 ### vp-stretch-goals
 

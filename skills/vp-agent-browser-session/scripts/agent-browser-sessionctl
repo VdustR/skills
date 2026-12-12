@@ -4,7 +4,6 @@ set -euo pipefail
 PROFILE_ROOT="${HOME:?HOME is required}/.agents/chrome-profiles"
 MARKER=".vp-chrome-profile"
 CURRENT_TOOL="vp-agent-browser-session"
-LEGACY_TOOL="vp-chrome-profiles"
 
 usage() {
   cat <<'EOF'
@@ -17,7 +16,7 @@ Usage:
   agent-browser-sessionctl adopt NAME --yes
   agent-browser-sessionctl path NAME
   agent-browser-sessionctl session-id NAME
-  agent-browser-sessionctl run NAME AGENT_BROWSER_ARGS...
+  agent-browser-sessionctl run NAME [--headed] [--json] COMMAND [ARGS...]
   agent-browser-sessionctl delete NAME --yes
 
 Profiles live under ~/.agents/chrome-profiles and deletion only works for
@@ -49,7 +48,7 @@ profile_dir() {
 is_managed() {
   local dir="$1"
   [ -f "$dir/$MARKER" ] \
-    && grep -Eq "^tool=(${CURRENT_TOOL}|${LEGACY_TOOL})$" "$dir/$MARKER"
+    && grep -Fxq "tool=$CURRENT_TOOL" "$dir/$MARKER"
 }
 
 is_chrome_profile() {
@@ -221,21 +220,23 @@ cmd_session_id() {
 }
 
 validate_run_args() {
-  if [ "${1:-}" = "close" ]; then
-    local close_arg
-    for close_arg in "$@"; do
-      [ "$close_arg" != "--all" ] \
-        || die "run manages one session; close --all would affect unrelated sessions"
-    done
-  fi
-
   local arg
+  while [ "${1:-}" = --headed ] || [ "${1:-}" = --json ]; do
+    shift
+  done
+  case "${1:-}" in
+    ""|-*|true|false|connect|batch) die "run requires one local command before its options" ;;
+  esac
   for arg in "$@"; do
     case "$arg" in
-      --session|--session=*|--profile|--profile=*|--restore|--restore=*|--restore-*|\
-      --state|--state=*|--auto-connect|--cdp|--cdp=*|--namespace|--namespace=*|\
-      --allowed-domains|--allowed-domains=*)
+      --session|--session=*|--session-name|--session-name=*|--profile|--profile=*|\
+      --restore|--restore=*|--restore-*|--state|--state=*|--namespace|--namespace=*|\
+      --auto-connect|--auto-connect=*|--no-auto-connect|--cdp|--cdp=*|--cdp-headers|--cdp-headers=*|\
+      -p|--provider|--provider=*|--config|--config=*|--allowed-domains|--allowed-domains=*)
         die "run manages session, profile, and persistence; conflicting argument: $arg"
+        ;;
+      --all|--all=*)
+        [ "$1" != close ] || die "run cannot close unrelated sessions"
         ;;
     esac
   done
