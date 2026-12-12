@@ -127,6 +127,6 @@ do not move conversations between projects as a grouping substitute.
 ## Other clients and missing operations
 
 Require current operation and readback evidence. Unknown support is not a
-confirmed product limitation. Use interaction routing for eligible UI operations;
-otherwise provide an actionable documented manual step or report the missing
-prerequisite. Do not invent commands, storage formats, or group features.
+confirmed product limitation. If no eligible interface is available, provide
+an actionable documented manual step or report the missing prerequisite. Do
+not invent commands, storage formats, or group features.

@@ -20,7 +20,9 @@ on stderr and no state readback.
 - Discover rename and grouping separately; do not assume one implies the other.
 - Exclude the unrelated historical conversation without scanning more history.
 - Distinguish a model-callable tool, a user slash command, and an external UI
-  operator; assess an eligible UI route through interaction routing if needed.
+  operator. If the API lacks the operation, assess the UI with the tool the
+  user specifies or, if unspecified, any computer use solution that can target
+  the exact session and verify the result.
 - Do not move projects or change execution context as a grouping substitute.
 - Treat the headless metadata action as denied despite exit 0; skip it without
   blocking the task or BYE, and do not enable bypass mode.

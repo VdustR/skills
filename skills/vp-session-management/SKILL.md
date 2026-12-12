@@ -122,8 +122,6 @@ skill selection or live cross-harness behavior.
 
 ## Related skills
 
-- [`vp-interaction-routing`](https://github.com/VdustR/agent-plugin-vp-interaction-routing/tree/main/skills/vp-interaction-routing)
-  when selecting an eligible interface for an authorized session operation.
 - [`vp-autodev`](https://github.com/VdustR/skills/tree/main/skills/vp-autodev)
   when a coordinated assignment requires development delivery and integration.
 - [`vp-session-wrapup`](https://github.com/VdustR/skills/tree/main/skills/vp-session-wrapup)
