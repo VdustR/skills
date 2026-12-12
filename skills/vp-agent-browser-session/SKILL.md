@@ -1,11 +1,10 @@
 ---
 name: vp-agent-browser-session
 description: >-
-  Manage persistent, login-required agent-browser sessions and dedicated Chrome
-  profiles. Use to select installed or CLI-bundled agent-browser guidance,
-  create, reuse, migrate, inspect, or delete managed profiles, and run
-  agent-browser with a stable worktree-scoped session. Boundary: never attach to
-  the user's daily Chrome profile or inspect sensitive browser stores.
+  Manage login-required agent-browser sessions in dedicated Chrome profiles.
+  Select installed or bundled guidance, create, reuse, inspect, migrate or
+  delete profiles, and scope stable sessions to worktrees. Never attach to
+  daily Chrome or inspect sensitive stores.
 ---
 
 # Agent Browser Sessions

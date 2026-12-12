@@ -1,18 +1,12 @@
 ---
 name: vp-tunnel
 description: >-
-  Use when something outside this machine must reach a local service: a
-  deployed or public page whose requests to localhost, a local proxy, or a
-  local WebSocket hang, spin, or fail with net::ERR_BLOCKED_BY_CLIENT (Chrome
-  Local Network Access); a webhook; an OAuth provider that rejects localhost
-  redirects; a phone off the LAN; a remote or cloud browser; or a teammate or
-  client viewing a demo. Also use when asked to expose or share localhost, get
-  a public URL, or compare ngrok, cloudflared, trycloudflare, tmole, or their
-  alternatives. Decides whether a tunnel is needed, gates the exposure, and
-  chooses the tool. Boundary: not for local clients reaching localhost,
-  starting dev servers, or running a tunnel as production infrastructure; each
-  tool's docs cover its commands, and vp-long-running-processes owns the
-  process.
+  Diagnose public pages hanging or hitting net::ERR_BLOCKED_BY_CLIENT on
+  localhost APIs, proxies, or WebSockets (Chrome Local Network Access). Assess
+  and gate public URLs for webhooks, OAuth redirects, off-LAN phones, cloud
+  browsers, or shared demos. Compare ngrok, cloudflared, trycloudflare, and
+  tmole. Excludes local-only clients and production tunnels. Use
+  vp-long-running-processes for servers and process ownership.
 ---
 
 # Tunnel
@@ -27,14 +21,14 @@ tool's linked documentation covers its commands and flags.
 
 Start from who must reach the local service:
 
-| Caller                                                                                  | Path without a tunnel                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A client on this machine: curl, a local browser opening a local page, the iOS Simulator | Reaches `localhost` directly. No tunnel.                                                                                                                                                                                                                                                      |
-| A public page in a local browser, such as deployed staging calling a local API or mock  | Works only if the site has the local network permission. Check it first (below).                                                                                                                                                                                                              |
-| A device on the same network                                                            | The LAN address, or `adb reverse` for an Android device over USB. Tunnel only when the feature needs HTTPS that the LAN address cannot provide.                                                                                                                                                |
-| A webhook provider                                                                      | The provider's own forwarder, when one exists, needs no public URL: [`stripe listen`](https://docs.stripe.com/stripe-cli/use-cli), [`gh webhook forward`](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/using-the-github-cli-to-forward-webhooks-for-testing). |
-| An OAuth provider                                                                       | Many accept a `http://localhost` redirect URI. Tunnel only when the provider requires a public HTTPS URL.                                                                                                                                                                                     |
-| A remote party: a teammate, a cloud agent or hosted browser, CI                         | None. Tunnel.                                                                                                                                                                                                                                                                                 |
+| Caller | Path without a tunnel |
+| --- | --- |
+| A client on this machine: curl, a local browser opening a local page, the iOS Simulator | Reaches `localhost` directly. No tunnel. |
+| A public page in a local browser, such as deployed staging calling a local API or mock | Works only if the site has the local network permission. Check it first (below). |
+| A device on the same network | The LAN address, or `adb reverse` for an Android device over USB. Tunnel only when the feature needs HTTPS that the LAN address cannot provide. |
+| A webhook provider | The provider's own forwarder, when one exists, needs no public URL: [`stripe listen`](https://docs.stripe.com/stripe-cli/use-cli), [`gh webhook forward`](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/using-the-github-cli-to-forward-webhooks-for-testing). |
+| An OAuth provider | Many accept a `http://localhost` redirect URI. Tunnel only when the provider requires a public HTTPS URL. |
+| A remote party: a teammate, a cloud agent or hosted browser, CI | None. Tunnel. |
 
 ### Public page to local service: check the permission first
 
@@ -61,11 +55,11 @@ names and kept the old `local-network-access` as an alias. If a name throws,
 try the old one. If every name throws, send one request with a timeout, and
 treat a hang or a blocked error as `prompt`.
 
-| State     | Do this                                                                                                                                              |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `granted` | Connect to the local URL directly. No tunnel.                                                                                                        |
-| `prompt`  | With a person present, ask them to click Allow; nothing leaves the machine, and the grant persists for that origin and profile. Otherwise tunnel. |
-| `denied`  | Tunnel, or ask a person to reset the site's permission and allow it.                                                                                 |
+| State | Do this |
+| --- | --- |
+| `granted` | Connect to the local URL directly. No tunnel. |
+| `prompt` | With a person present, ask them to click Allow; nothing leaves the machine, and the grant persists for that origin and profile. Otherwise tunnel. |
+| `denied` | Tunnel, or ask a person to reset the site's permission and allow it. |
 
 An agent-managed browser profile starts without grants, so expect `prompt`
 there even when the user's daily browser already allows the site. Run the
@@ -113,11 +107,11 @@ is signed in where required, and can connect. Take the first available tool in
 this order that meets the task's needs. When the user names a tool, use it and
 report any gap this table predicts.
 
-| Order | Tool                                                                                                                                                 | Account                  | WebSocket | Live Server-Sent Events (SSE) | Choose it when                                                                   |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------- | ----------------------------- | -------------------------------------------------------------------------------- |
-| 1     | `cloudflared` [Quick Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) | None                     | Yes       | **No** (buffered)             | Default: no account and no monthly quota; 200 requests in flight; no uptime guarantee. |
-| 2     | [`ngrok`](https://ngrok.com/docs/)                                                                                                                   | Required, email verified | Yes       | Yes                           | The app streams with SSE, or `cloudflared` cannot connect.                       |
-| 3     | `tmole` ([Tunnelmole](https://tunnelmole.com/docs/))                                                                                                 | None                     | **No**    | **No** (buffered)             | Only HTTP must cross, and neither tool above is available.                       |
+| Order | Tool | Account | WebSocket | Live Server-Sent Events (SSE) | Choose it when |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `cloudflared` [Quick Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) | None | Yes | **No** (buffered) | Default: no account and no monthly quota; 200 requests in flight; no uptime guarantee. |
+| 2 | [`ngrok`](https://ngrok.com/docs/) | Required, email verified | Yes | Yes | The app streams with SSE, or `cloudflared` cannot connect. |
+| 3 | `tmole` ([Tunnelmole](https://tunnelmole.com/docs/)) | None | **No** | **No** (buffered) | Only HTTP must cross, and neither tool above is available. |
 
 "Buffered" means the client receives every event only after the stream ends,
 so a streaming UI shows nothing until the response completes. Read

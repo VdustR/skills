@@ -1,11 +1,9 @@
 ---
 name: vp-stretch-goals
 description: >-
-  Explore a substantially better outcome when the user sets an ambitious target,
-  asks what work could disappear, or invites a fundamentally different approach.
-  Use directly or during design comparison when the candidates share a changeable
-  assumption. Routine tuning, regression diagnosis, and implementing a chosen
-  solution belong to their existing workflows.
+  Explore ambitious targets, ways to eliminate work, or radically different
+  designs on request or when options share a changeable assumption. Excludes
+  routine tuning, regression diagnosis, and implementing a chosen solution.
 ---
 
 # Stretch Goals

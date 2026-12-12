@@ -1,10 +1,8 @@
 ---
 name: vp-pr-review-followup
 description: >-
-  Follow up on GitHub PR conversations from the reviewer side. Use to verify
-  author replies or fixes, challenge unsupported responses, remind authors, or
-  resolve threads opened by the reviewer. Boundary: authors addressing feedback
-  should use vp-pr-comment-resolver.
+  Follow up as a GitHub PR reviewer. Verify fixes, challenge replies, remind
+  authors, or resolve your own threads. Authors use vp-pr-comment-resolver.
 ---
 
 # Pull Request Review Follow-Up

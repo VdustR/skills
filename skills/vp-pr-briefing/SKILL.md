@@ -1,9 +1,9 @@
 ---
 name: vp-pr-briefing
 description: >-
-  Orient a user to an unfamiliar GitHub pull request. Use when taking over,
-  summarizing, or understanding a PR, its implementation, review state, risks,
-  and next actions. Boundary: not for resolving feedback or writing a review.
+  Explain an unfamiliar GitHub PR for handoff or summary, including
+  implementation, review state, risks, and next actions. Excludes writing
+  reviews and resolving feedback.
 ---
 
 # Pull Request Briefing

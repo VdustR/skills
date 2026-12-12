@@ -1,9 +1,9 @@
 ---
 name: vp-deps-migrate
 description: >-
-  Replace a library or migrate deprecated API patterns. Use when switching
-  dependencies, frameworks, build tools, or APIs. Boundary: use
-  vp-deps-upgrade for a version change within the same dependency.
+  Replace libraries, frameworks, build tools, or API families and migrate
+  deprecated patterns. Use vp-deps-upgrade for same-dependency version
+  changes.
 ---
 
 # Dependency Migration

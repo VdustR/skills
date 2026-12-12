@@ -1,12 +1,9 @@
 ---
 name: vp-pr-comment-resolver
 description: >-
-  Process author-side GitHub PR feedback: verify comments, make focused fixes,
-  reply through the supported mechanism, and resolve eligible threads. Use for
-  actionable submitted-review bodies, unresolved pull request review comments
-  (inline code comments), or actionable issue comments in the PR conversation.
-  Boundary: not for writing
-  reviews or verifying checklists.
+  Handle author-side GitHub PR feedback from submitted reviews, unresolved
+  inline threads, and conversation comments. Verify claims, fix, reply, and
+  resolve eligible threads. Leave reviews and checklists to other skills.
 ---
 
 # Pull Request Comment Resolver

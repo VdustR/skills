@@ -1,145 +1,72 @@
 ---
 name: vp-clear-writing
 description: >-
-  Write or revise clear, concrete prose across languages for user-facing replies,
-  documents, code comments, review comments, and pull request descriptions.
-  Use for concise summaries, TL;DR blocks, executive summaries, and summary
-  rewrites as well as full prose.
-  Make problems, solutions, and value understandable in a logical reading order.
-  Proactively use useful diagrams, tables, or pseudocode to explain structure
-  and behavior.
-  Select relevant content and preserve meaning, necessary context, and
-  uncertainty while removing empty rhetoric. Boundary: writing does not
-  investigate, verify, or publish the underlying work; use the relevant workflow.
+  Write or revise prose in any language, including replies, documents, code
+  and review comments, PR descriptions, summaries, executive summaries, and
+  TL;DRs. Preserve context and uncertainty. Use visuals when helpful.
+  Investigation, verification, and publication belong to separate workflows.
 ---
 
 # Clear Writing
 
-Make the text easy for its intended reader to understand and use. Choose the
-shortest wording that preserves the necessary meaning, not the fewest words.
-Apply these principles to the requested text without changing the task's scope,
-language requirements, artifact template, or permissions.
+Preserve the requested scope, language, format, template, and permissions.
+Choose the shortest wording that keeps the meaning clear.
 
 ## Establish the reader's need
 
-Use the request and available context to identify the audience, purpose, and
-format. Ask only when missing information would materially change the result.
-Match the extent of editing to the request. For ordinary polishing, preserve
-the draft's supported claims, useful structure, purpose, and appropriate voice;
-make the minimum effective edit. When asked to reorganize or rebuild a document,
-let the reader's needs and current sources determine its content and order
-rather than preserving the old draft. Explicit language, length, format,
-template, and scope requirements still apply. Do not invent factual claims or
-attribute opinions to real people to make the writing more specific. When the
-task calls for fiction or sample data, create details within that scope without
-presenting them as real identities, events, endorsements, or verified results.
+Identify the audience, purpose, and format. Ask only about gaps that would
+materially change the result. For polishing, make the smallest edit that
+preserves supported claims, useful structure, purpose, and voice. For a
+rebuild, organize around reader needs and current authoritative sources.
+Recover still-valid facts, evidence, and decisions from earlier drafts.
+Replace superseded conclusions and flag consequential conflicts. Recency
+alone does not establish authority.
 
-Put the answer, finding, decision, or required action early when that helps the
-reader. Supply the premise needed to understand it. If the reader is confused,
-identify and explain the missing context instead of merely shortening the text.
-
-Write for someone who has not seen the author's session. Replace local aliases,
-unexplained numbers, improvised labels, and references such as "the earlier fix"
-with the object's role and the premise needed to understand the claim. For useful
-traceability, pair an identifier or link with a descriptive name; a link alone
-does not explain why the reference matters.
-
-Keep details that change the reader's judgment: for verification, these may
-include physical device versus emulator, model, OS, environment, tested behavior,
-and limits. Put session-specific names or handles in reproduction or evidence
-notes when needed to locate the exact resource. Do not delete necessary facts
-along with an alias, expand terms the audience already knows, or invent missing
-details; qualify or ask about a gap when it affects interpretation.
+Write for someone outside the session. Give the answer, finding, decision,
+or action early, supplying any premise the reader needs first. If a reader
+is confused, find the missing context. Pair identifiers and links with
+descriptive names. Replace local aliases and unexplained numbers with their
+meaning. Keep exact handles in evidence or reproduction notes when needed.
+Retain details that affect judgment, such as physical device versus emulator,
+model, OS, environment, tested behavior, and limits.
 
 ## Choose what belongs before rewriting
 
-Select content by the artifact's purpose before improving its wording. In a
-result report or deliverable, include facts, reasoning, evidence, and limits
-that help the reader understand, decide, or act. Omit drafting history,
-withdrawn suggestions, resolved misunderstandings, and statements included only
-to demonstrate that the author followed feedback. Explain the resulting behavior
-or decision directly instead of narrating how its description was corrected.
+Keep what helps the reader understand, decide, act, or experience the work.
+Omit drafting history, withdrawn suggestions, and resolved misunderstandings
+unless requested or needed to explain causes, options, tradeoffs, evidence,
+risk, or action. A decision record may need rejected options and an incident
+report may need a timeline. For comparisons, identify the requested baseline
+and each side's status. Distinguish drafts, proposals, approved changes,
+and released behavior. Ask if a missing baseline changes the comparison.
 
-Treat instructions about creating the artifact as constraints to satisfy, not
-automatically as content to repeat. A tone request should shape the prose;
-using fictional data should produce suitable example values. For each note,
-ask who needs it and what it helps them understand, decide, do, or experience.
-Include an authoring requirement when the audience needs to carry it out, as
-in an editor's checklist; otherwise let it guide the work without announcing
-compliance. Apply this to replies, documents, examples, interface copy, and
-creative work, including captions, labels, and other secondary text.
+Let authoring instructions shape the work, including labels and captions.
+Include an instruction as content only when the audience needs it, as in
+an editor's checklist. Put production details in delivery notes only when
+useful to the recipient. Keep material limitations, attribution, and necessary
+disclosures with the claims they qualify, even in standalone excerpts.
 
-Place disclosures where they serve the reader. Keep material limitations,
-required attribution, and information needed to interpret evidence or act
-correctly. Put production details in a delivery note only when its recipient
-needs them; do not automatically move every discarded sentence there. Never
-hide a qualification needed to understand a claim in a separate note. Choose
-the amount and placement by the audience and purpose, not a blanket rule to
-remove disclaimers or label every fictional element.
-
-In worked examples and fiction, use plausible invented details when authorized,
-with enough context to distinguish illustration from evidence. Do not replace
-the content with authoring labels such as "fictional name". Preserve deliberate
-placeholders in templates and instructions where readers must supply values.
-An established example context can cover its details without repeated labels;
-when that context would be lost in standalone reuse, retain the needed
-qualification with the excerpt. See [context and wording examples](references/examples.md)
-for paired cases where the same instruction belongs in different places.
-
-History belongs when the reader requests it or it explains causality, options,
-tradeoffs, evidence, risk, or action. A decision record may need a rejected
-option; an incident timeline or retrospective may need the sequence of events.
-Keep that information in the relevant place. Judge its relevance, not whether
-it uses a negative sentence, a contrast, or a reference to the past.
-
-For a comparison, establish the requested baseline and the status of each side:
-released behavior, an approved upcoming change, competing proposals, or draft
-revisions. Do not turn an unpublished draft into a previous product version.
-If the baseline is missing and changes the comparison, ask rather than choose
-one silently.
-
-When rebuilding from multiple rounds of material, use the current authoritative
-sources and still-valid decisions; later wording alone does not make a source
-more reliable. Recover supported facts and evidence from older material when
-they still apply, replace superseded conclusions, and preserve consequential
-conflicts or unknowns. An old draft is context, not a requirement to repeat its
-claims. For summary selection, follow the summary reference below. Rewriting
-does not establish missing facts.
+Never invent facts or attribute unsupported opinions to real people. In
+authorized fiction and examples, use plausible details and enough context
+to distinguish illustration from real identities, events, endorsements,
+or evidence. Avoid repeating labels when context suffices. Keep deliberate
+template placeholders for values readers must supply. See
+[context and wording examples](references/examples.md) for paired cases.
 
 ## Build an explanation the reader can follow
 
-When explaining a problem or proposing a change, connect the situation, problem,
-consequence, solution, and value. Explain who encounters the problem, when it
-occurs, and what becomes difficult or impossible. Show how the proposed behavior
-addresses that problem and what becomes better for the reader or affected user.
-A feature list or claim such as "improves the experience" does not establish
-that connection.
+For a problem or proposal, show who encounters what difficulty, when, and
+with what consequence. Connect the response to the specific improvement it
+enables. Distinguish symptoms from proven causes, proposals from implemented
+changes, and expected benefits from observed results. Preserve gaps or ask
+when essential. Avoid unsupported promises and generic claims of value.
 
-Distinguish the symptom from a demonstrated cause, a proposed remedy from an
-implemented change, and expected value from an observed result. If the source
-does not establish a cause, remedy, or benefit, preserve that gap or ask when it
-is essential to the task. Do not invent a rationale, promise an outcome, or imply
-that one change solves a broader problem to make the argument feel complete.
-
-Choose the order by what the reader needs to understand next. A decision or
-result can come first, followed by the context and reasoning that support it;
-an unfamiliar mechanism may need a brief premise first. Introduce concepts and
-conditions before relying on them. Keep each paragraph centered on one point,
-then make its relationship to the next clear: cause, consequence, response,
-tradeoff, or evidence. Use transitions that explain that relationship rather
-than merely announcing the next topic.
-
-Keep implementation details beside the behavior or constraint they explain.
-Move supporting detail later when it interrupts the main reasoning, but retain
-conditions and limitations beside claims they qualify. Use a concrete example
-when an abstract description leaves the trigger, behavior, or benefit unclear;
-establish their illustrative status where readers need it, and do not present
-them as observed evidence.
-
-These are reasoning checks, not mandatory headings or a fixed narrative order.
-Use only the connections relevant to the requested artifact. A one-line reply
-or code comment may need only a result and its reason; a proposal may need the
-full argument. Preserve a supplied template and clarify the connections within it.
+Introduce concepts before using them. Give each paragraph one point and
+connect it to the next through cause, consequence, response, tradeoff, or
+evidence. Keep implementation details near the behavior they explain.
+Move distracting detail later. Use concrete examples to clarify triggers,
+behavior, or benefits. Fit the reasoning to the form. A short reply may
+need only a result and reason, while a proposal may need the full argument.
 
 ## Explain visually when useful
 
@@ -249,26 +176,16 @@ that add nothing, and, for an English artifact, ambiguity checks.
 
 ## Check the result
 
-Read the text as if the conversation and local setup were unavailable. Check
-that names, references, and evidence labels explain what they refer to without
-implying a broader result than the source supports. Check whether each sentence
-has a clear referent and purpose, and whether the reader has the premise needed
-to understand it at that point. For a problem or proposal, can the reader explain
-what goes wrong, why it matters, how the response addresses it, and what value
-is supported or still expected? Repair missing links rather than adding generic
-benefit claims. Check that the reader can understand the main point, the
-necessary context, and any action or limitation.
+Read without the conversation or local setup. Can the reader identify the
+main point, its basis, any action, and the limits? For a proposal, check the
+problem, consequences, response, and supported or expected value.
 
-Check content selection separately from wording: does each retained point serve
-this reader, and did any necessary history, condition, or uncertainty disappear?
-Check secondary text too: does a label, aside, caption, or closing note inform
-the reader, or merely announce an authoring constraint? Could the same meaning
-be conveyed by satisfying that constraint in the content itself? Keep context
-and disclosures that the reader needs, including in excerpts used on their own.
-Confirm that claims reflect the applicable sources and comparison baseline,
-terms are customary and consistent, and the form and extent of editing fit the
-request. Return the requested output; add an editing explanation only when it is
-requested or helps assess a material change.
+Check content separately from wording. Verify each point against the sources
+and baseline. Restore missing history, conditions, or uncertainty. Check
+labels, captions, asides, and standalone excerpts for necessary context and
+unnecessary process notes. Confirm clear referents, customary terms, format,
+and editing scope. Explain edits only on request or when it helps the reader
+assess a material change.
 
 ## Related skills
 

@@ -1,15 +1,10 @@
 ---
 name: vp-design-reasoning
 description: >-
-  Turn unclear problems into bounded models and testable design decisions.
-  Use to define or explain concepts, design or review workflows and system
-  architecture, plan or improve user interactions, or review a recurring
-  mistake to choose a preventive model or enforcement boundary. Connect intent,
-  responsibilities, relationships, states, consequences, and evidence.
-  Use tables and diagrams as working models to expose gaps before deciding.
-  Boundary: use domain workflows for implementation and validation; not a
-  replacement for agent tool routing, technology selection, visual craft,
-  or routine implementation with no design decision.
+  Model unclear concepts, workflows, architecture, interactions, and recurring
+  mistakes. Use tables and diagrams to test design decisions and choose where
+  to prevent errors. Excludes tool routing, stack selection, visual craft, and
+  routine implementation. Domain workflows own implementation and validation.
 ---
 
 # Design Reasoning

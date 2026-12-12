@@ -1,18 +1,12 @@
 ---
 name: vp-github
 description: >-
-  Work with GitHub platform behavior that is not a Git operation: attaching
-  images, videos, or files to issues, pull requests, and comments; managing
-  artifacts for research, plans, HTML documents, and links on an issue the
-  user authored or took over; controlling
-  how Markdown renders on GitHub surfaces; waiting for PR changes through
-  GitHub Event Streams; and choosing a credential that can reach the endpoint.
-  Use for PR event subscriptions or any request to upload, attach, embed, or show a
-  local artifact on GitHub. Also use proactively when writing or editing GitHub
-  content and an available screenshot, recording, diagram, or other local file
-  would provide material evidence, even when the user did not say "upload."
-  Boundary: use vp-git for local Git work, vp-stacked-pr for stacks, and the
-  vp-pr-* skills for review workflows.
+  Manage GitHub uploads and embeds in issues, PRs, and comments, Markdown
+  rendering, credentials, PR Event Streams, and artifacts on issues the user
+  authored or took over.
+  Use proactively when writing or editing GitHub content if a local screenshot,
+  recording, diagram, or file provides material evidence. Route Git operations
+  to vp-git, dependent branches to vp-stacked-pr, and reviews to vp-pr-*.
 ---
 
 # GitHub Platform Behavior

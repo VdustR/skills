@@ -1,14 +1,10 @@
 ---
 name: vp-session-wrapup
 description: >-
-  Close out an agent session: summarize the outcome and open items,
-  preserve required results, and reclaim session-owned temporary files,
-  generated artifacts, runtime resources, and temporary configuration. Use when the
-  user ends, wraps up, hands off, or archives a session, including a
-  conditional request to clean up whatever carries no risk or an authorized
-  request to archive a completed delegated session. Boundary: use
-  vp-retro for workflow improvement analysis after identifying a strong,
-  actionable improvement candidate.
+  Close, hand off, or archive agent sessions, including conditional BYE, safe
+  cleanup, and authorized delegated archives. Verify results and open work,
+  preserve deliverables, and reclaim session-owned resources. Route actionable
+  workflow improvements to vp-retro.
 ---
 
 # Session Wrap-Up

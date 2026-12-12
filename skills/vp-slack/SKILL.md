@@ -1,15 +1,11 @@
 ---
 name: vp-slack
 description: >-
-  Send, draft, format, and check Slack messages as the signed-in user, with
-  mentions, links, threads, and attached images or files. Use when an agent
-  must post or prepare a Slack message, attach a screenshot to one, write
-  Slack formatting (standard Markdown, mrkdwn, Block Kit text, mention and
-  date tokens, escaping), or confirm how a posted message rendered. Routes
-  every operation through a fixed order: Slack connector first, then a Web API
-  token, then the web client in a browser, and computer use as the fallback.
-  Boundary: grants no permission to post and does not decide what a message
-  says.
+  Draft, format, send, or verify Slack messages as the signed-in user,
+  including threads, mentions, dates, links, escaping, Markdown, mrkdwn, Block
+  Kit, screenshots, and files. Try the Slack connector, Web API token,
+  browser, then computer use. Grants no posting authority or editorial
+  control.
 ---
 
 # Slack

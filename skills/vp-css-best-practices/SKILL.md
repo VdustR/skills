@@ -1,11 +1,10 @@
 ---
 name: vp-css-best-practices
 description: >-
-  Write, review, debug, or migrate CSS with explicit nesting selectors,
-  correct interactive states, accessible presentation, and defensive layout.
-  Use for stylesheets and CSS authored through Sass, CSS Modules, CSS-in-JS,
-  or utility systems. Boundary: owns CSS behavior and its verification; use
-  interaction and visual-design workflows for product behavior and visual direction.
+  Write, review, debug, migrate, and verify CSS nesting, interactive states,
+  accessibility, and resilient layouts in stylesheets, Sass, CSS Modules,
+  CSS-in-JS, or utilities. Leave product interactions and visual direction to
+  design workflows.
 ---
 
 # CSS Best Practices

@@ -1,13 +1,9 @@
 ---
 name: vp-test-design
 description: >-
-  Decide whether a change needs a test, write it first when a cheap test
-  path exists, and judge every new or existing test by the behavior it protects.
-  Use when writing, changing, keeping, or deleting tests during ordinary
-  feature or fix work, or when choosing between a test, a mock, and a real
-  run. Boundary: vp-minimal-repro owns reproducing a failure and validating an
-  uncertain technical premise; the repository's test tooling owns the runner
-  and conventions. This skill is not a mandate to test-drive every change.
+  Decide which tests to add, keep, change, or delete and when to use mocks or
+  real runs. Write a failing test first when cheap. Use vp-minimal-repro for
+  failures or uncertain premises. Follow repository runners and conventions.
 ---
 
 # Test Design

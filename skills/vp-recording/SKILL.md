@@ -1,19 +1,13 @@
 ---
 name: vp-recording
 description: >-
-  Capture software as a file: a still screenshot of a running interface, a
-  scripted browser walkthrough with a visible cursor and subtitles, a
-  frame-accurate render of generated or mathematical motion, or a macOS window
-  capture. Use for screenshots, before-and-after images, demo videos, screencasts,
-  walkthroughs, animated GIFs, a bug reproduction that has to be delivered as an
-  image or a video, and any request to record, film, screenshot, or show what an
-  interface is doing, including a UI behind a login. Every path ends at a file on
-  disk. The browser paths, still and video, and the render path are
-  cross-platform, though a still behind a login needs a display when the isolated
-  capture path requires interactive sign-in; capturing a native window, still or video, is macOS only.
-  Boundary: use vp-product-demo-film for narrative product-film planning,
-  vp-minimal-repro for a re-runnable reproduction that needs no image, and
-  vp-github to attach the result to an issue or pull request.
+  Save still screenshots of software, before-and-after images, scripted
+  browser walkthroughs with cursor and subtitles, demo videos, screencasts,
+  GIFs, generated motion, or visual bug reproductions to disk. Browser capture
+  and rendering are cross-platform. Native windows require macOS.
+  For interactive sign-in, a still behind a login needs a display. Route
+  narrative films to vp-product-demo-film, re-runnable nonvisual reproductions
+  to vp-minimal-repro, and GitHub attachments to vp-github.
 ---
 
 # Capture

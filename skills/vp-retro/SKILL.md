@@ -1,10 +1,9 @@
 ---
 name: vp-retro
 description: >-
-  Reflect on a recent agent session to find evidence-backed improvements to
-  collaboration, instructions, skills, or workflow. Classify recurrence, reuse
-  value, audience, and lifetime before recommending where a fix belongs.
-  Boundary: not a code or PR review.
+  Review an agent session for recurring collaboration or workflow problems.
+  Assess reuse, audience, and lifetime before recommending instruction or
+  skill changes. Excludes code and PR reviews.
 ---
 
 # Session Retrospective
