@@ -1,12 +1,11 @@
 ---
 name: vp-stack-selection
 description: >-
-  Select a technology stack for a new project, full-system refactor, rewrite,
-  port, or explicit stack evaluation. Compare ecosystem capabilities and
-  technical costs. Prefer Bun-first with one toolchain per JS/TS monorepo;
-  fall back as a whole to Node.js + pnpm only for necessary constraints without
-  a reasonable verified solution. Default to TypeScript over JavaScript for new
-  code; prefer TypeScript/Rust across ecosystems when alternatives fit equally well. Not for routine fixes, local refactoring, or isolated dependency changes.
+  Compare stacks and costs for new projects, full refactors, rewrites, ports,
+  or explicit evaluations. Prefer TypeScript and Bun across a JS/TS monorepo.
+  Switch the whole toolchain to Node.js + pnpm only for unavoidable
+  constraints. Excludes routine fixes, local refactors, and isolated
+  dependency changes.
 ---
 
 # Stack Selection

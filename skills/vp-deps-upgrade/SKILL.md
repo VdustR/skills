@@ -1,9 +1,9 @@
 ---
 name: vp-deps-upgrade
 description: >-
-  Upgrade dependencies with breaking-change and compatibility analysis. Use for
-  version bumps, outdated packages, security updates, and dependency-bot PRs.
-  Boundary: use vp-deps-migrate when replacing a library or API family.
+  Assess compatibility and breaking changes for version bumps, outdated
+  packages, security updates, and dependency-bot PRs. Use vp-deps-migrate for
+  library or API replacements.
 ---
 
 # Dependency Upgrade

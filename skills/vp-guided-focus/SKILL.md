@@ -1,9 +1,9 @@
 ---
 name: vp-guided-focus
 description: >-
-  Guide requirement clarification before planning complex work. Use when the
-  user asks to focus, align, or answer questions first. When considering it
-  proactively, ask before activating. Boundary: skip for clear, low-risk tasks.
+  Clarify requirements before complex planning when asked to focus, align, or
+  answer questions first. Ask before proactive use. Skip clear, low-risk
+  tasks.
 ---
 
 # Guided Focus

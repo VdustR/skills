@@ -7,17 +7,17 @@ recheck a fact after a major upgrade or a plan change.
 
 ## Comparison
 
-| Behavior                     | `cloudflared` Quick Tunnel     | `ngrok` (free plan)                              | `tmole`                                     |
-| ---------------------------- | ------------------------------ | ------------------------------------------------ | ------------------------------------------- |
-| Account                      | None                           | Required, with a verified email                  | None                                        |
-| HTTP                         | Yes                            | Yes                                              | Yes                                         |
-| WebSocket                    | Yes                            | Yes                                              | No: the upgrade arrives as `GET`, then `404` |
-| Server-Sent Events (SSE)     | Buffered until the stream ends | Live                                             | Buffered until the stream ends              |
-| `Host` header at the service | Tunnel hostname                | Tunnel hostname, plus `X-Forwarded-Host`         | Tunnel hostname                             |
-| `X-Forwarded-Proto`          | `https`                        | `https`                                          | Not sent                                    |
-| New URL ready                | Can take a minute or more      | Immediately                                      | Immediately                                 |
-| URL on restart               | New random hostname            | New, unless the dev domain is requested          | New random prefix                           |
-| URL contents                 | Random words                   | Default: hex prefix and the public IP address    | Random prefix and the public IP address     |
+| Behavior | `cloudflared` Quick Tunnel | `ngrok` (free plan) | `tmole` |
+| --- | --- | --- | --- |
+| Account | None | Required, with a verified email | None |
+| HTTP | Yes | Yes | Yes |
+| WebSocket | Yes | Yes | No: the upgrade arrives as `GET`, then `404` |
+| Server-Sent Events (SSE) | Buffered until the stream ends | Live | Buffered until the stream ends |
+| `Host` header at the service | Tunnel hostname | Tunnel hostname, plus `X-Forwarded-Host` | Tunnel hostname |
+| `X-Forwarded-Proto` | `https` | `https` | Not sent |
+| New URL ready | Can take a minute or more | Immediately | Immediately |
+| URL on restart | New random hostname | New, unless the dev domain is requested | New random prefix |
+| URL contents | Random words | Default: hex prefix and the public IP address | Random prefix and the public IP address |
 
 ## `cloudflared` Quick Tunnel
 

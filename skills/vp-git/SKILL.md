@@ -1,13 +1,10 @@
 ---
 name: vp-git
 description: >-
-  Handle personal Git and GitHub workflows, including commits, repository
-  setup, gitignore files, cleanup, and pull request descriptions and lifecycle
-  decisions. Use for Git changes that need safety, repository conventions, or
-  host-aware evidence.
-  Boundary: use vp-stacked-pr for stacks of dependent PRs or branches, and the
-  specialized PR skills for briefing, checklist verification, review follow-up,
-  or comment resolution.
+  Handle personal Git commits, repository setup, gitignore, cleanup, and
+  GitHub PR descriptions and lifecycle. Route dependent branches to
+  vp-stacked-pr and PR briefings, checklists, review follow-up, and comment
+  resolution to specialized skills.
 ---
 
 # Git Workflows

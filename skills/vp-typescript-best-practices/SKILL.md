@@ -1,15 +1,13 @@
 ---
 name: vp-typescript-best-practices
 description: >-
-  Use when writing, reviewing, refactoring, or fixing TypeScript (.ts, .tsx,
-  .mts, .cts), designing type-level APIs and data-sharing contracts, validating
-  runtime data or type guards, adding type tests, or investigating slow type
-  checking. Also use for tsconfig/project setup, multiple tsconfigs,
-  environment-specific builds, conflicting ambient globals, library integrations,
-  browser/Node isolation, project references, strictest, erasableSyntaxOnly,
-  ts-reset, incremental caches, native compiler compatibility, and type-check
-  coverage in single packages or TypeScript monorepos. Boundary: does not own
-  non-TypeScript monorepo or general workspace setup.
+  Write, review, refactor, or fix TypeScript (.ts, .tsx, .mts, .cts), type
+  APIs, data contracts, runtime validation, guards, and type tests. Diagnose
+  slow checks, coverage, tsconfig, build targets, ambient globals, library
+  integrations, browser/Node isolation, project references, strictest,
+  erasableSyntaxOnly, ts-reset, incremental caches, and native compiler
+  compatibility across packages or monorepos. Excludes general workspace
+  setup.
 ---
 
 # TypeScript Best Practices

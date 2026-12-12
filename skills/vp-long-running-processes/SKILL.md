@@ -1,10 +1,9 @@
 ---
 name: vp-long-running-processes
 description: >-
-  Safely reuse, start, inspect, stop, or restart persistent processes such as
-  servers, watchers, browsers, and background agents, including local daemons
-  exposed through stable named URLs. Boundary: not for one-shot commands that
-  naturally exit.
+  Manage persistent servers, watchers, browsers, background agents, and local
+  daemons with stable URLs. Use for reuse, startup, inspection, shutdown, or
+  restart. Excludes one-shot commands.
 ---
 
 # Long-Running Processes

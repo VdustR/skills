@@ -1,13 +1,9 @@
 ---
 name: vp-stacked-pr
 description: >-
-  Build, submit, merge, and repair stacks of dependent pull requests, merge
-  requests, or branches. Use when a change is split across layers that each depend
-  on the one below, when a dependent branch broke after its parent merged, or when
-  choosing between GitHub's native stacks and a manual rebase. Platform automation
-  exists on GitHub only; the manual repair path is plain Git and works on GitLab,
-  Gitea, or any other host. Boundary: use vp-git for single-branch commits,
-  cleanup, and ordinary PR lifecycle work.
+  Build, submit, merge, or repair dependent PRs, merge requests, and branches,
+  including broken stacks after parent merges. Choose GitHub native stacks or
+  manual Git rebases on any host. Use vp-git for ordinary single-branch work.
 ---
 
 # Stacked Pull Requests

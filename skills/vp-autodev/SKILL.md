@@ -1,16 +1,10 @@
 ---
 name: vp-autodev
 description: >-
-  Deliver a valid issue or development task through its authorized endpoint.
-  Choose the work needed at each decision:
-  validate, research, design, plan delivery units, implement, verify, publish
-  for review, observe feedback, reconcile, integrate, and release. Use for
-  end-to-end development in repositories the user owns or is authorized to
-  change. Boundary: use a narrower dependency, reproduction, checklist, or PR
-  skill when the request covers only that step. AUTO supports to all pass, to
-  merge, and to release (the default). Repository policy, ownership, and
-  safety gates determine which transitions are allowed. It does not authorize
-  unrelated fixes or writes outside the selected endpoint.
+  Deliver development tasks end to end in authorized repositories. AUTO stops
+  at all pass, merge, or release (default), subject to ownership, policy,
+  safety, and scope. Route isolated dependency, reproduction, checklist, or PR
+  tasks to their specific skills.
 ---
 
 # AUTO Development
@@ -52,20 +46,6 @@ diff and required repository checks. A failure with competing explanations
 needs research before choosing a fix. A cross-repository contract change also
 needs the per-repository plan below. Apply each policy gate at its named
 transition even when adjacent decisions can be made together.
-
-| Phase | Outcome |
-|-------|---------|
-| validate | A current issue disposition and acceptance criteria |
-| research | Validated technical premises for the next design decision |
-| design | A solution that fits the repository, with material trade-offs resolved |
-| plan delivery units | A recorded decision on how the change ships |
-| implement | The smallest coherent change on a working branch, committed and pushed once verify passes |
-| verify | Evidence that the change repairs the behavior and preserves the rest |
-| publish for review | A self-contained PR, Draft until its gates pass, then Ready |
-| observe feedback | Every repository-defined signal read against the current head |
-| reconcile | A complete final snapshot after the last mutation |
-| integrate | The change merged, or the bounded terminal state this repository allows |
-| release | The published result verified, or a recorded reason no release is needed |
 
 Keep evidence for each decision from validate through release.
 
@@ -249,25 +229,14 @@ read cannot establish that feedback is handled. Apply the verification and
 convergence rules below to findings and fixes. When all pre-Ready gates pass,
 complete the Draft-to-Ready transition described under publish for review.
 
-After Ready, perform the passive automated-review observation described in
-`references/automated-review-observation.md`. Invoking Codex or another
-automated reviewer is not a default step in this workflow. Invoke one when
-the user or a repository procedure explicitly asks for that action; an
-installed integration, historical bot activity, or a documented trigger
-command does not make invocation automatic; the one exception is the
-documented re-trigger of a gating verdict described under Terminal state. Do not wait for an automated
-reviewer that has not started, and do not make a missing terminal signal a
-standalone merge blocker. For a repository-defined optional review that was
-requested or started, make a reasonable repository-supported retrigger
-attempt before temporarily proceeding without it. Repeated failures,
-exhausted quota, or excessive delay may justify proceeding when required
-evidence is otherwise complete. Use about one hour as a default reference
-for unattended work, not a fixed deadline; adapt the retry and observation
-window to repository conventions, progress, risk, and cost. Record the
-evidence and rationale. Route every actionable item that actually appears
-through `vp-pr-comment-resolver`. A repository-required review cannot be
-degraded for failure, quota, or delay; keep it blocked until recovery and
-completion, or until the user explicitly directs the next action.
+After Ready, follow [automated review observation](references/automated-review-observation.md)
+for invocation, retries, optional review delays, and the final snapshot.
+Observe passively unless the user or repository procedure explicitly asks
+for invocation or the gating exception under Terminal state applies. Do not
+wait for an unstarted, unrequested reviewer. Retry a requested or started
+optional review when supported before proceeding without it. Record why.
+Required reviews remain blocking. Route actionable feedback through
+`vp-pr-comment-resolver`.
 
 ### Reconcile
 
@@ -375,26 +344,19 @@ and repeats the command ready to paste, so the user can still start it.
 
 ## Cross-repository delivery
 
-When the change spans repositories or depends on a change elsewhere, follow
-[references/cross-repository.md](references/cross-repository.md). Each
-repository is delivered under its own rules, read from that repository and
-never carried over; the brief for each leg names those rule files and says
-they override anything assumed. The orchestrating session fills each repository's
-brief section and writes an orchestration plan before any leg starts: execution order
-in dependency terms, the risk of each leg failing or shipping alone, a
-concrete and already-available rollback per leg, and the verification that
-gates the next leg. A leg without a rollback, whose rollback leaves another leg
-broken, or with material risk goes to the user before anything starts, and a
-leg that cannot be rolled back runs last.
-Each other repository is delivered in its own session or delegate. Run the
-readiness check immediately before starting that leg. Record its delivery
-owner, user reporting contact, and any separate archive authorization in the
+For changes spanning or depending on other repositories, follow
+[cross-repository delivery](references/cross-repository.md) before any leg starts.
+Record each repository's own rules, delivery brief, dependencies, risk of shipping
+alone or failing, rollback, and verification gates. Ask first about material risk or
+missing or incompatible rollbacks. Put irreversible legs last.
+
+Use a separate session or delegate per other repository. Record ownership,
+reporting, and separate archive authority in the
 [coordination brief](references/cross-repository.md#coordinate-by-assignment).
-After dispatch, apply the
+Run readiness immediately before each leg, producers first. Apply the
 [grouping checkpoint](references/cross-repository.md#group-sessions-after-dispatch)
-when the child has a canonical session identity. Producer legs start before
-consumer legs. Verify each delegate's report against the plan. If a leg fails
-verification, stop the run and execute its rollback if anything shipped.
+once each child has a canonical identity. Verify each result against the plan.
+On failure stop and roll back anything shipped.
 
 ## Terminal state
 

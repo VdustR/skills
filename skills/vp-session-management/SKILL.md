@@ -1,14 +1,11 @@
 ---
 name: vp-session-management
 description: >-
-  Manage task relationships across agent sessions: automatically distinguish
-  independent tasks from subtasks, coordinate delivery, reporting, dependencies,
-  and responsibility transfers, and manage authorized session names and groups.
-  Use for session delegation or continuation, naming requests, or when a durable
-  objective becomes clear or changes under a standing naming policy.
-  Boundary: grants no session-operation authority; domain workflows own execution
-  and verification, and vp-session-wrapup owns closeout. Harness failures do not
-  block the underlying task.
+  Classify and coordinate independent sessions and subtasks, delegation,
+  continuation, dependencies, reporting, and transfers. Handle naming and
+  grouping on request or when standing policy covers a new or changed
+  objective. Grants no authority. Domain workflows own delivery and
+  vp-session-wrapup owns closeout. Continue through harness failures.
 ---
 
 # Session Management

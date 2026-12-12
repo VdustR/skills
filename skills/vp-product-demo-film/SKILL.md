@@ -1,13 +1,10 @@
 ---
 name: vp-product-demo-film
 description: >-
-  Create story-driven product demo and promotional films that show a user's
-  problem, the product in use, and a meaningful outcome. Use for narrative
-  software videos, launch films, feature introductions in several languages,
-  or turning a feature walkthrough into a story. Requires the hyperframes
-  skill for HyperFrames production.
-  Boundary: use vp-recording for capture mechanics and evidence recordings;
-  this skill owns story, choreography, and editorial review.
+  Plan, choreograph, and review narrative software demos, launch films, and
+  multilingual feature walkthroughs showing a problem, product use, and
+  outcome. HyperFrames production requires hyperframes. Route capture and
+  evidence recordings to vp-recording.
 ---
 
 # Product Demo Film

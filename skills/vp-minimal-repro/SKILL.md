@@ -1,13 +1,11 @@
 ---
 name: vp-minimal-repro
 description: >-
-  Isolate an observed failure or uncertain external-system behavior in a small,
-  re-runnable check. Use before implementation when an uncertain technical
-  premise affects the design, before repeating a full-system or end-to-end run to
-  confirm the same library, service, runtime, OS, or device behavior, or when
-  preparing a standalone reproduction to share. Preserve verified observations
-  and their reuse conditions. Boundary: establishes a bounded behavior or
-  failure; not a substitute for integration acceptance or a report-filing workflow.
+  Isolate failures or uncertain library, service, runtime, OS, or device
+  behavior in a reusable reproduction. Use when uncertainty could change
+  the design, before repeating a full run to check the same premise, or
+  when sharing a repro. Preserve evidence and reuse conditions. Excludes
+  integration acceptance and issue filing.
 ---
 
 # Minimal Reproduction

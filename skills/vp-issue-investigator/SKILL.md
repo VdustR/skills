@@ -1,11 +1,9 @@
 ---
 name: vp-issue-investigator
 description: >-
-  Investigate a suspected software problem, decide whether it is real and still
-  relevant, find related issues, and prepare or file an evidence-backed issue.
-  Use for findings from repository scans, bug reports, regressions, or problems
-  discovered during development. Boundary: establishes and records the problem;
-  use an implementation workflow to fix it.
+  Investigate reports, scan findings, regressions, or problems found during
+  development. Verify relevance, find related issues, and prepare or file an
+  evidence-backed issue. Leave fixes to implementation workflows.
 ---
 
 # Issue Investigator

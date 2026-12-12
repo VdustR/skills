@@ -1,9 +1,8 @@
 ---
 name: vp-checklist-runner
 description: >-
-  Verify and update checklist items in GitHub PRs or issues. Use when asked to
-  run, verify, or check off an existing checklist. Boundary: not for authoring a
-  checklist or resolving review comments.
+  Verify and check off existing GitHub PR or issue checklists. Excludes
+  checklist creation and review feedback.
 ---
 
 # Checklist Runner
