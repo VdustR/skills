@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Pixel Art"
   short_description: "Create and review native-grid pixel artwork"
-  default_prompt: "Use $vp-pixel-art to create, adapt, or review authored native-grid pixel artwork including repeating textures or Wang tiles when requested, with the declared palette, platform, and use-size constraints."
+  default_prompt: "Use $vp-pixel-art to create, reconstruct, adapt, edit, or review native-grid art under the declared palette, platform, and size constraints. Apply character, tracing, grid recovery, game rendering, or Wang tile guidance as needed."
