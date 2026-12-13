@@ -1,11 +1,11 @@
 ---
 name: vp-pixel-art
-description: Create, reconstruct, adapt, edit or visually review genuine pixel art on a deliberate native grid, from a brief or reference, including sprites, scenes, icons, seamless textures, Wang tiles and constrained platform styles. Use for authored pixels and palette/platform requirements, not CSS pixel spacing or raster art that only looks pixelated.
+description: Create, reconstruct, adapt, edit or visually review genuine pixel art on a deliberate native grid, from a brief or reference, including character sprite sheets, animation, scenes, icons, seamless textures, Wang tiles, and constrained platform styles. Use for tracing onto a grid, recovering pixel grids, enforcing palette limits, and checking in-game rendering. Exclude CSS spacing and requests for a pixelated appearance alone.
 ---
 
 # Pixel artwork
 
-Produce deliberate native-grid artwork with editable source and exact-size exports for the declared use. Reconstructing a reference is one mode; direct pixel construction from a brief is supported.
+Work directly on the intended pixel grid from a brief or an inspected reference. For production, keep editable source and export at the exact requested size.
 
 ## Choose the work
 
@@ -15,7 +15,12 @@ Read [review gates](references/review-gates.md) for the task's acceptance contra
 
 Inspect an existing asset/source before modifying it. Record essential identity, detail roles, style, permitted adaptations, actual sizes/backgrounds and required consuming actions. Scale this contract to the task. Review mode is read-only unless fixes are requested. Preserve approved unusual styles and accepted versions.
 
-For repeating pixel textures or edge-matched tilesets, read [tiling and Wang tiles](references/tiling-and-wang-tiles.md) for construction, validation methods, acceptance baselines, and a controlled probe.
+Read the guides that apply to the requested work. Combine them as needed within the selected mode. For example, a review of an existing walk cycle in a game uses the character and rendering checks without redrawing anything.
+
+- [Characters and sprite sheets](references/characters.md) covers proportions, poses, directions, animation, and sheet assembly.
+- [Reference reconstruction](references/reconstruction.md) covers redrawing, tracing, and recovering a grid from enlarged or generated art. Skip it for direct creation from a brief.
+- [Game rendering](references/game-rendering.md) covers shared scale, lighting, camera motion, and tests in the target game.
+- [Tiling and Wang tiles](references/tiling-and-wang-tiles.md) covers repeating textures, edge matching, and a controlled probe.
 
 ## Establish the target
 
@@ -23,7 +28,7 @@ Declare native dimensions, aspect/pixel aspect, palette/alpha limits, minimum re
 
 Establish the artwork's visual role. For a background, judge material readability and competition with the intended foreground at actual viewing scale; more detail or contrast is not automatically better. Preserve accepted alternatives unless the user requests a replacement, and distinguish a different style from an evidenced improvement.
 
-For a reference, allocate identity-bearing features to actual pixels before polishing. Record what will be simplified, rearranged or omitted and why; preserve required object/function/action readings. Do not reduce a high-resolution source and call it deliberate pixel construction without inspecting and authoring the native result.
+For new artwork, block in the silhouette and major light and dark shapes first. Spend the remaining pixels on features that identify the subject or explain its action. For a set, compare the assets side by side at their intended relative sizes before detailing them.
 
 ## Construct and inspect
 
