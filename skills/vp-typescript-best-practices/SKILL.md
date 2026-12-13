@@ -3,7 +3,7 @@ name: vp-typescript-best-practices
 description: >-
   Write, review, refactor, or fix TypeScript (.ts, .tsx, .mts, .cts), type
   APIs, data contracts, runtime validation, guards, and type tests. Diagnose
-  slow checks, coverage, tsconfig, build targets, ambient globals, library
+  slow checks, coverage, Oxlint setup, tsconfig, build targets, ambient globals, library
   integrations, browser/Node isolation, project references, strictest,
   erasableSyntaxOnly, ts-reset, incremental caches, and native compiler
   compatibility across packages or monorepos. Excludes general workspace
@@ -12,26 +12,14 @@ description: >-
 
 # TypeScript Best Practices
 
-Follow the repository's compiler settings, style, supported runtime, and public
-API conventions before applying fallback preferences. Inspect the installed
-compiler and library versions before relying on inference or schema APIs.
+Check repository conventions, runtime targets, and installed versions.
 
-## Select the task
-
-Read the references needed for the actual decision:
-
-| Task | Start with |
-| --- | --- |
-| Values, fixtures, callbacks, or prop construction | [Consumer contracts](references/consumer-contracts.md) and the relevant type reference |
-| Untrusted data, custom guards, or assertion functions | [Runtime validation](references/runtime-schemas.md) |
-| Generic inference, API results, mutation, or shared data | [Public API contracts](references/public-api.md) |
-| Slow type checking or costly type utilities | [Type performance](references/type-performance.md) |
-| tsconfig, builds, ambient globals, project caches, or coverage | [Project setup](references/setup.md), then configuration/verification as needed |
-
-For TypeScript implementation, errors, and review, use the code workflow below.
-Apply the project strategy to TypeScript packages in a monorepo; monorepo layout
-alone does not select this skill. A code-only change does not authorize setup
-changes, tool replacement, or unrelated style refactoring.
+Enforce mechanical rules through lint. When setup is in scope, use the
+strictest type-aware Oxlint settings compatible with the project. Skip only
+checks the type checker already covers in full. If the repository has no
+array style convention, prefer `Array<T>` and `ReadonlyArray<T>` for visible
+array types and enforce that preference through lint when authorized.
+For code-only tasks, report coverage gaps without changing tooling.
 
 ## Code workflow
 
@@ -46,27 +34,22 @@ changes, tool replacement, or unrelated style refactoring.
    types from the chosen parsing contract.
 4. Model valid states with discriminated unions and exhaustive handling. Use
    generics only for real relationships; preserve useful literal precision.
-5. Verify with the repository's actual compiler, type-test runner, and runtime
-   tests. Check accepted and rejected inputs. A passing command proves nothing
-   about a file that the command never includes.
+5. Run repository lint and type checks separately. Default to `bun check` for
+   type checking. Verify coverage and test valid and invalid inputs at both
+   compile time and runtime.
 
-Avoid `any`, unchecked double assertions, wrapper object types, and duplicate
-source-of-truth types. Localize a necessary escape hatch, explain why safer
-alternatives fail, and verify the invariant that the compiler cannot prove.
+Localize exceptions, explain why safer alternatives fail, and verify the invariant.
 
-## References
+## Read only what the task needs
 
-Read only the reference relevant to the task:
-
-- [Project setup](references/setup.md): effective configuration, strictest,
-  application-scoped ts-reset, and the setup workflow.
+- [Project setup](references/setup.md): start here for tsconfig, builds, globals,
+  and coverage in single packages or monorepos. Check strictest and app-only ts-reset.
 - [Project configuration](references/project-configuration.md): environment and
   integration boundaries, build variants, monorepo package projects, and caches.
 - [Project verification](references/project-verification.md): full file/environment
   coverage, conflicting globals, build outputs, and cache correctness.
-- [Code style](references/code-style.md): inference and local conventions.
 - [Consumer contracts](references/consumer-contracts.md): `satisfies`, fresh
-  literals, conditional spreads, mapped fixtures, and assertions.
+  literals, conditional spreads, mapped fixtures, callbacks, props, and assertions.
 - [Runtime validation](references/runtime-schemas.md): guards, assertion functions,
   parsing behavior, and schema input/output types.
 - [Public API contracts](references/public-api.md): inference sources, literal
