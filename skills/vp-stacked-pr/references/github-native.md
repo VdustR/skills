@@ -38,3 +38,31 @@ merge method explicitly. GitHub merges those layers atomically or queues
 them when required. Verify completion and check the remaining PRs' bases
 and heads after server-side rebasing, including squash merges. For conflicts,
 inspect `gh stack rebase --help` before resolving, continuing, or aborting.
+
+### Merge without the extension
+
+The synchronous merge endpoint does not support stacked PRs, so `gh pr merge`
+can refuse a stack member. Use the
+[asynchronous merge API](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously),
+which GitHub documents as required for stacked PRs:
+
+1. Read the PR's stack position from its remote metadata, and merge from the
+   lowest layer you intend to land; the request also merges every open PR
+   below the selected one.
+2. Send `PUT repos/<owner>/<repo>/pulls/<number>/merge-async` with `sha` set
+   to the verified head, an explicit `merge_method`, and `merge_action` set to
+   `direct_merge` or, when the base uses a merge queue, `merge_queue`.
+   `commit_title` and `commit_message` apply only to direct merges.
+3. Read the returned id and wait on
+   `GET repos/<owner>/<repo>/pulls/<number>/merge-async/<uuid>` until the state
+   is `merged`, `enqueued`, or `failed`. GitHub keeps the result for 24 hours.
+
+### After a stacked merge
+
+GitHub can rewrite the remaining stack branches onto the new base and retarget
+the next PR. Before any local merge or push on those branches, fetch every
+layer, compare each old and new tree, and adopt the remote branch instead of
+merging the new base into the old one; pushing the old history is rejected or
+undoes the rewrite. A PR whose base is a stack branch but which is not itself a
+stack member is not rewritten. Update it against its rewritten base, and
+confirm the result tree matches the intended change before pushing.
