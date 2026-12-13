@@ -30,6 +30,17 @@ skills/
 - Do not hardcode machine-specific absolute paths.
 - Do not include secrets or credential material.
 - Keep public skill docs in American English.
+- Keep skills free of organization-specific values such as company, bot, or
+  channel names, channel ids, and policy thresholds. Organization policy belongs
+  in an overlay skill or repository rule that attaches by name, as
+  `vp-autodev`'s Policy overlays section defines.
+- Refer to another workflow's phases, gates, and attach points by name, never
+  by step number; numbers break when steps are added or reordered.
+- In domain skills, call desktop control "computer use" and treat it as the
+  last-resort fallback. Keep only what the target app needs, such as which
+  control to use and what to confirm. Do not name computer-use tools, their
+  commands, or per-tool status; tool selection belongs to interaction routing,
+  and per-tool test evidence belongs in session notes.
 
 ## Related Skills Convention
 
