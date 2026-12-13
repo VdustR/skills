@@ -23,7 +23,7 @@ expected satisfies typeof actual;
 ({ id: 1 } satisfies typeof expected);
 ```
 
-`@ts-expect-error` needs a reason and a check that fails when the error disappears.
+Verify that removing the intended error makes the `@ts-expect-error` test fail.
 Ensure `.test-d.ts` files actually run under the configured compiler or type-test
 runner. Declaration-only `.d.ts` files have different rules: executable assertions
 belong in checked `.ts` type tests or the framework's supported format. Account

@@ -60,10 +60,9 @@ variant rather than treating a broad union as the intended contract. Keep the
 check where the factory or callback creates the value; an output array annotation
 does not restore freshness inside its callbacks.
 
-Use typed full defaults in factories, then apply typed overrides. Avoid
-`as Entity`, `as unknown as Entity`, and non-null assertions to hide missing
-fields. Guard a nullable lookup once and use its narrowed binding; prefer
-value-driven loops or `.entries()` over unchecked indexed access.
+Build complete typed defaults before applying fixture overrides. Guard a
+nullable lookup once and reuse its narrowed binding. Prefer value-driven loops
+or `.entries()` over unchecked indexed access.
 
 Use `flatMap` when dropping and transforming values belong to the same decision;
 do not assume it is faster without measurements. Keep independent named filters
