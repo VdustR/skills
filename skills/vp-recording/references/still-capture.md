@@ -154,11 +154,12 @@ Verified in this sequence: session state carried by the profile changed the
 rendered page, the screenshot captured the signed-in view, and the profile
 directory was created and confirmed removed in the same run.
 
-This sequence is for a login that begins and ends inside one capture. Route to
-vp-agent-browser-session instead when the profile has to survive the task, or when
-the login needs complete Chrome state such as IndexedDB, service workers, or SSO.
-That skill owns managed profile identity, permissions, and deletion; do not
-reimplement its lifecycle here.
+This sequence is for a login that begins and ends inside one capture. When the
+profile has to survive the task, or the login needs complete Chrome state such
+as IndexedDB, service workers, or SSO, use the installed browser tool's own
+persistent profile instead: an agent-browser profile, or a dedicated Chrome
+profile connected to BrowserSkill. Follow that tool's guidance for profile
+identity and deletion, and never use the user's daily profile.
 
 ### A later capture can go headless, conditionally
 

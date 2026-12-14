@@ -50,10 +50,6 @@ reference it from your agent instructions when that is the desired behavior.
 
 ## Skills
 
-### vp-agent-browser-session
-
-Manage persistent agent-browser sessions with dedicated Chrome profiles.
-
 ### vp-autodev
 
 Take an owned-repository issue or development task through validation,

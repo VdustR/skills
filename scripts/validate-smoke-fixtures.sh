@@ -58,7 +58,6 @@ required_skills=(
   "vp-creative-video"
   "vp-sound-design"
   "vp-github"
-  "vp-agent-browser-session"
   "vp-session-management"
   "vp-session-wrapup"
   "vp-retro"
@@ -97,7 +96,6 @@ recording_still_capture="skills/vp-recording/references/still-capture.md"
 recording_web_demo="skills/vp-recording/references/web-demo.md"
 recording_cursor="skills/vp-recording/references/cursor-and-clicks.md"
 github_fixture="fixtures/smoke/vp-github.md"
-agent_browser_session_fixture="fixtures/smoke/vp-agent-browser-session.md"
 vp_skills_fixture="fixtures/smoke/vp-skills.md"
 session_wrapup_fixture="fixtures/smoke/vp-session-wrapup.md"
 autodev_fixture="fixtures/smoke/vp-autodev.md"
@@ -522,9 +520,9 @@ require_pattern "skills/vp-recording/references/subtitles.md" 'keycast says what
   "vp-recording subtitle guidance must distinguish explanation from input"
 # AGENTS.md keeps required routing in the frontmatter or main workflow, so a
 # handoff that only appears under Related skills does not establish routing.
-if ! awk '/^## Related skills$/{exit} {print}' "$recording_skill" \
-  | grep -Fq 'vp-agent-browser-session'; then
-  fail "vp-recording must state the managed-profile handoff outside Related skills"
+if ! awk '/^## Related skills$/{exit} {print}' "$recording_skill" | tr '\n' ' ' \
+  | grep -Eq 'agent-browser profile, or a dedicated +Chrome profile connected to BrowserSkill'; then
+  fail "vp-recording must route persistent logins to agent-browser or BrowserSkill outside Related skills"
 fi
 
 require_pattern "$github_fixture" 'referenced private-repository asset returned' \
@@ -558,21 +556,6 @@ require_pattern skills/vp-github/references/attachments.md 'README or discussion
 require_pattern skills/vp-github/references/attachments.md 'curl --config -' \
   "vp-github must retain an executable secure legacy upload fallback"
 
-require_pattern "$agent_browser_session_fixture" 'dedicated managed profiles?' \
-  "vp-agent-browser-session fixture must cover dedicated managed profiles"
-require_pattern "$agent_browser_session_fixture" 'installed.*agent-browser skill' \
-  "vp-agent-browser-session fixture must prefer installed agent-browser guidance"
-require_pattern "$agent_browser_session_fixture" 'CLI-bundled.*(fallback|authoritative|authority)' \
-  "vp-agent-browser-session fixture must cover CLI-bundled guidance fallback"
-require_pattern "$agent_browser_session_fixture" 'GitHub.*not.*automatic|do not.*fetch GitHub' \
-  "vp-agent-browser-session fixture must reject automatic GitHub fallback"
-require_pattern "$agent_browser_session_fixture" 'delete.*marker|marker.*delete' \
-  "vp-agent-browser-session fixture must cover marker-guarded deletion"
-require_pattern "$agent_browser_session_fixture" 'running profiles?.*not deleted|in use.*Chrome' \
-  "vp-agent-browser-session fixture must cover in-use profile deletion refusal"
-require_pattern "$agent_browser_session_fixture" 'worktree-scoped' \
-  "vp-agent-browser-session fixture must cover stable worktree sessions"
-
 require_pattern "$session_wrapup_fixture" 'risk-free cleanup authorization does not extend' \
   "vp-session-wrapup fixture must cover bounded risk-free cleanup authorization"
 require_pattern "$session_wrapup_fixture" 'pre-existing.*(not remove|reported)|predates' \
@@ -583,135 +566,5 @@ require_pattern "$session_wrapup_fixture" 'uncertainty.*report|report, not remov
   "vp-session-wrapup fixture must cover report-on-uncertainty"
 require_pattern "$session_wrapup_fixture" 'Name each item before removing|named before execution' \
   "vp-session-wrapup fixture must cover naming removals before execution"
-
-tmp_home="$(mktemp -d)"
-fake_profile_pid=""
-cleanup() {
-  if [ -n "$fake_profile_pid" ]; then
-    kill "$fake_profile_pid" 2>/dev/null || true
-  fi
-  rm -rf "$tmp_home"
-}
-trap cleanup EXIT
-sessionctl="skills/vp-agent-browser-session/scripts/agent-browser-sessionctl"
-fake_bin="$tmp_home/bin"
-mkdir -p "$fake_bin"
-cat > "$fake_bin/agent-browser" <<'EOF'
-#!/usr/bin/env bash
-set -euo pipefail
-
-case "$*" in
-  --version)
-    printf 'agent-browser 0.test\n'
-    ;;
-  'skills path core')
-    printf '/test/agent-browser/core\n'
-    ;;
-  'skills get core --full')
-    printf '# agent-browser core\n'
-    ;;
-  'session id --scope worktree --prefix '*)
-    printf '%s-worktree\n' "$6"
-    ;;
-  *)
-    printf '%s\n' "$*"
-    ;;
-esac
-EOF
-chmod +x "$fake_bin/agent-browser"
-export PATH="$fake_bin:$PATH"
-
-[ -x "$sessionctl" ] || fail "$sessionctl is missing or not executable"
-
-file_mode() {
-  stat -c '%a' "$1" 2>/dev/null || stat -f '%Lp' "$1" 2>/dev/null || printf 'unknown'
-}
-
-doctor_output="$(HOME="$tmp_home" "$sessionctl" doctor)" \
-  || fail "agent-browser-sessionctl doctor must pass in this repository test environment"
-printf '%s\n' "$doctor_output" | grep -Fq 'root:' \
-  || fail "agent-browser-sessionctl doctor must print the profile root"
-mkdir -p "$tmp_home/.agents/chrome-profiles"
-chmod 755 "$tmp_home/.agents/chrome-profiles"
-HOME="$tmp_home" "$sessionctl" create test-profile >/dev/null
-[ "$(file_mode "$tmp_home/.agents/chrome-profiles")" = "700" ] \
-  || fail "agent-browser-sessionctl must create profile root with mode 700"
-[ "$(file_mode "$tmp_home/.agents/chrome-profiles/test-profile")" = "700" ] \
-  || fail "agent-browser-sessionctl must create profiles with mode 700"
-grep -Fxq 'tool=vp-agent-browser-session' "$tmp_home/.agents/chrome-profiles/test-profile/.vp-chrome-profile" \
-  || fail "agent-browser-sessionctl create must write a tool marker"
-HOME="$tmp_home" "$sessionctl" list | grep -Fq 'test-profile' \
-  || fail "agent-browser-sessionctl list must show created profiles"
-HOME="$tmp_home" "$sessionctl" session-id test-profile | grep -Fq 'test-profile' \
-  || fail "agent-browser-sessionctl must derive a prefixed session id"
-HOME="$tmp_home" "$sessionctl" core-skill | grep -Fq 'agent-browser core' \
-  || fail "agent-browser-sessionctl must load CLI-bundled core guidance"
-run_output="$(HOME="$tmp_home" "$sessionctl" run test-profile open https://example.com)"
-printf '%s\n' "$run_output" \
-  | grep -Fq -- "--session test-profile-worktree --profile $tmp_home/.agents/chrome-profiles/test-profile open https://example.com" \
-  || fail "agent-browser-sessionctl run must bind the stable session and managed profile"
-reject_managed_override() {
-  if HOME="$tmp_home" "$sessionctl" run test-profile "$@" >/dev/null 2>&1; then
-    fail "agent-browser-sessionctl run accepted $*"
-  fi
-}
-reject_managed_override open https://example.com --profile /tmp/override
-reject_managed_override open https://example.com --restore
-reject_managed_override --session-name other snapshot
-reject_managed_override snapshot --session-name=other
-reject_managed_override snapshot --provider ios
-reject_managed_override snapshot -p ios
-reject_managed_override connect 9222
-reject_managed_override --headed connect 9222
-reject_managed_override close --all
-reject_managed_override --headed close --all
-reject_managed_override batch "close --all"
-reject_managed_override --headed true close --all
-reject_managed_override snapshot --config other.json
-reject_managed_override snapshot --session-name other
-HOME="$tmp_home" "$sessionctl" run test-profile close | grep -Fq ' close' \
-  || fail "managed close must remain available"
-HOME="$tmp_home" "$sessionctl" run test-profile --headed fill '#query' connect | grep -Fq ' fill #query connect' \
-  || fail "a field value is not a connection command"
-mkdir -p "$tmp_home/.agents/chrome-profiles/adopted/Default"
-touch "$tmp_home/.agents/chrome-profiles/adopted/Local State"
-HOME="$tmp_home" "$sessionctl" adopt adopted --yes >/dev/null
-grep -Fxq 'tool=vp-agent-browser-session' "$tmp_home/.agents/chrome-profiles/adopted/.vp-chrome-profile" \
-  || fail "agent-browser-sessionctl adopt must write a tool marker"
-HOME="$tmp_home" "$sessionctl" delete adopted --yes >/dev/null
-mkdir -p "$tmp_home/.agents/chrome-profiles/adopt-in-use/Default"
-touch "$tmp_home/.agents/chrome-profiles/adopt-in-use/Local State"
-bash -c 'trap "exit 0" TERM; while :; do sleep 1; done' \
-  agent-browser-sessionctl-test "--user-data-dir=$tmp_home/.agents/chrome-profiles/adopt-in-use" &
-fake_profile_pid="$!"
-if HOME="$tmp_home" "$sessionctl" adopt adopt-in-use --yes >/dev/null 2>&1; then
-  fail "agent-browser-sessionctl adopt must refuse profiles that appear in use"
-fi
-kill "$fake_profile_pid" 2>/dev/null || true
-wait "$fake_profile_pid" 2>/dev/null || true
-fake_profile_pid=""
-HOME="$tmp_home" "$sessionctl" adopt adopt-in-use --yes >/dev/null
-HOME="$tmp_home" "$sessionctl" delete adopt-in-use --yes >/dev/null
-mkdir -p "$tmp_home/.agents/chrome-profiles/unknown"
-printf 'tool=unknown\n' > "$tmp_home/.agents/chrome-profiles/unknown/.vp-chrome-profile"
-if HOME="$tmp_home" "$sessionctl" delete unknown --yes >/dev/null 2>&1; then
-  fail "agent-browser-sessionctl delete must refuse unknown markers"
-fi
-mkdir -p "$tmp_home/.agents/chrome-profiles/unmanaged"
-if HOME="$tmp_home" "$sessionctl" delete unmanaged --yes >/dev/null 2>&1; then
-  fail "agent-browser-sessionctl delete must refuse unmanaged profiles"
-fi
-bash -c 'trap "exit 0" TERM; while :; do sleep 1; done' \
-  agent-browser-sessionctl-test "--user-data-dir=$tmp_home/.agents/chrome-profiles/test-profile" &
-fake_profile_pid="$!"
-if HOME="$tmp_home" "$sessionctl" delete test-profile --yes >/dev/null 2>&1; then
-  fail "agent-browser-sessionctl delete must refuse profiles that appear in use"
-fi
-kill "$fake_profile_pid" 2>/dev/null || true
-wait "$fake_profile_pid" 2>/dev/null || true
-fake_profile_pid=""
-HOME="$tmp_home" "$sessionctl" delete test-profile --yes >/dev/null
-[ ! -e "$tmp_home/.agents/chrome-profiles/test-profile" ] \
-  || fail "agent-browser-sessionctl delete must remove managed profiles"
 
 printf 'Validated %s smoke fixtures.\n' "${#required_skills[@]}"

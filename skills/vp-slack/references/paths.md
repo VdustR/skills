@@ -98,6 +98,7 @@ in. Steps: [web client](web-client.md).
 | --- | --- | --- |
 | Browser extension that drives the user's own browser (for example Claude in Chrome) | the user's live sign-in | verified: open thread, load draft, file input upload, Send |
 | agent-browser with a dedicated profile | a copied or exported sign-in | untested |
+| BrowserSkill (`bsk`) bound to a profile where the user is signed in to Slack | that profile's sign-in, through the BrowserSkill extension | untested |
 | An in-app browser pane | not signed in; lands on the workspace sign-in page (verified) | not usable without the user signing in |
 
 Verified behavior:
