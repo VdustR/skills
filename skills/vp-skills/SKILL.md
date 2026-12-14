@@ -1,12 +1,25 @@
 ---
 name: vp-skills
 description: >-
-  Manage agent skills with the skills CLI: discover, inspect, install,
-  update, remove, verify, or repair skill installations. Boundary: not for
-  authoring skill content.
+  Write or revise concise agent skills and manage installations with the
+  skills CLI. Discover, inspect, install, update, remove, verify, or repair
+  skills.
 ---
 
 # Agent Skills Management
+
+## Write or revise a skill
+
+**Light instruction, heavy LLM.** Explain the outcome, nonnegotiable limits,
+and evidence that should guide judgment. Leave room for the model to choose
+a method. Keep precise instructions where a mistake would break a contract
+or make an action unsafe. Move uncommon details into linked references.
+
+Try a realistic decision and a nearby case that should go differently.
+When simplifying, check that important distinctions survive. Keep examples
+that clarify a choice without turning them into mandatory steps.
+
+## Manage installations
 
 Use the known-good `skills@1.5.3` CLI by default, including outside this
 repository. Use another or latest version only for an explicitly requested

@@ -1,11 +1,11 @@
 ---
 name: vp-session-management
 description: >-
-  Classify and coordinate independent sessions and subtasks, delegation,
-  continuation, dependencies, reporting, and transfers. Handle naming and
-  grouping on request or when standing policy covers a new or changed
-  objective. Grants no authority. Domain workflows own delivery and
-  vp-session-wrapup owns closeout. Continue through harness failures.
+  Coordinate a project or ongoing work across sessions. Handle independent
+  tasks and subtasks, delegation, continuation, dependencies, reporting,
+  and transfers. Name or group sessions on request or when standing policy
+  covers a new or changed objective. Grants no authority. Domain workflows own
+  delivery and vp-session-wrapup owns closeout. Continue through harness failures.
 ---
 
 # Session Management
@@ -30,6 +30,19 @@ membership, and the tool used to create a session do not assign responsibility.
 Use only the workflow needed for the request. A naming request does not require
 delegation planning; a task assignment does not require successful sidebar
 updates. Domain workflows still own implementation and acceptance checks.
+
+## Coordinator mode
+
+Take the lead when asked to coordinate or when the assignment clearly puts
+you in charge of an outcome across sessions. Scale alone does not grant
+dispatch authority. The role can span ongoing work, one project, or a
+delegated part of a larger effort. Keep personal standing rules local.
+
+Own the goal, shared decisions, dependencies, and overall acceptance.
+When authorized, delegate detailed work to sessions in the relevant
+repositories. Resolve conflicts and check for stalls when another task
+depends on the result. Use the [coordination guidance](references/session-coordination.md)
+on both sides of an assignment.
 
 ## Classify by the assigned outcome
 
@@ -101,9 +114,9 @@ justifies it. Stop denied actions and honor applicable controls; skipping an
 operation does not permit bypassing a denial.
 
 If dispatch fails, keep the assignment with its existing owner and continue
-locally or sequentially where feasible. If dispatch or message delivery is
-uncertain, do not assume a receiver started, accepted, or stopped work; avoid
-duplicate work that could conflict with a possibly active receiver. Continue
+locally or sequentially within the assigned role and authority. If dispatch
+or message delivery is uncertain, do not assume a receiver started, accepted, or
+stopped work. Avoid conflicting work with a possible receiver. Continue
 independent work and reconcile ownership when evidence becomes available.
 
 Report a skipped operation briefly when the user requested it or uncertainty

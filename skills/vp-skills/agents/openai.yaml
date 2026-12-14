@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Skills"
-  short_description: "Manage agent skills with Bun or Node.js"
-  default_prompt: "Use $vp-skills to install, update, remove, query, or repair agent skills."
+  short_description: "Write concise skills and manage installations"
+  default_prompt: "Use $vp-skills to write or revise a skill around its decisions and constraints, or manage and verify its installation."

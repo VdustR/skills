@@ -21,6 +21,12 @@ skills/
 
 ## Skill Rules
 
+- **Light instruction, heavy LLM.** For new and revised skills, state the
+  intended outcome, boundaries, and what matters to the decision. Leave the
+  method to the model where judgment works. Keep exact steps for constraints
+  such as tool contracts, safety, or ordering that affects correctness.
+  Use representative scenarios to test decisions instead of prescribing every case.
+
 - Use kebab-case skill directory names with the `vp-` prefix.
 - `SKILL.md` frontmatter must include `name` and `description`.
 - The `name` field must match the skill directory name.

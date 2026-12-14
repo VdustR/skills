@@ -32,6 +32,14 @@ CLI, IDE, desktop, and remote targets require separate capability checks.
 
 ## Claude Code
 
+When the user must issue a [command](https://code.claude.com/docs/en/commands),
+give them a ready-to-paste `/goal` with a verifiable finish condition for
+sustained work, or an authorized `/loop` for recurring checks with a clear
+stop condition. If the receiver needs direct user instructions, supply the
+full assignment for the user to paste. Verify activation before relying on it.
+When the goal changes, reconcile any stale condition. Request a necessary
+manual change once and avoid repeating it on every wake.
+
 The official [session documentation](https://code.claude.com/docs/en/sessions#name-your-sessions)
 describes startup `--name`, interactive `/rename`, and picker renaming. Check the
 installed version and surface: CLI, desktop, and extensions can have different

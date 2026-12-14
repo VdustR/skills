@@ -2,7 +2,7 @@
 name: vp-session-wrapup
 description: >-
   Close, hand off, or archive agent sessions, including conditional BYE, safe
-  cleanup, and authorized delegated archives. Verify results and open work,
+  cleanup, delegated reports, and authorized archives. Verify open work,
   preserve deliverables, and reclaim session-owned resources. Route actionable
   workflow improvements to vp-retro.
 ---
@@ -171,6 +171,13 @@ authorization that covers that different target.
 Summarize the outcome, not the transcript: what changed, what is verified and
 what is only assumed, decisions worth keeping, where the work lives, and the
 next action for whoever resumes it.
+
+For delegated work, return the verified outcome, consequential adjustments
+and their reasons, evidence locations, and remaining decisions to the
+coordinator through the agreed, authorized route before closing. Respect a
+direct handoff that ended upstream reporting. If delivery fails, preserve
+the report and flag any required handoff still open. A sent report alone
+does not establish acceptance or authorize archival.
 
 Then inventory what this session created or started that outlives it, derived
 from the session's own actions rather than a fixed checklist. Common sources:

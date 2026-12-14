@@ -162,16 +162,16 @@ Turn firsthand notes into natural, copy-ready consumer reviews while preserving 
 
 ### vp-session-management
 
-Classify independent tasks and subtasks, coordinate delivery and responsibility transfers, and manage authorized session names and groups. Harness failures do not block the underlying task.
+Coordinate ongoing or project work across sessions, delegate decisions within scope, transfer responsibility, and manage authorized names and groups.
 
 ### vp-session-wrapup
 
-Check BYE readiness, preserve deliverables, and handle authorized cleanup,
+Check BYE readiness, return delegated results, preserve deliverables, and handle authorized cleanup,
 handoff, and archival.
 
 ### vp-skills
 
-Manage agent skills using the pinned `skills` CLI with Bun or Node.js.
+Write or revise concise skills and manage installations using the pinned `skills` CLI with Bun or Node.js.
 
 ### vp-slack
 
