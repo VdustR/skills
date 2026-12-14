@@ -25,29 +25,34 @@ default user reporting to the coordinator unless the user directs otherwise;
 the coordinator retains overall integration and verification. Respect explicit
 assignments over these defaults.
 
+## Direct and receive work
+
+Turn the user's intent into a prompt the receiver can act on. Separate the
+user's authorization from your proposed approach. Preserve the source,
+wording, timing, and limits needed to verify that authorization. Make clear
+who can direct the work and which decisions the receiver owns.
+
+As the receiver, follow the designated coordinator's direction within that
+mandate. Test assumptions against local evidence. Make low-risk adjustments
+that preserve the goal and shared contracts, then summarize consequential
+changes at handoff. Raise conflicts affecting other owners or delivery with
+the coordinator. Resolve tradeoffs at the lowest level with enough context
+and authority. Ask the user only for decisions or permissions still missing.
+
+If only the user can start or redirect work, prepare the exact prompt or
+command for the intended session. Include enough context to proceed without
+another relay. See [harness capabilities](harness-capabilities.md) for Claude.
+
 ## Provide context on demand
 
-Give the receiver a compact starting brief: its outcome, authorized scope,
-completion conditions, necessary confirmed facts or contracts, and the next
-action. Include only the assignment fields above that affect its work; do not
-paste an entire transcript or a complete project history. Keep secrets and
-unrelated private context out of the brief. Do not defer a known constraint
-that the receiver needs before its first action to an optional later lookup.
+Start with the outcome, scope, completion conditions, confirmed constraints,
+and next action. Include what the receiver needs before acting. Exclude
+secrets and unrelated private context.
 
-For additional context, provide a precise source location and a lookup method,
-with the question or condition that makes it worth opening. Examples include
-a repository-relative path and `rg` search terms, a document section, or an
-exact chat identity with a bounded read or search method. Do not replace a
-transcript dump with an exhaustive catalog the receiver is expected to read.
-
-The dispatch prompt must explicitly tell the receiver to start from the compact
-brief and retrieve more only when the next decision needs it. The receiver
-must not front-load the complete source chat, every linked document, all skill
-references, or repository-wide background reading just to orient itself.
-First identify a concrete missing fact, retrieve the smallest useful section
-or search result, and expand only if that result leaves a material gap. Read
-applicable governing instructions and references that the selected workflow
-requires; selective retrieval does not waive them.
+Give precise lookup instructions for additional facts. Explicitly tell the
+receiver to read governing instructions and fetch optional context only
+when a concrete decision needs it. Avoid loading the full chat, all linked
+documents, or repository history on startup.
 
 If a lookup is unavailable, continue independent work and ask only about a gap
 that affects a pending decision. Do not guess a consequential contract or turn
@@ -63,12 +68,7 @@ not prove that the task ran, the recipient accepted it, or the result is valid.
 Record a verified session identity when available. Missing metadata or grouping
 does not stop the assignment's safe execution.
 
-If dispatch fails or its result is uncertain, apply the non-blocking harness
-policy in `SKILL.md`. Retain the existing responsibility; do not create duplicate
-receivers, replay messages blindly, or claim a transfer. When no receiver
-started and the current session can perform the authorized work, continue
-locally. When execution may already be in progress, avoid conflicting writes
-and continue independent work until ownership can be reconciled.
+For failed or uncertain dispatch, follow the recovery guidance in `SKILL.md`.
 
 Verify a subtask result against its acceptance conditions and real artifacts
 before consuming it or reporting the overall task complete. A receiver's
@@ -76,6 +76,11 @@ self-report is evidence to check, not acceptance by itself. Preserve required
 integration and end-to-end checks with their assigned owner.
 
 ## Reporting and escalation
+
+Default to quiet coordination. Speak up when someone needs to decide, act,
+or revise expectations. Release a waiting dependency as soon as its result
+is verified. Save routine updates for the delegated closeout report in
+`vp-session-wrapup`. Honor explicit reporting arrangements.
 
 In single-window work, the coordinator reports to the user and retrieves the
 receiver's result through an authorized route. In direct collaboration, the

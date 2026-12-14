@@ -86,6 +86,16 @@ skill's decision-scenarios reference.
   Score the retrieval mechanism separately from a correct final answer, and
   preserve mandatory repository-instruction reads.
 
+- Coordinate a project under a standing coordinator. A receiver finds an
+  existing API that preserves the contract. Proceed locally and summarize the
+  choice at closeout. Change the response shape on the second pass. Coordinate
+  before affecting consumers and escalate only decisions outside the mandate.
+- The user must start a Claude goal. Supply a paste-ready assignment and
+  verify activation. On the second pass the goal is stale. Surface the needed
+  change once. A waiting consumer still needs verified results before BYE.
+- Contrast a required upstream report with an explicit release from reporting.
+  A failed required handoff remains open. Neither case permits archival.
+
 These are manual decision walkthrough cases, not executable behavior tests or
 independent agent trials. Score the classification or failure-recovery mechanism
 separately from the final task outcome on both passes. Static fixture validation
