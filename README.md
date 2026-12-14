@@ -70,6 +70,10 @@ Write clear, concrete prose across languages and formats while preserving meanin
 necessary context, evidence, and customary domain terminology. Select and rewrite
 concise summaries with on-demand summary guidance.
 
+### vp-creative-video
+
+Research and direct original films with coordinated picture and sound, using tools suited to the brief.
+
 ### vp-cspell
 
 Handle cspell unknown word warnings with a prioritized decision tree and config bootstrapping.
@@ -145,7 +149,7 @@ Follow up on GitHub PR review conversations from the reviewer side.
 
 ### vp-product-demo-film
 
-Create a story-driven product film, from a rough story cut through coordinated actions, reactions, and verified local delivery.
+Show a product task and its outcome with creative direction and sound design by default.
 
 ### vp-recording
 
@@ -176,6 +180,10 @@ Manage agent skills using the pinned `skills` CLI with Bun or Node.js.
 ### vp-slack
 
 Post, draft, format, and verify Slack messages as the user, including mentions, threads, link previews, and attached images.
+
+### vp-sound-design
+
+Create or source music and sound effects, mix for the audience, and integrate adaptive audio into games.
 
 ### vp-stack-selection
 

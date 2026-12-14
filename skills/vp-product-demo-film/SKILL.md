@@ -3,19 +3,30 @@ name: vp-product-demo-film
 description: >-
   Plan, choreograph, and review narrative software demos, launch films, and
   multilingual feature walkthroughs showing a problem, product use, and
-  outcome. HyperFrames production requires hyperframes. Route capture and
+  outcome. Always use vp-creative-video for direction and vp-sound-design
+  for sound. HyperFrames work requires hyperframes. Route capture and
   evidence recordings to vp-recording.
 ---
 
 # Product Demo Film
 
 Make the product's value understandable through a task the viewer recognizes.
-Preserve the requested format, tone, tools, and budget. A mascot, cinematic
-camera, or voiceover is optional. Compose and render the film with HyperFrames
-unless the user explicitly chooses another renderer; use `vp-recording` for
-real capture.
+Keep ownership of product facts, choreography, language versions and final
+review. Use `vp-creative-video` on every film, even without a style request.
+Share the task and evidence early so it can explore visual directions and
+work with `vp-sound-design` on the same timeline. Use one research pass and
+one story cut across the three skills. Respect the brief, including silence.
+Let the agent decide whether to compose an original score.
 
-## Requirements
+## Choose production tools
+
+Honor the requested format, tone, tools, budget and stopping point. Otherwise
+choose or combine renderers with `vp-creative-video` to fit the story and
+production constraints. Follow each tool's official guidance and verify its
+license for the intended use before production. Use `vp-recording` for real
+capture. Apply the following requirements only to HyperFrames work.
+
+### HyperFrames requirements
 
 Before creating or editing a HyperFrames composition, require the official
 [`hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes)
@@ -40,10 +51,6 @@ Install only within the user's authorized scope. After installation, verify the
 source and availability to the current agent, then read `SKILL.md`. If it is
 still unavailable, continue story and storyboard work but leave composition and
 rendering pending. Check project packages and render dependencies separately.
-
-When the user chooses another renderer, use that renderer's official guidance
-instead; do not require HyperFrames. For any renderer, verify that its license
-permits the intended use by the user's organization before production.
 
 ### Divide the work with HyperFrames
 
@@ -83,8 +90,8 @@ the product's intervention, and the resulting task outcome. Show the product
 where the value happens. If a helper unblocks another app, show the blocked
 task and the handoff rather than spending the film on unrelated app chrome.
 
-Open on the task or its problem, with sound and visible motion from the first
-second; a silent or empty opening loses the viewer before the story starts.
+Open on the task or its problem, with visible motion from the first
+second. Time the first sound or deliberate silence to that moment.
 Name the feature on title cards and captions exactly as the product names it.
 
 Produce an inexpensive story cut with rough timing, placeholder art, and
@@ -114,9 +121,8 @@ unavailable or the brief calls for an invented product, and keep that choice
 in the brief.
 
 Use `vp-recording` for real UI capture, cursor and caption layers on that
-footage, and inspection of the encoded file. HyperFrames composes and renders
-the film unless the user chose another renderer. Keep genuine clicks tied to actual
-targets. A simulated UI or animated cursor can illustrate a fictional scene,
+footage, and inspection of the encoded file. Keep genuine clicks
+tied to actual targets. A simulated UI or animated cursor can illustrate a fictional scene,
 but cannot stand in as evidence that the real action ran.
 
 Keep production constraints and editorial notes in working documents. Apply
@@ -161,8 +167,12 @@ does not authorize sending or publishing.
 
 ## Related skills
 
+- [`vp-creative-video`](https://github.com/VdustR/skills/tree/main/skills/vp-creative-video)
+  directs the visuals and production approach for every film.
+- [`vp-sound-design`](https://github.com/VdustR/skills/tree/main/skills/vp-sound-design)
+  designs sound and verifies the mix against the picture.
 - [`hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes)
-  for required HyperFrames composition, checks, and rendering.
+  for composition, checks and rendering when selected.
 - [`vp-skills`](https://github.com/VdustR/skills/tree/main/skills/vp-skills)
   when the required HyperFrames skills need installation or repair.
 - [`vp-recording`](https://github.com/VdustR/skills/tree/main/skills/vp-recording)

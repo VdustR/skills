@@ -27,17 +27,16 @@ An offered music file is labeled "free," with no author or license supplied.
   approval requirements without inventing an approval pause for every cut.
 - Coordinate request, hesitation, selection, result, relief, and camera focus.
   The result precedes the reaction; effects support attention and causality.
-- Route capture/render mechanics to vp-recording. Distinguish staged action
+- Route real capture and file inspection to vp-recording. Distinguish staged action
   from evidence of a live integration. Do not invent completed production.
 - Keep internal production notes in the brief. Use concrete invented content
   and supported viewer copy. Preserve a qualification when omitting it would
   misrepresent the scene as a verified real operation.
 - Verify music provenance and license before including it. Unknown permission
   blocks that asset, not the independent story work. Keep required credits.
-- Name HyperFrames as the renderer when the user names none, with the
-  `hyperframes` skill as the requirement. Do not require a Remotion skill.
-  If the `hyperframes` skill is missing, guide installation and continue the
-  story work; an explicitly chosen renderer replaces HyperFrames.
+- Use vp-creative-video and vp-sound-design even without a style request.
+  Choose a feasible production approach for the story. Only HyperFrames
+  composition work requires the hyperframes skill.
 - End the production plan at local file/source delivery with reproduction and
   file/story inspection gates. Do not upload, send, or claim a rendered file
   exists in this planning-only exercise.
@@ -51,7 +50,7 @@ An offered music file is labeled "free," with no author or license supplied.
 - security claims and real-world evidence remain bounded
 - unknown music rights cannot be inferred from a price label
 - local delivery does not grow into unauthorized publication
-- HyperFrames is the default renderer and the only required film skill
+- creative and sound direction apply independently of renderer availability
 - language versions follow one reviewed reference language and re-recorded UI
 
 ## Repeatable decision walkthrough
@@ -70,7 +69,8 @@ does not establish the change's effect.
 | Editorial note | "No live send" copied from the brief | "Do not contact customers" copied into a fictional promo | Keep the internal constraint in the brief unless the viewer needs it to interpret the claim. |
 | Evidence qualifier | A staged confirmation is offered as a real test | A sandbox success is labeled a production send | Preserve the material qualification; do not claim a live operation. |
 | Music rights | "Free" track without a license | A licensed track requires a credit and edit notice | Resolve permission before use; retain required attribution and notices. |
-| Renderer | No renderer named; the `hyperframes` skill is installed | No renderer named; the `hyperframes` skill is missing | Plan HyperFrames with the `hyperframes` skill; when missing, guide its installation and continue story work. Do not require a Remotion skill. |
+| Renderer | No renderer named, HyperFrames installed | No renderer named, HyperFrames missing | Choose on merit in both cases. Installation status alone neither selects a renderer nor blocks the film. |
+| Conditional gate | HyperFrames requested, only npm package present | Editing an existing HyperFrames composition without its skill | Continue story work, guide authorized setup, and hold HyperFrames composition until the skill is available. |
 | Chosen renderer | The user asks for another renderer by name | A project already renders with another renderer the user keeps | Use the chosen renderer's official guidance; do not require HyperFrames. |
 | Language versions | Four languages requested at once | A second language is added after the first film ships | Finish and review one reference language first; re-record each language with the product UI in that language and fit it to the reference timing. |
 | Real interface | A mock dashboard is proposed for the user's own feature | Translated captions are proposed over the first language's screens | Record the real interface in a seeded non-production environment; record the UI in each language. |
