@@ -31,6 +31,12 @@ Use `vp-art-direction` for shot composition or a requested promotional still.
 For character acting, use `vp-character-animation` to test the hardest beat
 before building the full sequence. Keep the edit and pacing here.
 
+By default, compose the first frame so it also works as a thumbnail. Give it
+a clear focal point at small sizes and let the motion flow from that image.
+Preserve deliberate openings such as a fade from black or a delayed reveal.
+If the opening makes a poor preview, consider separate cover art. Avoid
+flashing an unrelated still for one frame. Platforms may preview other frames.
+
 Design picture and sound together from the outset. Use `vp-sound-design`
 for the sound direction, sharing the emotional turns and timing. Respect
 silent briefs and let the sound designer decide whether to compose music.
@@ -45,8 +51,9 @@ send private material to a service or publish.
 
 Review the cut in motion at the intended viewing size. Check that attention
 lands where intended, transitions preserve continuity and sound supports the
-picture. For a finished film, watch the encoded export, check playback and
-sync, and keep the editable sources, rights records and reproduction steps.
+picture. For a finished film, inspect the first frame of the encoded export
+at thumbnail size, then watch the film to check the opening, playback and
+sync. Keep the editable sources, rights records and reproduction steps.
 If the brief also includes an interactive version, exercise its controls,
 timing and sound in the running build. Report what you could inspect and
 any remaining gaps for each output separately.
