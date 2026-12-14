@@ -19,6 +19,19 @@ the code that reads the value. Replace it with a case that drives the code
 through its user's interface and derives the expected value from the
 requirement.
 
+## Work backward from a visible defect
+
+Suppose a prop briefly disappears behind a palm while passing in front of
+it. Replay the crossing and find the shortest interval that shows the error.
+A check on the prop's position alone would pass with the layers reversed.
+
+For a repeatable scene, compare the visible overlap in rendered frames
+around the crossing. Try a wrong draw order to see whether the check catches
+it. Include a moment when the palm should hide the prop so a fix that always
+draws it on top fails too. If appearance depends on artistic judgment, save
+a reproducible playback case for review and state what a numeric check
+leaves open.
+
 ## Signs of a change-detector test
 
 - The assertion mirrors the implementation line by line.

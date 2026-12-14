@@ -32,6 +32,17 @@ audible responses. Decide when a cue starts, changes, yields or stops.
 Respect user volume and mute settings. Give loops, pending transitions and
 event listeners an owner that releases them on exit or restart.
 
+On a fresh launch, distinguish a platform blocking playback from a listener
+choosing silence. If playback needs a gesture, make the available action clear
+and verify that sound actually starts when requested. Preserve mute across
+unrelated input and resume. Test a failed start followed by a retry for
+duplicate or stale cues.
+
+When a cue should follow the picture, listen as its source crosses the frame
+and the camera moves. Compare the perceived direction with the visible
+position after framing. Keep dialogue or music centered when the mix calls
+for it.
+
 Play through normal and rapid changes, interruption, pause, resume and
 re-entry where applicable. Listen for late cues, stacked playback, abrupt
 seams and sounds that mask important feedback. Keep asset-only work separate

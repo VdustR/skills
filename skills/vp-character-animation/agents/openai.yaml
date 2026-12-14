@@ -1,0 +1,4 @@
+interface:
+  display_name: "VP Character Animation"
+  short_description: "Stage and review character acting, contact and motion"
+  default_prompt: "Use $vp-character-animation to assess the intended performance, test the hardest pose in motion and review playback on the requested outputs."

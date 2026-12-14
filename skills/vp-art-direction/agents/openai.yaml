@@ -1,0 +1,4 @@
+interface:
+  display_name: "VP Art Direction"
+  short_description: "Compose scenes and key art for the intended viewing size"
+  default_prompt: "Use $vp-art-direction to judge the visual hierarchy against the brief and identify which changes would improve the composition at delivery size."

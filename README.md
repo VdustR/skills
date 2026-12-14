@@ -50,11 +50,19 @@ reference it from your agent instructions when that is the desired behavior.
 
 ## Skills
 
+### vp-art-direction
+
+Plan and critique visual hierarchy across media and compose reproducible promotional stills.
+
 ### vp-autodev
 
 Take an owned-repository issue or development task through validation,
 implementation, authorized Git and PR delivery, and low-risk verified merge and
 release follow-up when repository policy permits.
+
+### vp-character-animation
+
+Stage character acting, contact and secondary motion and review the performance in playback.
 
 ### vp-checklist-runner
 

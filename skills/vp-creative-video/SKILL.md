@@ -27,6 +27,10 @@ wants options. Test an uncertain idea with the cheapest revealing shot.
 A visual metaphor should help viewers follow a product action without
 suggesting functionality that the real interface lacks.
 
+Use `vp-art-direction` for shot composition or a requested promotional still.
+For character acting, use `vp-character-animation` to test the hardest beat
+before building the full sequence. Keep the edit and pacing here.
+
 Design picture and sound together from the outset. Use `vp-sound-design`
 for the sound direction, sharing the emotional turns and timing. Respect
 silent briefs and let the sound designer decide whether to compose music.
@@ -43,7 +47,9 @@ Review the cut in motion at the intended viewing size. Check that attention
 lands where intended, transitions preserve continuity and sound supports the
 picture. For a finished film, watch the encoded export, check playback and
 sync, and keep the editable sources, rights records and reproduction steps.
-Report what you could actually inspect and any remaining gaps.
+If the brief also includes an interactive version, exercise its controls,
+timing and sound in the running build. Report what you could inspect and
+any remaining gaps for each output separately.
 
 ## Related skills
 
@@ -51,6 +57,8 @@ Report what you could actually inspect and any remaining gaps.
   owns product storytelling, evidence and editorial acceptance.
 - [`vp-sound-design`](https://github.com/VdustR/skills/tree/main/skills/vp-sound-design)
   owns sound direction, sourcing and the mix.
+- [`vp-character-animation`](https://github.com/VdustR/skills/tree/main/skills/vp-character-animation)
+  owns character performance within a shot.
 - [`vp-recording`](https://github.com/VdustR/skills/tree/main/skills/vp-recording)
   handles real capture and encoded file checks.
 - [`hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes)
