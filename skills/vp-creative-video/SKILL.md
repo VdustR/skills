@@ -1,0 +1,57 @@
+---
+name: vp-creative-video
+description: >-
+  Direct and produce original shorts, animation, generative films and music
+  videos. Provide creative direction for every vp-product-demo-film project.
+  Start product stories with vp-product-demo-film and route capture alone
+  to vp-recording.
+---
+
+# Creative Video
+
+Start with what the audience should feel, notice or remember. For a product
+film, take the task, verified behavior and claims from `vp-product-demo-film`.
+Keep its story cut and return the result there for editorial review. A
+standalone film can explore an idea without explaining a product.
+
+## Find a direction
+
+For each creation, research relevant work and techniques online, including
+sources beyond the [video index](references/awesome.md). Study how a choice
+changes the viewer's experience. Link the influences in working notes and
+develop original material. If access is limited, disclose the gap and work
+from available evidence.
+
+Consider genuinely different treatments. Choose one yourself unless the user
+wants options. Test an uncertain idea with the cheapest revealing shot.
+A visual metaphor should help viewers follow a product action without
+suggesting functionality that the real interface lacks.
+
+Design picture and sound together from the outset. Use `vp-sound-design`
+for the sound direction, sharing the emotional turns and timing. Respect
+silent briefs and let the sound designer decide whether to compose music.
+
+## Make and review
+
+Honor the requested tools and stopping point. Otherwise choose or combine
+tools for the look, timing, editability and resources available. Check current
+official guidance and usage rights. For HyperFrames work, follow the official
+`hyperframes` skill. No creative choice grants permission to spend, install,
+send private material to a service or publish.
+
+Review the cut in motion at the intended viewing size. Check that attention
+lands where intended, transitions preserve continuity and sound supports the
+picture. For a finished film, watch the encoded export, check playback and
+sync, and keep the editable sources, rights records and reproduction steps.
+Report what you could actually inspect and any remaining gaps.
+
+## Related skills
+
+- [`vp-product-demo-film`](https://github.com/VdustR/skills/tree/main/skills/vp-product-demo-film)
+  owns product storytelling, evidence and editorial acceptance.
+- [`vp-sound-design`](https://github.com/VdustR/skills/tree/main/skills/vp-sound-design)
+  owns sound direction, sourcing and the mix.
+- [`vp-recording`](https://github.com/VdustR/skills/tree/main/skills/vp-recording)
+  handles real capture and encoded file checks.
+- [`hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes)
+  governs production when using HyperFrames.

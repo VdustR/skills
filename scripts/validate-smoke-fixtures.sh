@@ -55,6 +55,8 @@ required_skills=(
   "vp-stack-selection"
   "vp-recording"
   "vp-product-demo-film"
+  "vp-creative-video"
+  "vp-sound-design"
   "vp-github"
   "vp-agent-browser-session"
   "vp-session-management"

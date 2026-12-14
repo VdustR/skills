@@ -1,0 +1,4 @@
+interface:
+  display_name: "VP Sound Design"
+  short_description: "Create and mix sound for films, games and interfaces"
+  default_prompt: "Use $vp-sound-design to research and choose a sound palette, create or source cleared audio, integrate it when requested, and verify playback in context."
