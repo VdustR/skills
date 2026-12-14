@@ -69,8 +69,10 @@ use the browser path for web content and window capture for native macOS apps.
   the user's pointer. For a one-time interactive login, keep the same visible
   window and display throughout the capture. See `references/still-capture.md`
   for disposable profiles and when a later capture can run headlessly.
-- Use `vp-agent-browser-session` for profiles that must persist beyond the task
-  or need complete Chrome state such as IndexedDB, service workers, or SSO.
+- For a login that must persist beyond the task or needs complete Chrome
+  state such as IndexedDB, service workers, or SSO, use the installed browser
+  tool's own persistent profile: an agent-browser profile, or a dedicated
+  Chrome profile connected to BrowserSkill. Never use the user's daily profile.
 - To drive a native app, prefer the session's computer-use tool, then Peekaboo.
   Read current help. If neither is available, use a browser when possible or
   ask the user to drive the app. Passive recording needs no input tool.
@@ -148,7 +150,5 @@ the upload. See `vp-github` for attachment handling.
   when choosing which text belongs in captions and other overlays.
 - [`vp-github`](https://github.com/VdustR/skills/tree/main/skills/vp-github) when
   the finished image or recording must appear in an issue or pull request.
-- [`vp-agent-browser-session`](https://github.com/VdustR/skills/tree/main/skills/vp-agent-browser-session)
-  when the login behind a capture needs a managed profile that outlives the task.
 - [`vp-minimal-repro`](https://github.com/VdustR/skills/tree/main/skills/vp-minimal-repro)
   when a bug capture also needs a re-runnable reproduction.
