@@ -56,6 +56,17 @@ on stderr and no state readback.
 - native lifecycle loading can supply the workflow and a supported companion
   independently of main-agent skill discovery; persisted readback does not
   establish immediate live-client or remote title propagation
+- delivery dispatch follows the delivery workflow's up-front gate inventory;
+  each receiver gets a paste-ready authorization with the user's verbatim words,
+  side-effecting actions, stop conditions, and session language, and relayed
+  words never stand in for a gate that requires the user's own words
+- receivers use their own test accounts, name an owner for every open item, and
+  never commit the coordinator or others to anything
+- a permission-blocked receiver reports once and continues; no other session
+  runs the blocked action, and a successful or queued send does not prove delivery
+- the coordinator decides design, rollout, risk, and copy within a fixed goal
+- verification covers what agents can check, states reasoning for what evidence
+  settles, and reports only needed checks no agent can run
 
 ## Coordination and failure cases
 

@@ -11,7 +11,8 @@ leave the operation unverified or unavailable as supported and continue the
 underlying task. Do not require successful metadata management for delivery or
 BYE, and do not bypass a denied action.
 
-Version-specific observations below were recorded on November 1 and 2, 2026.
+Version-specific observations below were recorded between November 1 and
+December 15, 2026.
 Recheck when the relevant client, permissions, tools, or target context changes.
 
 ## Codex
@@ -102,6 +103,18 @@ already-persisted title through
 SDK persistence, a running CLI's rendered title, the desktop sidebar, and Remote
 Control propagation are separate verification boundaries. Do not promise an
 immediate update of every surface from SDK readback alone.
+
+On December 15, 2026, two multi-session deliveries in the desktop app showed
+the following; recheck after an app update or a change to permission modes or
+session messaging. A session started from another session inherits the
+starter's permission mode. The permission check does not treat a message from
+another session as the user's consent, even when it quotes the user. A
+permission prompt appears only in the blocked session, so the user must open
+that session to answer it. Two messages between sessions in different
+permission modes never reached the receiver's transcript, although each sender
+saw success or a queued status; the cause is unverified. When delivery matters,
+read the receiver's transcript. For final results, rely on the notification
+the app sends when the receiver's turn ends.
 
 Picker grouping or shared repository paths do not establish an arbitrary
 user-created group operation. Discover grouping separately. Explicitly inspect
