@@ -44,6 +44,16 @@ repositories. Resolve conflicts and check for stalls when another task
 depends on the result. Use the [coordination guidance](references/session-coordination.md)
 on both sides of an assignment.
 
+Before dispatching delivery work, load the delivery workflow that governs it,
+such as `vp-autodev` with its policy overlays, and finish its up-front
+authorization and gate inventory. Gates found after dispatch surface one at a
+time and stall receivers. Dispatch with the decision boundary settled: you
+decide receiver designs, copy, and API contracts, rollout order, risk calls,
+and reviews the user waived. Stop only for a changed goal or scope, someone else's
+approval, outward communication, an irreversible action, or an action beyond
+the authorization. Give each receiver its authorization at dispatch, without
+waiting for the user to supply it.
+
 ## Classify by the assigned outcome
 
 Determine the current session's promised outcome and completion conditions
@@ -87,16 +97,15 @@ are distinct execution surfaces; neither is an implicit substitute for the
 other.
 
 Record delivery responsibility, the user-facing reporting window, and archive
-authority separately before an authorized dispatch. Relay the user's authorized
-scope and terminal state to the receiver. A report being sent or a child turn
-ending does not establish acceptance or release the coordinator's obligations.
-Use the coordination reference for the brief and handoff procedure.
+authority separately before an authorized dispatch. A report being sent or a
+child turn ending does not establish acceptance or release the coordinator's
+obligations. Use the coordination reference for the brief and handoff procedure.
 
 Give the receiving session only what it needs to start its assignment, plus
-precise source locations and lookup methods for additional context. Explicitly
-instruct it to retrieve information when a concrete next decision requires it,
-not to read the entire transcript, every linked document, or all references on
-startup. This applies to independent tasks, subtasks, and continuations.
+precise lookup methods for more. Tell it to retrieve information only when a
+concrete next decision requires it, not to read the entire transcript, every
+linked document, or all references on startup. This applies to independent
+tasks, subtasks, and continuations.
 
 ## Skip harness problems without blocking the task
 
@@ -111,7 +120,8 @@ result unverified and move on. Do not loop on discovery, blindly repeat a
 write, launch disruptive clients, or change permissions to obtain confirmation.
 Retry only when new evidence, a relevant capability change, or a user request
 justifies it. Stop denied actions and honor applicable controls; skipping an
-operation does not permit bypassing a denial.
+operation does not permit bypassing a denial, including by asking another
+session to run the denied action.
 
 If dispatch fails, keep the assignment with its existing owner and continue
 locally or sequentially within the assigned role and authority. If dispatch
