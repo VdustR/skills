@@ -115,8 +115,7 @@ checkpoint as the baseline for the pre-integration comparison.
 ### Implement
 
 Create the working branch when needed and implement the smallest coherent
-change. Preserve unrelated user work and avoid opportunistic fixes. Commit
-and push the verified change as part of the delivery workflow.
+change. Preserve unrelated user work and avoid opportunistic fixes.
 
 ### Verify
 
@@ -134,23 +133,42 @@ report. Verify cleanup, completion state, retry behavior, and observability
 affected by the change. An error or alert disappearing alone does not prove
 repair; distinguish verified recovery from mitigation and unresolved causes.
 
+### Self-review before opening a PR
+
+Review the full diff and commits against the acceptance criteria as a
+maintainer. Fix defects and make improvements that materially help this
+change. Reverify affected behavior and review the result until no material
+in-scope finding remains. Skip preference-only edits. Commit and push
+the verified change before opening the PR.
+
 ### Publish for review
 
-Create a Draft PR as part of the requested delivery workflow. Follow
-`vp-git`'s `references/pull-requests.md` for a self-contained description,
-design reasoning, clear writing, and supporting issue-artifact links. Review the
-full diff, commits, and PR text as a maintainer before requesting human or
-automated review. Keep it Draft while material design, verification, or
-feedback remains unresolved; otherwise complete the Draft-to-Ready
-transition. Treat Ready as a new mutation that may trigger review automation,
-not as evidence that the pre-Ready feedback snapshot remains final.
+Open a Draft PR. Start monitoring available PR events immediately on creation
+or first taking ownership, using the coverage guidance under Observe feedback.
+Check for existing blockers. Reserve the CI and bot feedback loop for Ready
+unless repository policy explicitly requires a signal earlier.
+
+Read back the saved title and description from the host. Apply the repository
+template, `vp-git`'s `references/pull-requests.md`, and `vp-clear-writing`.
+Check the explanation against the current diff, verification evidence, and
+limits. Cut filler, repetition, and unsupported claims. Revise and reread the
+saved result until a reviewer can judge the change from concise, accurate
+evidence.
+
+Keep the PR in Draft until this review, local verification, and all
+`before ready` gates pass. Resolve material design or feedback issues
+first. Then mark it Ready, even if merge-only
+checks are pending. Ready can trigger automation and invalidates the previous
+snapshot.
+
 When local screenshots, recordings, diagrams, or other files materially show
 the result, route their publication in the PR through `vp-github` even if the
 development request did not separately say to upload them.
 
 ### Observe feedback
 
-Record the current head commit, then monitor all repository-defined signals:
+After Ready, record the current head commit and reassess all
+repository-defined signals:
 CI, check runs, bot comments, pull request review comments (inline code
 comments), issue comments in the PR conversation, and reaction
 emoji on the main post or comments. Treat a changed emoji as new state, using
@@ -226,8 +244,7 @@ Route both GitHub feedback surfaces through `vp-pr-comment-resolver`. Require
 a complete, independently paginated snapshot of PR conversation issue
 comments and review threads with all inline comments and replies; a partial
 read cannot establish that feedback is handled. Apply the verification and
-convergence rules below to findings and fixes. When all pre-Ready gates pass,
-complete the Draft-to-Ready transition described under publish for review.
+convergence rules below to findings and fixes.
 
 After Ready, follow [automated review observation](references/automated-review-observation.md)
 for invocation, retries, optional review delays, and the final snapshot.
@@ -239,6 +256,10 @@ Required reviews remain blocking. Route actionable feedback through
 `vp-pr-comment-resolver`.
 
 ### Reconcile
+
+When the diff or evidence changes, repeat the affected self-review and check
+the saved description again under Publish for review. Update stale claims
+without toggling Draft status just to repeat the review.
 
 After the last mutation, including Ready, a PR description edit, a reply,
 fix, push, or thread resolution, reconcile again. When the repository
