@@ -25,6 +25,19 @@ parts overlap, plan which surface is visible before, during and after the
 crossing. Provide the shapes a turn reveals. If stretching a single drawing
 breaks the silhouette, try a replacement pose or a different articulation.
 
+For layered 2D portraits, prepare a complete face base with the brows,
+eyes, nose and mouth each on separate layers. Before rigging, hide all
+facial features. The skin underneath should be continuous, with no holes,
+stray lines or shadows left by the hidden features.
+
+Test independent motions separately, then together where they overlap.
+With the head still and no wind, a blink should leave the bangs in place.
+Add a head turn and check the lashes midway through closing and reopening.
+Distinguish intentional occlusion from a seam opening in a continuous surface.
+
+After a repair, compare matching poses with the source art. Removing a
+ghost image mid-blink can also erase the distinctive lashes at rest.
+
 For a grip, follow the wrist into the palm, the thumb around the object
 and the fingers across its far side. Preserve the character's anatomy and
 intentional exaggeration. Watch the contact point in the final view through
@@ -35,7 +48,8 @@ finger drawn on the wrong side.
 
 Let the main action set the rhythm. Give loose parts a reason to move and
 a material response. A heavy sleeve and a fine thread may settle at different
-times. Check how folds, highlights and shadows travel over moving forms.
+times. Even neighboring locks of hair can twist or lag differently in the
+same gust. Check how folds, highlights and shadows travel over moving forms.
 If a breeze is hard to see, compare playback with and without it at the
 intended size before increasing motion that could distract from the face.
 
