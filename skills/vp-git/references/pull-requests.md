@@ -73,16 +73,19 @@ comment resolution, and reviewer-side follow-up.
 
 ## Ready And Merge
 
-Move out of draft or merge only with explicit authorization and when:
+Ready and merge each require explicit authorization. Before marking a PR
+Ready, verify the saved description against the current change and evidence,
+address known material risks and feedback, and satisfy repository requirements
+for requesting review. Pending merge-only checks or reviews can continue
+after Ready.
 
-- required checks pass for the current head;
-- no material risk or unresolved required feedback remains;
-- automated review signals are positive or clearly non-blocking;
-- the merge method and post-merge effects are understood.
+Before merging, verify the merge method and its effects, resolve material
+risks and required feedback, and confirm that automated review signals are
+positive or clearly non-blocking. Required checks must pass on the current
+head. Wait for other checks to pass too unless repository convention shows
+they are non-blocking. A pending check is not a pass.
 
-Before merging, also wait until the checks the repository runs have finished
-and passed for the current head, unless repository convention shows a check is
-non-blocking. A pending check is not a pass. GitHub auto-merge waits only for
+GitHub auto-merge waits only for
 branch-protection requirements, so it merges at once in a repository without
 them and cannot stand in for that wait on any check it does not require. Do not
 enable auto-merge; merge with an explicit call after the checks and feedback

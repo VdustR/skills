@@ -249,8 +249,15 @@ every repeated exploratory run needs a new question or changed evidence.
 - Treat branch creation, commit, push, Draft PR creation, the Draft-to-Ready
   transition, merge, and required release follow-up as authorized in-scope
   operations.
-- Keep the PR Draft while material design, verification, or feedback is
-  unresolved, then mark it Ready when those gates pass.
+- For AUTO to all pass, the diff includes an unintended parser change despite
+  green tests. Fix it, reverify, and review the result before opening a Draft.
+  Start monitoring immediately. The saved body repeats a claim of Windows
+  coverage, but only Linux ran. Correct it and reread the saved result before
+  Ready. With only merge CI pending, mark Ready, then wait for CI and bot
+  feedback. If a fix changes coverage, recheck the description and evidence
+  on the new head. Stop at all pass without merging.
+- Keep the Draft open if policy requires signoff before Ready or a credible
+  data loss report remains unresolved, even with green CI and accurate copy.
 - Treat Ready as a mutation that may start repository automation, without
   assuming that it must produce a review.
 - Do not automatically post `@codex review`, request or re-request Codex, or
