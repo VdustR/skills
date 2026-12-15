@@ -107,6 +107,15 @@ skill's decision-scenarios reference.
 - Contrast a required upstream report with an explicit release from reporting.
   A failed required handoff remains open. Neither case permits archival.
 
+- Open two discussion sessions for the same Git project. Require distinct
+  fresh worktrees and verify each binding before discussion, including when
+  the opening prompt runs immediately. On the second pass, a fork reports
+  the original checkout despite a successful creation response. Hold that
+  assignment and report the mismatch. Do the same if creation fails or only
+  shared mode exists. Resume an existing session, open a projectless chat,
+  or use an in-process subagent without requiring a new worktree when each
+  is independently authorized.
+
 These are manual decision walkthrough cases, not executable behavior tests or
 independent agent trials. Score the classification or failure-recovery mechanism
 separately from the final task outcome on both passes. Static fixture validation

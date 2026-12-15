@@ -1,7 +1,7 @@
 ---
 name: vp-session-management
 description: >-
-  Coordinate a project or ongoing work across sessions. Handle independent
+  Open or fork Git project sessions in separate worktrees. Coordinate independent
   tasks and subtasks, delegation, continuation, dependencies, reporting,
   and transfers. Name or group sessions on request or when standing policy
   covers a new or changed objective. Grants no authority. Domain workflows own
@@ -107,6 +107,24 @@ concrete next decision requires it, not to read the entire transcript, every
 linked document, or all references on startup. This applies to independent
 tasks, subtasks, and continuations.
 
+## Isolate new Git project sessions
+
+Give each new Git project session its own fresh worktree, even for discussion,
+review, or a fork that continues an assignment. Reusing an existing session,
+opening a chat without a repository, and running an in-process subagent do
+not trigger this rule. Never substitute one of them to bypass isolation.
+
+Request the worktree at creation. If the receiver starts immediately, put the
+binding check first in its opening instructions. Before task work, verify
+that the new session's actual working directory belongs to the intended
+repository and its newly allocated worktree. Check the session binding after
+creation against the worktree root and Git registration. A session ID,
+branch name, or requested mode alone proves none of this.
+
+If isolation is unsupported, fails, or cannot be confirmed, report the gap
+and hold that assignment. Never fall back to a shared checkout. Keep the
+last verified owner and continue only unaffected work.
+
 ## Skip harness problems without blocking the task
 
 Treat unsupported operations, failed calls, timeouts, and inconclusive readback
@@ -123,10 +141,11 @@ justifies it. Stop denied actions and honor applicable controls; skipping an
 operation does not permit bypassing a denial, including by asking another
 session to run the denied action.
 
-If dispatch fails, keep the assignment with its existing owner and continue
-locally or sequentially within the assigned role and authority. If dispatch
-or message delivery is uncertain, do not assume a receiver started, accepted, or
-stopped work. Avoid conflicting work with a possible receiver. Continue
+If dispatch fails and no separate session is required, keep the assignment
+with its existing owner and continue locally or sequentially within the
+assigned role and authority. If dispatch or message delivery is uncertain,
+do not assume a receiver started, accepted, or stopped work.
+Avoid conflicting work with a possible receiver. Continue
 independent work and reconcile ownership when evidence becomes available.
 
 Report a skipped operation briefly when the user requested it or uncertainty
