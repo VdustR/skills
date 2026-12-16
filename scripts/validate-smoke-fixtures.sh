@@ -204,8 +204,8 @@ require_pattern "$autodev_skill" 'ready to paste' \
   "vp-autodev must give a user-issued wake command ready to paste"
 require_pattern "$autodev_fixture" 'ready-to-paste' \
   "vp-autodev fixture must cover a ready-to-paste loop command"
-require_pattern "$autodev_skill" 'A host-tracked goal' \
-  "vp-autodev must treat a host-tracked goal as a resume event"
+require_pattern "$autodev_skill" 'counts only if the host actually resumes work' \
+  "vp-autodev must verify that a goal resumes work"
 require_pattern "$autodev_fixture" 'Ready PR with reviewers requested' \
   "vp-autodev fixture must cover the not-owned repository terminal state"
 require_pattern "$autodev_fixture" 'release conditions before the merge' \
@@ -236,8 +236,8 @@ require_pattern "$autodev_review_observation" 'not a mandatory deadline' \
   "vp-autodev observation must keep the unattended wait reference adaptable"
 require_pattern "$autodev_review_observation" 'applies only to optional reviews' \
   "vp-autodev observation must preserve repository-required review gates"
-require_pattern "$autodev_review_observation" 'until the reviewer recovers and completes, or until the' \
-  "vp-autodev observation must wait for required-review recovery or user direction"
+require_pattern "$autodev_review_observation" 'blocked until the requirement is satisfied' \
+  "vp-autodev observation must keep required reviews blocking"
 require_pattern "$autodev_review_observation" 'Fetch every submitted review with independent complete pagination' \
   "vp-autodev observation must independently paginate submitted reviews"
 require_pattern "$autodev_review_observation" 'Independently paginate each' \

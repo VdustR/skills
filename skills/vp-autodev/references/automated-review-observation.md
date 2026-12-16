@@ -39,8 +39,8 @@ and why proceeding remains safe. Continue observing later feedback and process
 it if it arrives. This degradation applies only to optional reviews; a review
 required by repository policy remains a required gate. Never degrade or bypass
 a required review because of failures, quota exhaustion, or elapsed time. Keep
-the pull request blocked until the reviewer recovers and completes, or until the
-user explicitly directs the next action.
+the pull request blocked until the requirement is satisfied. User direction
+can select a permitted alternative or change the endpoint.
 
 ## Existing feedback
 

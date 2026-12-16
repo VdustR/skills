@@ -36,6 +36,28 @@ the pending action, its owner, and what will allow work to resume. An AUTO
 completion report may state BYE readiness when supported by the evidence. Start
 closeout only under separate or previously granted closeout authorization.
 
+## Assess review requirements and risk
+
+Before editing or dispatching, check current settings and applicable policy
+for the target branch and paths. Identify who owns each decision and when
+it blocks delivery. Check whether missing automatic approval, a suggested
+second review, or a ban on self-approval actually prevents merging.
+Never self-approve or claim a review that did not happen.
+
+Within the authorized scope and endpoint, AUTO may skip a procedure the user
+has authority to waive when the remaining risk is low. For example, merge
+without a customary second review if all integration gates pass. Record the
+basis for the waiver. Never change controls, bypass platform or organizational
+requirements, substitute for a required independent approver, or infer waiver
+authority from technical access.
+
+Judge risk from the change itself. Weigh relevant local tests, effects on
+existing customers, trade-offs the user knowingly accepted, actual exposure,
+and recovery options. No single signal suffices. For a disabled feature,
+verify what still runs, including shared paths, background jobs, and
+migrations. Reassess before integration. Hold affected actions for unresolved
+material risk or uncertain authority and pursue permitted alternatives.
+
 ## Phases
 
 Use the phase names to locate decisions and policy gates. Size the work to
@@ -197,16 +219,14 @@ the turn as if the work will continue. Pick the resume mechanism in this
 order, record it in the brief, and name it before ending the turn:
 
 1. A host event that fires on the awaited transition. A host-tracked goal
-   whose completion conditions are the terminal state from the brief counts
-   as one, because the host keeps the session on it until they are met; set
-   it when the host offers one and its usage conditions permit.
+   counts only if the host actually resumes work for that transition.
+   Tracking progress alone leaves the wait uncovered.
 2. A host-provided self-wake that the host permits for external work it
    cannot track: a scheduled wake-up, or a background wait that notifies
    once when the condition holds. Match its delay or interval to the check's
    usual duration in that repository, never a tight poll, and bound it by
-   the user's budget. A self-wake the user directed, including a loop the
-   user invoked, is permitted by that direction. When the host grants it
-   only through a command or switch the user must issue themselves, that
+   the user's budget. Verify host permission even for a user-directed loop.
+   When the user must issue a command to enable the wait, that
    command was requested up front under the delivery brief; do not infer
    it from the auto-development request. Whenever the user must issue that
    command, at the up-front ask or at a turn that ends on the wait, give it
@@ -351,17 +371,20 @@ release owner. Otherwise, record why no release is needed.
 Use the [delivery brief](references/delivery-brief.md) to carry the acceptance
 criteria and delivery decisions through the selected endpoint.
 
-Host prerequisites are the mechanisms this run will need that the host
-grants only through the user's own command or switch: a loop or scheduled
-wake-up command, a goal the host tracks when creating it needs the user's
-request, a monitor switch, a permission. A platform auto-merge is never one:
-this workflow does not use it. An auto-development
-request does not stand in for them. Identify them before
-the first edit from the host's rules and the terminal state, and ask the
-user for them once, in one message with any other up-front decision, so the
-run does not stall at a later phase. A prerequisite the user declines turns
-the phase that needs it into a stop that names the reply which resumes it
-and repeats the command ready to paste, so the user can still start it.
+Choose per session. Use a plain prompt for bounded work or a supported Goal
+for sustained delivery with verifiable completion conditions. Prefer events
+for waits. Reserve a permitted Loop for uncovered recurring checks with a
+named owner, cadence, and stop condition. Reuse existing coverage and verify
+activation before relying on it. Follow Observe feedback for wake commands.
+
+Host prerequisites are the mechanisms only the user can enable for the
+chosen route. Before editing or dispatching, bundle missing permissions,
+commands, and decisions with each blocker's source, affected phase, options,
+and recommendation. Ask once through the designated session. Include any
+necessary user commands ready to paste in the relevant session prompts.
+AUTO alone cannot satisfy a direct request requirement. If a route is blocked,
+use a permitted alternative or name what resumes the affected action.
+Continue independent work.
 
 ## Cross-repository delivery
 
@@ -423,13 +446,15 @@ When a gate stops because the missing decision belongs to a third party, such
 as a reviewer, a code owner, a release owner, or another contributor on a
 shared batch, use the escalation route the repository or the active policy
 overlay documents; a review request on the PR is the universal fallback.
-Post once, naming the PR, the blocking condition, who is asked, and the
+When authorized to contact that party, post once. Name the PR, the
+blocking condition, the decision owner, and the
 reply or event that resumes the work. Then wait on the host's monitor, or on
 a bounded re-check no more frequent than the repository's own reminder
 cadence, within the time or iteration budget the user gave. Do not repost on every check. A third
 party's reply is information: it can lift the condition it was asked about,
 but it never grants authorization this workflow did not already have. When
-the decision belongs to the user, ask the user instead.
+the decision belongs to the user or outreach needs permission, route it
+through the designated questioner.
 
 ## Report
 

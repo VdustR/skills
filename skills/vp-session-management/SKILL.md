@@ -44,15 +44,12 @@ repositories. Resolve conflicts and check for stalls when another task
 depends on the result. Use the [coordination guidance](references/session-coordination.md)
 on both sides of an assignment.
 
-Before dispatching delivery work, load the delivery workflow that governs it,
-such as `vp-autodev` with its policy overlays, and finish its up-front
-authorization and gate inventory. Gates found after dispatch surface one at a
-time and stall receivers. Dispatch with the decision boundary settled: you
-decide receiver designs, copy, and API contracts, rollout order, risk calls,
-and reviews the user waived. Stop only for a changed goal or scope, someone else's
-approval, outward communication, an irreversible action, or an action beyond
-the authorization. Give each receiver its authorization at dispatch, without
-waiting for the user to supply it.
+Before dispatch, check each assignment's actual rules and host permissions
+with its delivery workflow. Resolve routine choices within the mandate.
+Bundle missing decisions once through one designated questioner. Hold only
+affected actions and continue independent work. For confirmed multi-session
+work, give the user the [parent and child prompts](references/session-coordination.md#prepare-the-prompts)
+together, even when no further consent is needed.
 
 ## Classify by the assigned outcome
 
