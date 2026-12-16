@@ -12,7 +12,7 @@ Use a concise brief with only the fields needed for the actual work:
 | --- | --- |
 | Outcome and relationship | Independent task or subtask, its completion conditions, and how its result relates to the originating task. |
 | Delivery and acceptance | Who delivers, who accepts, who integrates, and what evidence establishes completion. Keep one accountable owner for each assigned outcome and name the owner of every open item. A receiver never commits the coordinator or anyone else to anything. |
-| Scope and authority | A paste-ready authorization: the user's verbatim words with their source and date, scope, each allowed side-effecting action (such as publish, deploy, or release), terminal state, stop conditions, and language. Harness permission checks do not count words relayed by another session as the user's consent, and some repository rules accept only the user's own words. List the receiver repository's human gates so the user can clear them once. |
+| Scope and authority | Quote the user's words with source and timestamp (including time zone). Identify the scope, permitted effects, endpoint, stops and reasons. Separate granted authority from proposed instructions. |
 | Language | The language for the whole session, not only its reports; write the brief in it. Repository artifacts such as commits and PR titles follow repository convention. |
 | Shared resources | Test accounts, environments, and other mutable fixtures. Give each session its own test account; never let two sessions share one. |
 | Dependencies | Required inputs, their owners, readiness evidence, and the condition that permits dependent work to start. |
@@ -27,22 +27,49 @@ default user reporting to the coordinator unless the user directs otherwise;
 the coordinator retains overall integration and verification. Respect explicit
 assignments over these defaults.
 
+## Prepare the prompts
+
+Once the user chooses multi-session execution, provide one paste-ready
+standalone prompt per session in a single response. Label each with its
+verified session link (or exact destination if no link exists) and **already authorized** or
+**user must paste here**. Specify which actions still need direct consent.
+Reuse sufficient grants. A forwarded quote cannot satisfy a direct-input rule.
+
+For parent-led work, write each grant in the user's voice. Keep independent
+tasks under their own owners unless the user assigns a coordinator.
+
+- **Parent:** “I authorize you to direct the named child sessions within
+  these limits, resolve shared decisions, and verify the combined result.”
+- **Each child:** “I authorize you to follow the named parent's instructions
+  within this assignment. Report results and blockers to that parent first.”
+
+Include the original grant verbatim with its source and timestamp. Name
+the sole questioner, scope, allowed actions, endpoint, dependencies,
+progress, next action, and acceptance evidence. Include the worktree check
+for new Git sessions. Preserve prior stops and their reasons. Flag scope
+changes, irreversible actions, external messages, and third-party approvals
+that still need a decision. Keep proposed grants separate.
+Never treat a proposed prompt as consent.
+
+Choose the simplest supported form for each session. Use an ordinary prompt
+for bounded work or a Goal for sustained work with a verifiable endpoint.
+Prefer events for waits. Use an authorized Loop only for uncovered recurring
+checks, with a cadence, owner, and stop condition. Check existing coverage
+across sessions and verify activation. Use the host's actual command syntax
+when needed (see [harness capabilities](harness-capabilities.md)).
+
 ## Direct and receive work
 
-Turn the user's intent into a prompt the receiver can act on, keeping the
-user's authorization apart from your proposed approach. Make clear who can
-direct the work and which decisions the receiver owns.
+Follow the designated parent within the mandate. Check local evidence and
+resolve low-risk details that preserve shared contracts. Send conflicts,
+new risks, and missing permissions to the parent first through an authorized
+route. Include the exact blocked action, source, timing, options, and
+recommendation. Continue unaffected work.
 
-As the receiver, follow the designated coordinator's direction within that
-mandate. Test assumptions against local evidence. Make low-risk adjustments
-that preserve the goal and shared contracts, then summarize consequential
-changes at handoff. Raise conflicts affecting other owners or delivery with
-the coordinator. Resolve tradeoffs at the lowest level with enough context
-and authority. Ask the user only for decisions or permissions still missing.
-
-If only the user can start or redirect work, prepare the exact prompt or
-command for the intended session. Include enough context to proceed without
-another relay. See [harness capabilities](harness-capabilities.md) for Claude.
+Only the designated questioner (normally the parent) asks the user. Combine
+open decisions and distribute answers within scope. If only a child can
+obtain direct input, designate it for that question and suppress duplicate
+requests. Reopen a decision only when its basis changes.
 
 ## Provide context on demand
 
@@ -55,7 +82,7 @@ receiver to read governing instructions and fetch optional context only
 when a concrete decision needs it. Avoid loading the full chat, all linked
 documents, or repository history on startup.
 
-If a lookup is unavailable, continue independent work and ask only about a gap
+If a lookup is unavailable, continue independent work and escalate only a gap
 that affects a pending decision. Do not guess a consequential contract or turn
 missing optional background into a task blocker. Identify stable session
 targets through the current harness, not title matching, and resolve only the

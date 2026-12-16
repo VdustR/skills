@@ -1,4 +1,4 @@
 interface:
   display_name: "AUTO Development"
   short_description: "Own an authorized change through delivery"
-  default_prompt: "Use $vp-autodev for this task. Deliver the authorized change through the requested endpoint. Verify each gate, track open decisions, and report the result and remaining risks."
+  default_prompt: "Use $vp-autodev for this task. Deliver the authorized change through the requested endpoint. Check review authority and risk, verify each gate, and report the result and remaining risks."
