@@ -40,8 +40,8 @@ closeout only under separate or previously granted closeout authorization.
 
 Before editing or dispatching, check current settings and applicable policy
 for the target branch and paths. Identify who owns each decision and when
-it blocks delivery. Check whether missing automatic approval, a suggested
-second review, or a ban on self-approval actually prevents merging.
+it blocks delivery. Check whether a suggested second review or a ban on
+self-approval actually prevents merging.
 Never self-approve or claim a review that did not happen.
 
 Within the authorized scope and endpoint, AUTO may skip a procedure the user
