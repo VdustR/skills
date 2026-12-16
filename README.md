@@ -101,6 +101,10 @@ Clarify concepts, workflows, architecture, and user interactions through bounded
 models, scenario walkthroughs, trade-off analysis, and appropriate verification.
 Pair with Impeccable for frontend visual direction and craft.
 
+### vp-divergent-prototyping
+
+Explore genuinely different approaches through cheap, comparable prototypes before committing to a direction.
+
 ### vp-foreign-agent-skill-loader
 
 Index repository-local skills written for other agent systems without converting them.
