@@ -1,10 +1,10 @@
 ---
 name: vp-divergent-prototyping
 description: >-
-  Compare rough prototypes when a design, architecture, workflow, or creative
-  direction is open and the tradeoffs are hard to see in prose. Use
-  vp-design-reasoning to clarify unclear requirements or invariants first.
-  Skip routine fixes and requests with a settled approach.
+  Explore alternatives in any field when the direction is open and trying
+  rough versions on the same scenario could reveal a better approach or
+  clarify a tradeoff. Use vp-design-reasoning first if the problem or fixed
+  requirements are unclear. Skip routine fixes and settled approaches.
 ---
 
 # Divergent Prototyping
@@ -20,15 +20,21 @@ that changes which options are safe to try.
 
 ## Make the difference observable
 
-Build the smallest set of rough prototypes that exposes a meaningful tradeoff.
-Include the current approach when it gives you a useful baseline. For each
-idea, predict what improves, what it costs, and what would prove you wrong.
-If two variants lead to the same choice for the same reason, drop one.
+If every idea looks alike, set aside a familiar default. Change the mechanism,
+composition, or sequence. Sketch freely enough to discover something you
+didn't plan. Look for a useful detail even in an otherwise weak attempt.
+
+Keep only the variants that reveal distinct tradeoffs. Include the current
+approach when it gives you a useful baseline. For each promising idea, ask
+what improves, what it costs, and what would prove you wrong.
 
 Try each approach on the same input at comparable fidelity. A thumbnail, a
 paper walkthrough, or an event trace may reveal enough. Use a switcher only
 when it makes comparison easier. Keep experiments out of production.
 
+- **Teaching.** Give beginners the same puzzle. Try explaining the rule first
+  or letting them predict the answer before revealing the rule. Use the same
+  follow-up puzzle to check whether they can apply it.
 - **Composition.** Keep the character and setting fixed. To test whether the
   character stands out at thumbnail size, compare an open skyline with a
   foreground frame. Recoloring one shot leaves the framing question open.
