@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Divergent Prototyping"
   short_description: "Probe genuinely different approaches before choosing one"
-  default_prompt: "Use $vp-divergent-prototyping to hold the fixed contracts steady, compare several cheap and genuinely different prototypes, and identify the cheapest next test."
+  default_prompt: "Use $vp-divergent-prototyping to hold requirements fixed, compare distinct prototypes on the same scenario, recommend what to keep, and name the cheapest test that could overturn the choice."

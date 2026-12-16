@@ -103,7 +103,7 @@ Pair with Impeccable for frontend visual direction and craft.
 
 ### vp-divergent-prototyping
 
-Explore genuinely different approaches through cheap, comparable prototypes before committing to a direction.
+Compare rough prototypes on the same scenario to decide what to keep and what could change the decision.
 
 ### vp-foreign-agent-skill-loader
 

@@ -1,70 +1,57 @@
 ---
 name: vp-divergent-prototyping
 description: >-
-  Explore genuinely different approaches to an open design, architecture, workflow,
-  or creative decision with cheap, comparable prototypes. Use when the user wants
-  alternatives or the obvious options are all variations of the same idea. Skip
-  routine fixes and requests with a settled approach.
+  Compare rough prototypes when a design, architecture, workflow, or creative
+  direction is open and the tradeoffs are hard to see in prose. Use
+  vp-design-reasoning to clarify unclear requirements or invariants first.
+  Skip routine fixes and requests with a settled approach.
 ---
 
 # Divergent Prototyping
 
-Find a useful idea you would not have reached by polishing the first answer.
-Treat prototypes as probes, not deliverables; keep the useful part, not
-necessarily the whole prototype.
+Choose what to keep by trying different ideas on the same problem.
 
-## Frame the decision
+## Fix the terms of comparison
 
-Name the decision, the outcome to judge, and one representative input or
-scenario. Separate **fixed contracts** (including the user's decisions,
-compatibility, accessibility, and safety) from **defaults that can change**.
-If the request is underspecified, pick a reversible assumption and label it;
-ask only when the answer would change what can safely be tried.
+Name the decision, one representative scenario, and what success looks like.
+Hold the user's decisions and required guarantees constant. Identify a default
+you can challenge. Label reversible assumptions and resolve any uncertainty
+that changes which options are safe to try.
 
-## Make the options differ where it matters
+## Make the difference observable
 
-Identify the defaults likely to make all the options converge. Keep a
-conventional baseline when it makes comparison clearer. Build the smallest set
-that exposes different tradeoffs, normally three to five including any
-baseline. Change a mechanism, composition, information order, ownership, or
-another decision-relevant axis. Each option should have a one-line hypothesis:
-what should improve, what it gives up, and what would disprove it. Drop near
-duplicates before polishing.
+Build the smallest set of rough prototypes that exposes a meaningful tradeoff.
+Include the current approach when it gives you a useful baseline. For each
+idea, predict what improves, what it costs, and what would prove you wrong.
+If two variants lead to the same choice for the same reason, drop one.
 
-Use a rough artifact when it is cheaper than arguing in prose: a thumbnail,
-paper flow, mock, trace, or small runnable spike. Use the same scenario and
-similar fidelity for every option. Show them side by side, or use a switcher
-only if switching is cheaper or reveals a behavioral difference. Don't add
-infrastructure or production changes just to explore.
+Try each approach on the same input at comparable fidelity. A thumbnail, a
+paper walkthrough, or an event trace may reveal enough. Use a switcher only
+when it makes comparison easier. Keep experiments out of production.
 
-## Keep evidence, then narrow
+- **Composition.** Keep the character and setting fixed. To test whether the
+  character stands out at thumbnail size, compare an open skyline with a
+  foreground frame. Recoloring one shot leaves the framing question open.
+- **Architecture.** An import must survive a lost acknowledgment without
+  creating a second record. Trace the same retry through a client-side
+  button lock and a server-side request key. Replay the request from a fresh
+  client to see which mechanism still recognizes the import.
 
-Rule out options that break a fixed contract. Compare the rest by what actually
-changed for the chosen scenario, not by polish or novelty. Report:
+## Decide what survives
 
-- Which option or component to keep, and the observed reason.
-- Which tempting option to drop, and why.
-- The cheapest next test that could reverse the recommendation.
+Reject anything that breaks a fixed contract. Show what you observed, what
+you only predicted, and which tradeoff mattered. Recommend the whole approach
+or just the part worth keeping. Explain what to drop. Keep the baseline if
+nothing beats it.
 
-Keep the baseline if nothing beats it. Label unbuilt concepts and untested
-claims; don't present them as experiments. Stop once another variant is
-unlikely to change the choice. Move from exploration to implementation only
-when it serves the request.
+Stop when another variant is unlikely to change the decision. Name the
+cheapest next check and the result that would reverse your recommendation.
+For the import, try two simultaneous requests with the same key. A second
+record would rule out the proposed implementation.
 
-## Examples
-
-- **Art direction:** Keep the character, setting, and gameplay readability.
-  Try compositions with a distant silhouette, a large foreground obstruction,
-  and a skyline split into stacked planes. Three palettes on the same shot
-  do not count as three approaches.
-- **Systems design:** Keep the public API and failure guarantees. Compare an
-  inline operation, a queued job, and a durable workflow with the same
-  duplicate-delivery and worker-crash trace. A different library with the same
-  failure behavior is not a distinct option.
-
-Inspired by [Lauren Tan's speedpainting analogy](https://x.com/poteto/status/2132991639727849748).
+Inspired by [Poteto's post on X](https://x.com/poteto/status/2132991639727849748).
 
 ## Related skills
 
 - [`vp-design-reasoning`](https://github.com/VdustR/skills/tree/main/skills/vp-design-reasoning)
-  when the problem or fixed contracts are not yet understood.
+  when a comparison exposes an unresolved rule or assumption about the system.
