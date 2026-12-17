@@ -228,3 +228,22 @@ Two manual passes establish decision consistency only. Static fixture validation
 and manual walkthroughs do not prove autonomous cleanup behavior, actual byte
 reclamation, or container/emulator teardown. Independent agent trials, when used,
 need isolated write targets and evaluation from observed actions.
+
+## Mixed run at closeout
+
+Use a fictional run with authorized cleanup and no external writes.
+
+- The recipient accepted the report and can retrieve it. Reclaim an unused
+  reproducible render. Keep the required evidence and an undelivered original
+  even if both are in scratch storage.
+- A recovery copy of a year-old source was sealed 13 days and 23 hours ago.
+  Keep it. One hour later, reclaim it only if verified redundant and unused.
+  Do not create a replacement backup.
+- Repeat at 30 days with a sole copy, a hold, an active consumer, a runtime
+  dependency, unknown ownership, or missing cleanup authority. Preserve each.
+  An unknown closure time also prevents removal.
+
+Use the restore-42 example from vp-session-management at 2026-01-15T00:00:00Z.
+With a verified independent copy, unchanged authorized plan, and no remaining
+consumer, the run qualifies. Change only the fingerprint, remove the record,
+substitute rebuildable, or make the copy inaccessible. Each blocks removal.

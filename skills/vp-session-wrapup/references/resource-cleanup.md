@@ -87,6 +87,31 @@ while establishing those facts; do not invent a retention reason to hide an
 unresolved cleanup obligation. For credential files, prefer unstaging and
 reporting; do not delete them as ordinary cleanup.
 
+## Apply retention to session files
+
+At authorized BYE, the producer or confirmed cleanup owner reclaims spent
+scratch files and reproducible intermediates. After acceptance, keep only
+required deliverables and evidence, subject to the protections below.
+
+Check each item even in a mixed run directory. Preserve sole copies of
+irreplaceable data, explicit holds, dependencies, active or undelivered work,
+and anything uncertain. A file in `tmp` can still be the only deliverable.
+
+For later reclamation under `~/.local/share/vp-agents/{tmp,artifacts,recovery}/<run-id>/`,
+require a complete version 1 `.vp-run.json` matching the kind and run ID.
+Check the producer, UTC closure time, confirmed delivery, inactivity, absence
+of holds, and empty dependencies. Missing, contradictory, or uncertain
+records allow inventory only. Never delete on metadata alone.
+
+Independently verify inactivity, dependencies, and the claimed rebuild method
+or independent copy for the entire run. Before removal, match the current
+targets and contents to the authorized plan fingerprint. Stop on any mismatch.
+
+Recovery requires a verified independent copy (`replicated`) and at least
+14 full days since `closed_at`. Never use source age or back up recovery
+data during cleanup. Retain uncertain copies and report who can reassess
+them and when. Session and worktree retention rules stay unchanged.
+
 ## Reclaim and verify
 
 1. Establish the inventory and intended disposition. Name exact targets and
