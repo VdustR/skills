@@ -120,3 +120,17 @@ These are manual decision walkthrough cases, not executable behavior tests or
 independent agent trials. Score the classification or failure-recovery mechanism
 separately from the final task outcome on both passes. Static fixture validation
 only checks that the regression material exists.
+
+## Session files at handoff
+
+A producer generates previews, a report awaiting acceptance, and a restore
+copy. The repository already manages its build state. In a fictional run,
+leave that state in place and separate the three outputs under the same run
+ID in tmp, artifacts, and recovery respectively. Preserve the restore source
+location and closure timestamp. Identify the cleanup owner and pending acceptance.
+If the user requests the report in Documents, honor that destination for the
+report alone.
+
+Withhold the record while a preview writer runs or acceptance is pending
+in that directory. Once the entire directory qualifies, publish the complete
+record atomically as the final write. Never mark recovery as rebuildable.

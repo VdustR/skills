@@ -199,7 +199,8 @@ has ended, within the user's cleanup authorization. Classify by ownership,
 remaining consumers, and required preservation rather than a directory name,
 file extension, or a prediction that something will never be useful again.
 Read [resource cleanup](references/resource-cleanup.md) for the inventory,
-decision rules, operation order, and verification.
+decision rules, operation order, and verification. Keep recovery copies for
+at least 14 full days, even when a release has been verified.
 
 Stop session-started execution and remove disposable local artifacts only after
 protecting required results and checking dependencies. A verified retrievable

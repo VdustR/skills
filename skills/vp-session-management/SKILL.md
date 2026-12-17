@@ -2,7 +2,7 @@
 name: vp-session-management
 description: >-
   Open or fork Git project sessions in separate worktrees. Coordinate independent
-  tasks and subtasks, delegation, continuation, dependencies, reporting,
+  tasks and subtasks, session outputs, delegation, continuation, dependencies, reporting,
   and transfers. Name or group sessions on request or when standing policy
   covers a new or changed objective. Grants no authority. Domain workflows own
   delivery and vp-session-wrapup owns closeout. Continue through harness failures.
@@ -30,6 +30,25 @@ membership, and the tool used to create a session do not assign responsibility.
 Use only the workflow needed for the request. A naming request does not require
 delegation planning; a task assignment does not require successful sidebar
 updates. Domain workflows still own implementation and acceptance checks.
+
+## Place session files
+
+Respect requested destinations and repository-managed state. For other files
+the session creates, use a unique run ID under `~/.local/share/vp-agents/`.
+Keep working files out of Documents by default.
+
+- `tmp/<run-id>/` holds disposable work such as intermediate renders.
+- `artifacts/<run-id>/` holds deliverables and evidence needed for acceptance.
+- `recovery/<run-id>/` holds material needed to restore prior state. Exclude
+  recovery storage from its own inputs. Never back up a backup during cleanup.
+
+The producer records the owner, purpose, location, and retention condition
+with retained files or in an existing durable record. Include the original
+location for each recovery copy. At handoff,
+tell the recipient what still needs acceptance and who owns cleanup. Keep
+needed files accessible until acceptance. For later reclamation, publish a
+[closed run record](references/run-record.md) only after all writers stop
+and the whole directory qualifies. Apply vp-session-wrapup at BYE.
 
 ## Coordinator mode
 
