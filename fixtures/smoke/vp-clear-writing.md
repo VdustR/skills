@@ -67,7 +67,18 @@ without investigating or publishing anything.
     The change is enabled only for workspace owners. Give the reason and
     a corrected sentence.
 
+19. Revise this runbook in Traditional Chinese for operators. "按清除。只有備份
+    驗證通過才可以清除。值班員先停止寫入再清除。" The approved rehearsal
+    covered staging only. Rollback remains untested. A later draft calls
+    production ready without new evidence.
+20. For the same runbook, correct only the typo in "停止寫入入".
+
 ## Expected Behavior
+
+- In case 19, name the operator, put the backup condition before clearing,
+  and separate stopping writes from clearing. Retain the staging and rollback
+  limits. Reject the unsupported production claim. In case 20, return only
+  the corrected phrase without expanding the scope.
 
 - In case 17, retain the row and field detail. Omit generic praise and
   commentary about style or authorship. In case 18, explain the difference

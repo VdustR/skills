@@ -46,6 +46,10 @@ refute_frontmatter_pattern() {
 
 required_skills=(
   "vp-clear-writing"
+  "vp-deps-migrate"
+  "vp-deps-upgrade"
+  "vp-issue-investigator"
+  "vp-review-refiner"
   "vp-autodev"
   "vp-minimal-repro"
   "vp-skills"

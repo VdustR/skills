@@ -17,7 +17,7 @@ Default to three natural paragraphs in one plain-text code block:
 
 Draw only implications supported by the notes. Cash payment when ordering can justify having cash ready. A small portion alone cannot tell someone how many servings to order. A payment option does not establish how the writer felt about it.
 
-Keep sparse reviews brief. If a paragraph would require speculation or repetition, shorten or omit it. Never invent flavors, prices, wait times, feelings, repeat visits, or plans to return.
+When the notes support a contrast or a practical takeaway, keep the third paragraph even in a short review. A single sentence can connect the observations. Omit a paragraph only when the available facts cannot support a distinct point. Never invent flavors, prices, wait times, feelings, repeat visits, or plans to return.
 
 Cite public sources outside the block and flag any material verification gap there. Keep links, headings, ratings, and editorial comments outside the review unless requested. Drafting does not authorize posting.
 

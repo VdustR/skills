@@ -15,6 +15,9 @@ description: >-
 2. Check official release notes, migration guides, advisories, and compatibility
    tables across the full version range. Verify peer ranges, transitive changes,
    runtime support, generated output, and related packages against the repo.
+   If sources conflict or omit a relevant case, name the uncertainty and
+   test the disputed behavior on the target configuration. If blocked,
+   report what remains unverified before recommending a rollout.
 3. Separate the version bump from required source changes. Use the repository's
    manager, compatibility helpers, and lockfile policy. Regenerate lock data.
    Keep frozen checks enabled and use overrides only by convention or approval.
@@ -23,7 +26,8 @@ description: >-
    for changes in setup, behavior, or support. Report unrelated warnings separately.
 5. State the strongest evidence and remaining risk, including deployment and
    rollback impact. A bot score, patch label, or earlier green run cannot
-   establish compatibility. Add confidence only if it changes the decision.
+   establish compatibility. When confidence changes the decision, use high,
+   medium, or low and explain why.
 
 ## Related skills
 

@@ -71,9 +71,10 @@ quote the passage, explain what the reader could misunderstand, and offer a
 revision.
 
 Keep related conditions and consequences together. Vary sentence length
-naturally. Read [English mechanics](references/english.md) for English
-ambiguity and procedure checks. Use the target language's own conventions
-for other languages.
+naturally. Use [English mechanics](references/english.md) for English
+ambiguity. In any language, name the person responsible for each procedure
+step, put warnings and conditions before the actions they govern, and
+separate distinct actions. Follow the language's own conventions.
 
 ## Choose the form
 
@@ -93,7 +94,11 @@ to investigate that gap within scope. Reuse existing evidence.
 Show only views that help the reader and fit the destination. Supply accessible
 text and label unknowns. A diagram of a proposal conveys no test results.
 
-Before delivery, read the result on its own. Check that the reader can identify
+Check content separately from wording. Compare each claim with the supplied
+sources and requested baseline. Restore relevant history, conditions, and
+uncertainty within the editing scope. Include captions and standalone excerpts.
+
+Read the result on its own. Check that the reader can identify
 the point, its basis, relevant limits, and any action they need to take.
 
 ## Related skills
