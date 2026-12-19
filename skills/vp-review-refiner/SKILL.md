@@ -7,10 +7,18 @@ description: Turn firsthand notes into a ready-to-post consumer review of a plac
 
 Use the writer's language and register. For Taiwanese Mandarin, use natural Traditional Chinese as spoken in Taiwan. When revising, return the complete review and retain earlier details unless the writer corrects or removes them.
 
-1. Identify the target from the name, link, and conversation. Search reliable sources for relevant context such as the branch, neighborhood, or product edition. Use community accounts as leads. Keep promotional language and other reviewers' experiences out of the writer's account. If verification fails, omit uncertain context. Ask one focused question only if the target or the writer's opinion is still missing.
-2. Preserve each distinct observation, its subject, and its strength. Keep the difference between an adequate dish, a personal favorite, and a recommendation. Keep telling details about payment, ordering, accessibility, or atmosphere when supplied. Preserve a colloquial detail when it sounds like the writer.
-3. Let the notes determine the length. A single observation may need one sentence. For a longer review, group related details and lead with what shaped the writer's opinion. Skip a closing verdict if it would repeat the opening.
-4. Draw only implications a reader can trace to the notes. For example, paying cash when ordering supports having cash ready at the front of the line. A small portion can support a qualified observation about a light bite. It cannot establish how many servings someone needs. A cute cat can add character without becoming the reason to visit. Do not invent flavors, prices, wait times, repeat visits, or intentions to return.
-5. Briefly identify any useful verified context and cite its source outside the review. Put the full copy-ready review in one plain-text code block with paragraph breaks. Keep links, headings, ratings, and editorial commentary outside the block unless requested. Drafting a review does not authorize posting it.
+First check reliable public sources against the supplied name or link for the exact target, including the branch or edition. Prefer primary sources. Treat community accounts as leads. Omit unverified context. If the target and opinion are clear, proceed without asking for more sources. Otherwise, ask one focused question.
 
-Check the draft against the notes for omissions, unsupported claims, and changes in tone.
+Default to three natural paragraphs in one plain-text code block:
+
+1. Introduce the target neutrally with a useful verified fact, such as where the branch is or what the product does. Leave out marketing claims and other people's opinions.
+2. Tell the writer's experience in their voice using only their notes. Preserve each observation, its subject, and its strength. Keep colloquial details and practical information about payment, ordering, or accessibility. An adequate dish, a personal favorite, and a recommendation mean different things.
+3. Sum up the specific combination a reader can expect from this experience. Keep the conclusion descriptive unless the writer actually recommends something. A general compliment or a payment detail alone is not a summary.
+
+Draw only implications supported by the notes. Cash payment when ordering can justify having cash ready. A small portion alone cannot tell someone how many servings to order. A payment option does not establish how the writer felt about it.
+
+Keep sparse reviews brief. If a paragraph would require speculation or repetition, shorten or omit it. Never invent flavors, prices, wait times, feelings, repeat visits, or plans to return.
+
+Cite public sources outside the block and flag any material verification gap there. Keep links, headings, ratings, and editorial comments outside the review unless requested. Drafting does not authorize posting.
+
+Check the full draft against the notes for omissions and changes in tone. Trace every claim in the closing paragraph back to the notes. Remove any added emotion, preference, or claim about what stood out most.
