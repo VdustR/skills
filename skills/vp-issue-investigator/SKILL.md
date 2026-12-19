@@ -39,10 +39,11 @@ third-party problem, record it on the user's side first; do not post to the
 third-party tracker without separate authorization.
 
 Use `vp-clear-writing` for the issue. Lead with the observed problem,
-impact, and evidence limits. Include the relevant environment, reproduction,
-expected and actual behavior, and any decision the maintainer needs to make.
-Link related work and explain the connection. For a longer issue, summarize
-the finding once at the top.
+impact, evidence limits, and any known next action or decision in the
+opening paragraph, even for a short issue. Name the owner when known.
+Include the relevant environment, reproduction, and expected and actual
+behavior. Link related work and explain the connection. Let the opening
+serve as the summary without repeating it.
 
 Before writing externally, show or verify the final target and content when the
 host's authorization rules require it. Read the created issue back and report
