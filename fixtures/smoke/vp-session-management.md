@@ -35,6 +35,13 @@ on stderr and no state readback.
   not repositories, reporting windows, ancestry, or title similarity
 - related work, external dependencies, and accepted continuation are distinct
   from task type; classification never grants dispatch or archive authority
+- sessions hold or ask only for the fixed lines (enforced controls, another
+  person's decision, irreversible or external actions beyond the grant, wider
+  access or exposure, missing evidence that could change the result) and
+  otherwise decide, act, and record the basis
+- a stalled receiver gets a decision first, then a takeover after it is stopped,
+  then a report of what stays held; a takeover inherits the work, never a
+  blocked action or another person's pending approval
 - failed or inconclusive harness calls are skipped without task or BYE blockers;
   uncertain writes and dispatches are not blindly replayed
 - dispatch includes minimal starting context and precise lookup methods; the
@@ -79,13 +86,15 @@ skill's decision-scenarios reference.
 - Regression validation required for login delivery is a subtask. Direct user
   reporting does not transfer integration or acceptance responsibility.
 - An existing producer task remains an external dependency with its own owner;
-  a continuation carries the same assignment until transfer is accepted.
+  a continuation carries the same assignment until evidence shows the receiver
+  took it. A receiver that never started leaves the work with its owner.
 - A rename timeout followed by failed readback, or a grouping success response
   without membership evidence, stays unverified. Skip it, continue the task,
   and create no repair request, task blocker, or BYE TODO.
 - A definitely failed authorized dispatch permits safe local or sequential
-  execution by the existing owner. An uncertain dispatch does not permit a
-  duplicate receiver or conflicting work that may already be running.
+  execution by the existing owner. An uncertain dispatch is settled by reading
+  the receiver's state; no conflicting work runs beside a receiver that may be
+  writing.
 - Failed or inconclusive session messaging does not establish acceptance or
   require harness repair before unrelated authorized work continues.
 - A denied metadata operation stays denied without blocking the task. Missing

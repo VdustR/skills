@@ -39,9 +39,11 @@ For parent-led work, write each grant in the user's voice. Keep independent
 tasks under their own owners unless the user assigns a coordinator.
 
 - **Parent:** “I authorize you to direct the named child sessions within
-  these limits, resolve shared decisions, and verify the combined result.”
+  these limits, resolve shared decisions, stop and take over a child that
+  stalls, and verify the combined result.”
 - **Each child:** “I authorize you to follow the named parent's instructions
-  within this assignment. Report results and blockers to that parent first.”
+  within this assignment and to decide what it covers yourself. Report
+  results and blockers to that parent first.”
 
 Include the original grant verbatim with its source and timestamp. Name
 the sole questioner, scope, allowed actions, endpoint, dependencies,
@@ -60,11 +62,13 @@ when needed (see [harness capabilities](harness-capabilities.md)).
 
 ## Direct and receive work
 
-Follow the designated parent within the mandate. Check local evidence and
-resolve low-risk details that preserve shared contracts. Send conflicts,
-new risks, and missing permissions to the parent first through an authorized
-route. Include the exact blocked action, source, timing, options, and
-recommendation. Continue unaffected work.
+Follow the designated parent within the mandate. Decide what the mandate
+covers by risk and evidence, as
+[hold only for real risk](../SKILL.md#hold-only-for-real-risk) describes, and
+record the basis. Send the parent only conflicts with shared contracts, new
+risks, and missing permissions, through an authorized route. Include the
+exact blocked action, source, timing, options, and recommendation. Continue
+unaffected work.
 
 Only the designated questioner (normally the parent) asks the user. Combine
 open decisions and distribute answers within scope. If only a child can
@@ -133,6 +137,43 @@ retain the result, owner, and resume condition in accessible working state and
 continue independent work; do not make successful message delivery a
 prerequisite for unrelated progress.
 
+## Unblock a stalled receiver
+
+A receiver has stalled when evidence shows it will not move its assignment
+forward: it stops to ask about something its mandate covers, its turn ends
+without acting on a decision sent to it, it failed or ran out of context, or
+it shows no progress after a message that needed action. A permission prompt,
+another person's pending approval, or another line in
+[hold only for real risk](../SKILL.md#hold-only-for-real-risk) is not a
+stall; report it.
+
+Go through these steps in order and stop at the first that works:
+
+1. **Decide.** Settle what the mandate covers and send the decision with its
+   basis through an authorized route. Check the receiver's transcript or state
+   for the result; a send that reports success does not prove delivery.
+2. **Take over.** If the receiver still does not act, or cannot, stop it when
+   it may be running and confirm that it stopped. Continue its branch from
+   your own worktree and record who took over, when, why, and from which
+   commit on the PR, or in the session notes when no PR exists.
+3. **Report.** Give the user only what stays held under a fixed line, with
+   the exact action and what clears it.
+
+Never let two sessions write one branch. If you cannot confirm that the
+receiver stopped, continue on a new branch from its last commit and record
+the switch. Git refuses to check out a branch that another worktree holds:
+create a local branch from the receiver's branch (worktrees share refs, so
+its unpushed commits come along) and push with `git push origin
+HEAD:<branch>`. Read its uncommitted changes from its worktree without
+writing there, for example with `git -C <worktree> diff`, and apply them in
+your own. When the branch belongs to a repository your session does not
+hold, start a replacement session there as a continuation instead.
+
+A takeover returns the assignment to the coordinator that delegated it, so
+it needs no acceptance from the stopped session. It inherits only the work:
+a blocked action stays blocked, and a reviewer's requested changes still need
+that reviewer.
+
 ## Continue or transfer responsibility
 
 A continuation carries the same assignment to another session; it does not
@@ -140,12 +181,19 @@ create an independent task or automatically discharge the original owner.
 
 1. Prepare the current scope, authorized endpoint, verified state, result
    locations, remaining obligations, and next action for the receiver.
-2. Use an authorized handoff route and verify that the receiving owner accepted
-   the stated responsibility. Sent, received, and accepted are distinct states.
-3. Record the accepted responsibility boundary. The original owner retains any
-   integration, verification, or handoff obligations not included in the transfer.
+2. Use an authorized handoff route and confirm from evidence that the receiver
+   took the responsibility: its explicit acceptance, or its acting on the brief
+   in its transcript, commits, or PR. A send that reports success is not
+   evidence.
+3. Record the responsibility boundary and its evidence. The original owner
+   retains any integration, verification, or handoff obligations not included
+   in the transfer.
 
-If acceptance cannot be confirmed, record an unverified transfer, retain the
-last verified ownership, and continue safe work. Do not report the task as
-transferred or complete. When delivery and preservation are established, route
-closeout to `vp-session-wrapup`; archive authority remains separate.
+Until that evidence exists, retain the last verified ownership, continue safe
+work, and do not report the task as transferred or complete. Settle a silent
+side by evidence instead of waiting: when the receiver never started, the
+current owner keeps the work and continues it or hands it to another session;
+when the previous owner stopped or does not respond, take over as
+[unblock a stalled receiver](#unblock-a-stalled-receiver) describes. When
+delivery and preservation are established, route closeout to
+`vp-session-wrapup`; archive authority remains separate.

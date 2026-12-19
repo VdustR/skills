@@ -3,8 +3,9 @@ name: vp-session-management
 description: >-
   Open or fork Git project sessions in separate worktrees. Coordinate independent
   tasks and subtasks, session outputs, delegation, continuation, dependencies, reporting,
-  and transfers. Name or group sessions on request or when standing policy
-  covers a new or changed objective. Grants no authority. Domain workflows own
+  transfers, and taking over stalled sessions. Hold only for real risk. Name or
+  group sessions on request or when standing policy covers a new or changed
+  objective. Grants no authority. Domain workflows own
   delivery and vp-session-wrapup owns closeout. Continue through harness failures.
 ---
 
@@ -66,8 +67,9 @@ on both sides of an assignment.
 Before dispatch, check each assignment's actual rules and host permissions
 with its delivery workflow. Resolve routine choices within the mandate.
 Bundle missing decisions once through one designated questioner. Hold only
-affected actions and continue independent work. For confirmed multi-session
-work, give the user the [parent and child prompts](references/session-coordination.md#prepare-the-prompts)
+affected actions and continue independent work. When a receiver stalls,
+[unblock it](references/session-coordination.md#unblock-a-stalled-receiver)
+instead of waiting. For confirmed multi-session work, give the user the [parent and child prompts](references/session-coordination.md#prepare-the-prompts)
 together, even when no further consent is needed.
 
 ## Classify by the assigned outcome
@@ -92,8 +94,10 @@ Track other relationships separately rather than adding task types:
 - **Dependency:** A required result from another task, including one that
   already exists and is not controlled by this coordinator.
 - **Continuation or responsibility transfer:** The same assignment moves to a
-  new session or owner. Transfer is complete only when authorized and accepted;
-  creating or forking a chat alone does not transfer responsibility.
+  new session or owner. Transfer is complete when authorized and evidence shows
+  the receiver took it; creating or forking a chat alone does not transfer
+  responsibility. When the other side has stopped or does not respond, settle
+  ownership by evidence instead of waiting for an acceptance.
 - **Work role:** Research, implementation, testing, or review describes an
   assignment's role, not whether it is independent or a subtask.
 
@@ -103,14 +107,42 @@ reports directly to the user, or infer dependency merely from shared ancestry.
 Reassess a relationship when the assignment materially changes; record the
 changed responsibility rather than silently dropping an existing obligation.
 
+## Hold only for real risk
+
+Judge every wait, confirmation, and stop by its risk and the evidence at hand.
+Hold an action, or ask, only when it:
+
+- meets an enforced control: a permission prompt, hook, classifier, sandbox,
+  or managed policy;
+- needs another person's decision, such as a reviewer's approval or requested
+  changes, or a decision the user reserved;
+- is irreversible or reaches outside the workspace (a send, publish, deploy,
+  deletion, or production write) beyond what the grant covers;
+- widens access to or exposure of secrets, permissions, or private data; or
+- rests on missing evidence that could change the result.
+
+Otherwise decide and act within the mandate, and record the basis where the
+next reader looks: the PR, the session notes, or the report. A reply,
+acknowledgement, confirmation, or acceptance that would not change the action
+is no reason to wait. A tool that cannot do a step is a limitation, not a
+denial: use another supported route under the same authority, with computer
+use as the last resort.
+
+These five lines stay fixed because they protect decisions that belong to the
+user, another person, or the platform. No session runs, retries, or routes
+around an action that a control denied in another session, and taking over a
+session's work never takes over its pending approvals.
+
 ## Preserve authority and ownership
 
 Classification and this skill grant no permission to create, fork, message,
 interrupt, archive, delete, or migrate sessions. Naming and grouping authority
 does not authorize these operations either. Use only operations the user and
-current harness permit. A user-owned chat and a temporary in-process subagent
-are distinct execution surfaces; neither is an implicit substitute for the
-other.
+current harness permit. A coordinator grant that names its child sessions
+covers messaging them and stopping and taking over a stalled child; stopping
+a session never archives or deletes it. A user-owned chat and a temporary
+in-process subagent are distinct execution surfaces; neither is an implicit
+substitute for the other.
 
 Record delivery responsibility, the user-facing reporting window, and archive
 authority separately before an authorized dispatch. A report being sent or a
@@ -137,9 +169,11 @@ repository and its newly allocated worktree. Check the session binding after
 creation against the worktree root and Git registration. A session ID,
 branch name, or requested mode alone proves none of this.
 
-If isolation is unsupported, fails, or cannot be confirmed, report the gap
-and hold that assignment. Never fall back to a shared checkout. Keep the
-last verified owner and continue only unaffected work.
+If isolation is unsupported, fails, or cannot be confirmed, never fall back to
+a shared checkout. When no separate session is required, do the assignment
+yourself as the dispatch-failure rule below allows. Otherwise report the gap
+once and hold only that assignment; keep the last verified owner and continue
+unaffected work.
 
 ## Skip harness problems without blocking the task
 
@@ -160,9 +194,11 @@ session to run the denied action.
 If dispatch fails and no separate session is required, keep the assignment
 with its existing owner and continue locally or sequentially within the
 assigned role and authority. If dispatch or message delivery is uncertain,
-do not assume a receiver started, accepted, or stopped work.
-Avoid conflicting work with a possible receiver. Continue
-independent work and reconcile ownership when evidence becomes available.
+do not assume a receiver started, accepted, or stopped work. Settle it with
+the cheapest evidence available, such as the receiver's state or transcript.
+Never run conflicting work beside a receiver that may be writing; when you
+need its work, stop it before taking over rather than waiting. Continue
+independent work meanwhile.
 
 Report a skipped operation briefly when the user requested it or uncertainty
 affects coordination. Do not claim success without evidence, repeatedly report
