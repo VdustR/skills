@@ -23,9 +23,10 @@ Resolve unclear ownership before claiming completion.
   Report other owners' open work separately.
 - **Overall owner** — Verify required subtasks, integration, and final delivery,
   including delegated work. Pending dependencies still block the overall goal.
-- **Transfer** — Release responsibility only after an authorized recipient
-  accepts it and this session verifies its handoff obligations. Naming a new
-  owner or filing an issue alone cannot transfer work.
+- **Transfer** — Release responsibility only after evidence shows an
+  authorized recipient took it, by accepting or by acting on it, and this
+  session verifies its handoff obligations. Naming a new owner or filing an
+  issue alone cannot transfer work.
 
 Finish safe, authorized work first. Check remaining risks, decisions, and
 verification. For `vp-autodev`, read the confirmation checklist and linked

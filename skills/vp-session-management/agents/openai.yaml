@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Session Management"
   short_description: "Isolate new Git sessions and coordinate delegated work"
-  default_prompt: "Use $vp-session-management to coordinate an outcome, organize session files, work within a delegated scope, or manage session metadata. Verify a separate worktree for each new Git project session and prepare scoped prompts with one questioner for coordinated work."
+  default_prompt: "Use $vp-session-management to coordinate an outcome, organize session files, work within a delegated scope, or manage session metadata. Verify a separate worktree for each new Git project session, prepare scoped prompts with one questioner for coordinated work, hold only for real risk, and take over a stalled session instead of waiting."
