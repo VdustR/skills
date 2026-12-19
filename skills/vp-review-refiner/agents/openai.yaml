@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Review Refiner"
-  short_description: "Turn firsthand notes into natural consumer reviews"
-  default_prompt: "Use $vp-review-refiner to turn my notes into a copy-ready review."
+  short_description: "Write consumer reviews with verified context and firsthand notes"
+  default_prompt: "Use $vp-review-refiner to check public facts and draft a copy-ready review with a neutral introduction, my experience, and a useful takeaway."
