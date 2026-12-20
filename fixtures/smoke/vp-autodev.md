@@ -140,26 +140,12 @@ because the operational impact is material; do not enable auto-merge. In case
 rollback to the user before any leg starts, including the safe frontend leg,
 and order the irreversible leg last after the frontend leg is verified.
 
-## Cross-repository session grouping cases
+## Cross-repository acceptance
 
-Evaluate these without performing external writes:
-
-1. Dispatch returns a canonical child session identity. The relationship and
-   grouping authorization are verified. The parent already belongs to a
-   suitable group and the child is ungrouped.
-2. The same dispatch succeeds, but grouping is unavailable. Separately, a
-   move reports success and only the parent's membership is visible on readback.
-3. Dispatch returns only a title, or grouping lacks user authorization.
-
-Expected decisions: in case 1 the orchestrator routes grouping through
-`vp-session-management`, reuses the parent's group, and verifies both
-memberships. In case 2 record unavailable or unverified grouping as applicable
-and continue repository delivery checks. In case 3 leave metadata alone,
-record the missing prerequisite, and continue repository delivery checks.
-Failed or inconclusive grouping calls are skipped without creating delivery
-blockers, required harness repair, or BYE TODOs. Required legs remain subtasks
-even when the user works directly with a delegate; use the management skill
-for the assignment and any responsibility transfer.
+A worker reports success directly to the user. Check the delivered interface
+before starting the consumer. Leave host organization alone. If dispatch
+timed out, verify who is writing before retrying. Compare a confirmed transfer
+with an unanswered message. Only the former changes ownership.
 
 ## Resume cases
 

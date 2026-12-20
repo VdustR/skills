@@ -174,7 +174,9 @@ Turn firsthand notes into natural, copy-ready consumer reviews while preserving 
 
 ### vp-session-management
 
-Coordinate ongoing or project work across sessions, delegate decisions within scope, transfer responsibility, and manage authorized names and groups.
+Legacy entry for callers that require this name. Use native project and worker
+workflows for new assignments. Existing instructions may still require naming
+or grouping independently of this skill.
 
 ### vp-session-wrapup
 

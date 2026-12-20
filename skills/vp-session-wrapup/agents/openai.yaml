@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Session Wrap-Up"
   short_description: "Verify closeout, report results, and reclaim resources"
-  default_prompt: "Use $vp-session-wrapup to check BYE readiness, protect recovery copies, return delegated results as agreed, and clean up or archive only when authorized."
+  default_prompt: "Use $vp-session-wrapup to check BYE readiness, verify delivery and protect unique and recovery copies, return delegated results as agreed, and clean up or archive only when authorized."
