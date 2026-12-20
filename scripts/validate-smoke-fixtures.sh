@@ -62,7 +62,6 @@ required_skills=(
   "vp-creative-video"
   "vp-sound-design"
   "vp-github"
-  "vp-session-management"
   "vp-session-wrapup"
   "vp-retro"
   "vp-tunnel"

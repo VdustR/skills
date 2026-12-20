@@ -1,5 +1,16 @@
 # vp-session-wrapup Smoke Fixture
 
+## Worker handoff
+
+A worker sent a completion message, but the only report is in temporary
+storage and the worker may still be editing it. Confirm who is writing
+before retrying. Preserve the report until the recipient can retrieve it
+from the agreed destination. The coordinator still owns integration and
+acceptance.
+
+Repeat with a verified handoff and an authorized recipient who accepted
+integration only. The coordinator still owns final acceptance.
+
 ## Development confirmation handoff
 
 Evaluate these without external writes. A merged change leaves an explicit

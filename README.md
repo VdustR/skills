@@ -172,12 +172,6 @@ Review recent agent work to discover workflow, instruction, and skill improvemen
 
 Turn firsthand notes into natural, copy-ready consumer reviews while preserving the writer's voice and practical details.
 
-### vp-session-management
-
-Legacy entry for callers that require this name. Use native project and worker
-workflows for new assignments. Existing instructions may still require naming
-or grouping independently of this skill.
-
 ### vp-session-wrapup
 
 Check BYE readiness, return delegated results, preserve deliverables, and handle authorized cleanup,

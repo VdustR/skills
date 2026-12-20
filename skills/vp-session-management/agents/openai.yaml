@@ -1,4 +1,0 @@
-interface:
-  display_name: "VP Session Management (Legacy)"
-  short_description: "Honor legacy routing through the host workflow"
-  default_prompt: "Use $vp-session-management for a legacy instruction. Follow the host workflow and verify assignment ownership and acceptance."
