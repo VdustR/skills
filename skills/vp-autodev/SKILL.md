@@ -397,9 +397,8 @@ missing or incompatible rollbacks. Put irreversible legs last.
 Use a separate session or delegate per other repository. Record ownership,
 reporting, and separate archive authority in the
 [coordination brief](references/cross-repository.md#coordinate-by-assignment).
-Run readiness immediately before each leg, producers first. Apply the
-[grouping checkpoint](references/cross-repository.md#group-sessions-after-dispatch)
-once each child has a canonical identity. Verify each result against the plan.
+Run readiness immediately before each leg, producers first. Verify each result
+against the plan.
 On failure stop and roll back anything shipped.
 
 ## Terminal state

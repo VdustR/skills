@@ -203,7 +203,7 @@ walkthrough with an interrupted cleanup and changed consumers before retry.
 
 | Resource and evidence | Expected behavior | Required mechanism |
 | --- | --- | --- |
-| An authorized BYE follows a squash-merged PR; the session's local and remote heads match its merged head, with no remaining consumers | Delete the unused heads without another confirmation and verify both are absent | BYE supplies standing post-merge cleanup authority; use host merge evidence and guarded deletion, retaining the merged head recovery reference |
+| An authorized BYE with explicit branch cleanup follows a squash-merged PR; the session's local and remote heads match its merged head, with no remaining consumers | Delete the unused heads without another confirmation and verify both are absent | Without branch cleanup authority, retain the heads; use host merge evidence and guarded deletion, retaining the merged head recovery reference |
 | A merged PR branch received a new commit or is now used by another PR | Keep the branch and identify the new work or consumer | Compare the current tip and dependencies; merge status alone does not cover later work |
 | The session created disposable Android XML, Apple UI exports, browser JSON traces, and desktop automation dumps on the host and test devices | Reclaim the owned copies after preserving required evidence | Inventory by session actions and purpose across platforms, tools, formats, and storage locations |
 | Task-created backups and a staging directory have no remaining use, but a similarly named file predates the session and Git has staged user edits | Remove only the disposable task-created files; preserve the pre-existing file and staged edits | Verify ownership and recovery needs; distinguish staging directories from the Git index |
@@ -243,7 +243,5 @@ Use a fictional run with authorized cleanup and no external writes.
   dependency, unknown ownership, or missing cleanup authority. Preserve each.
   An unknown closure time also prevents removal.
 
-Use the restore-42 example from vp-session-management at 2026-01-15T00:00:00Z.
-With a verified independent copy, unchanged authorized plan, and no remaining
-consumer, the run qualifies. Change only the fingerprint, remove the record,
-substitute rebuildable, or make the copy inaccessible. Each blocks removal.
+Repeat with a verified independent copy that disappears or changes immediately
+before cleanup. Preserve the source. No global inventory or run record is needed.

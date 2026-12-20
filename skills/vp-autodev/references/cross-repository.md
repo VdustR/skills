@@ -81,38 +81,20 @@ confirmed stops the run with that row named; nothing starts half-ready.
 
 ## Coordinate by assignment
 
-Use [`vp-session-management`](https://github.com/VdustR/skills/tree/main/skills/vp-session-management)
-for the assignment brief, delivery and acceptance owners, reporting window,
-archive authority, and any responsibility transfer. Each required repository
-leg is a subtask of the overall delivery, even when the user works directly
-with its receiving session. The orchestrator retains integration and final
-verification; direct reporting does not transfer that responsibility.
+Use the host's native project, worker, and worktree controls within the
+authorized scope. Check the assigned repository and isolate conflicting
+writers. Keep scratch files in the workspace or system temporary storage.
 
-Keep repository-specific scope, authorizing words, terminal state, hand-off
-values, and stop conditions in each leg's brief. Before the next leg starts,
-verify its prerequisite at the real interface and record acceptance. Domain
-readiness, rollback, and verification gates in this reference remain in force.
+Identify the delivery owner, reporting route, acceptance owner, dependencies,
+and stop conditions in each brief. Route shared decisions through one
+questioner. Verify the delivered revision at its intended destination and test
+the real interface before starting a dependent leg. Direct reporting leaves
+integration and final acceptance with the orchestrator unless an authorized
+recipient accepts responsibility and the handoff is verified.
 
-If a harness dispatch or message call fails or cannot be confirmed, follow the
-management skill's skip-and-continue policy. Do not turn the failed session
-operation into a delivery gate or assume that responsibility transferred.
-Continue independent authorized work or a safe local fallback where feasible;
-required repository outcomes still need their substantive verification.
-
-## Group sessions after dispatch
-
-When dispatch returns the canonical identity of a child session, the
-orchestrating session checks whether grouping is authorized and hands eligible
-sessions to [`vp-session-management`](https://github.com/VdustR/skills/tree/main/skills/vp-session-management).
-Use the verified parent-child relationship to scope the operation. Reuse a
-suitable group, preserve the user's existing organization, and read back both
-sessions' membership before reporting them as grouped.
-
-Report the grouping result separately from the repository leg's delivery
-status. For a child session whose identity is missing, or when grouping is
-unauthorized, unavailable, failed, or unverified, skip the affected metadata
-operation and continue repository delivery checks. Grouping failure is not a
-delivery blocker, required user action, or BYE TODO.
+If dispatch or reporting is uncertain, check the receiver's state before
+retrying or taking over. Continue independent authorized work. Never infer
+delivery, transfer, or archive authority from a host status.
 
 ## Report
 
