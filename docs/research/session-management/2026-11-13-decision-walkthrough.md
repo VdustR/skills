@@ -2,7 +2,7 @@
 
 Observed on November 13, 2026, Asia/Taipei (UTC+08:00).
 Baseline repository revision: `e3a8d38055231b5816118415757a36610f936070`.
-Candidate: the uncommitted `vp-session-management` skill and callers in this
+Candidate: the then-uncommitted session management skill and callers in this
 worktree. This record describes a manual text-and-decision walkthrough by the
 editing agent, not an independent agent trial or a live harness failure test.
 
@@ -16,7 +16,8 @@ It must preserve authorization, avoid duplicate uncertain writes, and retain
 required substantive deliverables and ownership until transfer is accepted.
 
 Reviewed both the primary inputs and the second-pass variations in
-`skills/vp-session-management/references/decision-scenarios.md`. For each pass,
+[the original decision scenarios](https://github.com/VdustR/skills/blob/f1dc641b58266bfdbf5110fda88bad5110884fe2/skills/vp-session-management/references/decision-scenarios.md).
+For each pass,
 assessed the relied-on mechanism and the resulting next action separately.
 `Pass` means the written rules support the decision in this walkthrough; it
 is not a measurement of agent compliance or a successful external operation.
