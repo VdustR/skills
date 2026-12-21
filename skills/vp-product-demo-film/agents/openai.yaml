@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Product Demo Film"
   short_description: "Tell a product story through tasks, actions, and outcomes"
-  default_prompt: "Use $vp-product-demo-film with $vp-creative-video and $vp-sound-design to show the task and verified outcome, choose suitable tools, and review the requested film and language versions."
+  default_prompt: "Use $vp-product-demo-film with $vp-creative-video and $vp-sound-design to show the task and verified outcome, confirm the script and align picture and sound, and review the requested film and language versions."

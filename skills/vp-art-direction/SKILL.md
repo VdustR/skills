@@ -28,6 +28,12 @@ Vary a choice that could change the reading, such as camera height, negative
 space or the distribution of light and dark. If the focal point disappears
 when detail falls away, try changing the large shapes first.
 
+For motion, compare the framing just before, at and after a key change.
+Follow the eye from the initiating gesture to the result at playback size.
+Check whether a passing edge, highlight or subtitle steals focus between
+those views. Try moving the competing element or holding the result in
+clear space. Preserve a planned distraction when the reveal still reads.
+
 ## Decide what to revise
 
 Tie a revision to a visible problem. A bright edge stealing attention may

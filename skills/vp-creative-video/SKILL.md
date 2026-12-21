@@ -27,6 +27,12 @@ wants options. Test an uncertain idea with the cheapest revealing shot.
 A visual metaphor should help viewers follow a product action without
 suggesting functionality that the real interface lacks.
 
+Describe the change from the opening to the ending in terms a viewer
+could notice. What question holds attention, and when does the answer
+land? Try a contrast in scale, rhythm or sound on the same beat. A
+sustained mood may need only a shift in attention. Preserve restraint
+when a climax would work against the brief.
+
 Use `vp-art-direction` for shot composition or a requested promotional still.
 For character acting, use `vp-character-animation` to test the hardest beat
 before building the full sequence. Keep the edit and pacing here.
@@ -54,6 +60,15 @@ lands where intended, transitions preserve continuity and sound supports the
 picture. For a finished film, inspect the first frame of the encoded export
 at thumbnail size, then watch the film to check the opening, playback and
 sync. Keep the editable sources, rights records and reproduction steps.
+Keep technical checks from `vp-recording` and `vp-sound-design` separate
+from creative judgment. For each consequential concern, note the time,
+intended beat, observation and effect on the viewer. Trace the cause to
+the source, staging, edit or mix. Label hypotheses. Save the accepted
+cut, try the smallest change and replay both versions through the next
+beat. Recheck affected technical evidence. Keep a revision only for a
+clear improvement without a new regression. Otherwise restore the prior
+cut and stop polishing. Report unresolved defects separately.
+
 If the brief also includes an interactive version, exercise its controls,
 timing and sound in the running build. Report what you could inspect and
 any remaining gaps for each output separately.

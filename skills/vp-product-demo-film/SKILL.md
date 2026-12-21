@@ -85,6 +85,9 @@ preserve any disclosure needed to avoid misleading viewers. A staged success
 does not establish that a real integration, production action, or security
 guarantee was verified.
 
+Use the [script and timeline guide](references/timeline.md) to confirm
+the script, align picture and sound, and reproduce each language version.
+
 Write a short sequence of causal beats: the user's request, the obstacle,
 the product's intervention, and the resulting task outcome. Show the product
 where the value happens. If a helper unblocks another app, show the blocked
@@ -138,8 +141,8 @@ before producing the others, so story and timing problems are fixed once.
 - Record each language from the product with its interface switched to that
   language, so menus, dates, and system messages are the product's own text.
   Do not lay translated captions over another language's screens.
-- Fit each recording to the reference cut's scene lengths, for example with a
-  modest per-scene playback rate, so captions and emphasis keep their timing.
+- Preserve the meaning and order of the reference beats. Adjust local
+  timing when speech, reading time or genuine behavior requires it.
 - Shorten translated captions to fit the reading time instead of shrinking
   them. Check that each script's font renders its glyphs and punctuation.
 - Review every language's render. Report captions that no native speaker has
