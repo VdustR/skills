@@ -1,4 +1,4 @@
 interface:
   display_name: "VP Creative Video"
   short_description: "Direct original films and creative product sequences"
-  default_prompt: "Use $vp-creative-video to research influences, choose an original direction and production tools, design sound with $vp-sound-design, and review the requested cut."
+  default_prompt: "Use $vp-creative-video to research influences, choose an original direction and production tools, design sound with $vp-sound-design, and compare revisions against the intended emotional beats."

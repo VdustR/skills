@@ -89,46 +89,19 @@ after the expected result appears. Use the page or the target window's
 accessibility tree. If native accessibility is unavailable, describe what
 the image shows by hand. See `references/still-capture.md`.
 
-For video, check the opening, actions, cursor targets, and final state.
+For video, read [continuity](references/continuity.md). Inspect the
+available motion, timing and cue records before deciding. Check adjacent
+frames for local jumps even when samples look smooth. Verify caption
+timing against the event and preserve planned transitions. Calculate
+signed movement between frames and cue offsets before judging a match.
+Flag unexplained reversals and late captions. Only the brief or edit
+can establish that a departure was deliberate. Report missing
+evidence and leave unverified checks open.
 
-Derive the sampling rate from the duration so the sheet spans the whole file. A
-fixed `fps=2` into a 4x2 tile covers the first four seconds and nothing else,
-which reads as a failed recording when the action starts at ten seconds.
-
-```bash
-# Twelve moments spread across the whole file
-DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/demo.mp4)
-ffmpeg -y -i out/demo.mp4 -vf "fps=12/$DUR,scale=420:-1,tile=4x3" -frames:v 1 /tmp/grid.png
-
-# A specific moment at full resolution
-ffmpeg -y -i out/demo.mp4 -ss 12.5 -frames:v 1 /tmp/frame.png
-```
-
-Crop to the region that changes before scaling. A full application window at
-420 pixels wide is too small to read the text that proves the action worked.
-
-Confirm the file holds real frames rather than samples.
-
-```
-nb_frames / duration
-```
-
-A frame-rendered file lands on its target rate almost exactly, so anything under
-it means dropped frames. Real-time recorders are variable rate and legitimately
-land well below their timebase: `screencapture` averaged 38 fps against a 60 fps
-timebase in one measurement. Watch instead for change-aware sampling, which drops
-much further. Peekaboo's live capture kept 1 frame across 4 seconds on a static
-region. Treat single-digit effective fps as a sampled file rather than a rate
-below the timebase.
-
-A file built from held frames, such as an encoded screencast, reports its target
-rate however wrong its timing is. Compare its duration with the wall-clock time
-it recorded instead.
-
-```bash
-ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames \
-  -show_entries format=duration,size -of default=noprint_wrappers=1 out/demo.mp4
-```
+Use frame count divided by duration as a rough cross-check. Held frames
+can preserve the target rate while the action drifts. Compare elapsed
+capture time with the intended edit and decoded event times. A low rate
+alone can be legitimate for a static scene or variable-rate capture.
 
 ## Never capture the wrong pixels
 

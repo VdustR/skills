@@ -24,6 +24,11 @@ asset, sample or generated output. Retain source links, license evidence and
 required credits. Replace unclear material. Stay within authorization for
 costs, installations, external processing and publication.
 
+For composition, synthesis or mix decisions, read the
+[cue and mix guide](references/mixing.md). Compare alternatives at matched
+loudness. If you cannot listen, leave the choice pending and say so.
+Loudness alone cannot establish a creative preference.
+
 ## Interactive sound
 
 For integration, follow the existing engine and mixer conventions and check
