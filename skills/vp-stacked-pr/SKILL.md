@@ -8,6 +8,12 @@ description: >-
 
 # Stacked Pull Requests
 
+Use a stack for existing dependencies or when separately delivered changes
+must land in order. Keep one independently verifiable behavior in one PR
+unless a delivery constraint requires separation. Avoid creating layers
+just to shorten diffs. Verify each layer on its base and the combined
+behavior end to end. Preserve all required reviews and approvals.
+
 Identify the host from `git remote -v`. Check each layer's head and base
 repositories, branches, tips, dependencies, and remote registration. A fork
 flag alone cannot establish whether two branches belong to different repos.
