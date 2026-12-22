@@ -12,6 +12,12 @@ Restate the original concern as a concrete behavioral or maintainability claim.
 Check whether the current implementation addresses that claim, merely changes
 the referenced line, or makes the concern obsolete.
 
+Compare the last reviewed revision with the current head. Focus on unresolved
+concerns, changes, new evidence, and risks to affected paths, including
+unchanged callers. For a behavior fix, trace the original trigger to the
+observable result. Broaden review when the baseline is missing or invalid,
+or when required by policy.
+
 Classify:
 
 - resolved with evidence;

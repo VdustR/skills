@@ -109,16 +109,11 @@ choosing the handling boundary or classification rule.
 
 ### Plan delivery units
 
-Decide how the change ships before the first edit: as one unit or as an
-ordered sequence of units. Neither is the default. Split when units are
-independently deployable and valuable, when review routing differs between
-parts, or when the repository documents a size or review cap. Do not split
-when the parts only make sense merged together within minutes, when splitting
-would require compatibility layers or flags invented solely to pass a size
-gate, when a reviewer must judge the whole design at once, or when each merge
-triggers a costly deploy or release in that repository. The reasons, the
-invariants, and the record format are in
-[references/delivery-units.md](references/delivery-units.md).
+Default to one PR for the smallest complete behavior you can verify
+independently. Keep implementation, integration, and tests together. Split
+only for a concrete delivery need or a binding requirement. Smaller diffs
+and different review routes alone do not justify repeating review.
+See [delivery units](references/delivery-units.md) for boundaries and evidence.
 
 Whatever the decision: every unit stands alone on the base branch; files are
 never renamed, moved, or restructured to escape a review control; a sequence
@@ -142,8 +137,13 @@ change. Preserve unrelated user work and avoid opportunistic fixes.
 ### Verify
 
 Verify the change against the reproduction or established premises and
-relevant tests, checks, builds, or real behavior. Before repeating an
-expensive or end-to-end run, name the new question, changed condition, or
+relevant tests, checks, builds, or real behavior. Trace the acceptance case
+from its trigger through the changed boundaries to the observable outcome.
+Record end-to-end evidence and identify any unverified link. Keep required
+acceptance gates open until the evidence satisfies them.
+
+Before repeating an expensive or end-to-end run, name the new question,
+changed condition, or
 invalidated evidence; use `vp-minimal-repro` to isolate an uncertain premise
 rather than rebuild the feature to rediscover it. Reuse observations while
 their versions, environment, relevant code, and conditions still apply.
@@ -277,9 +277,12 @@ Required reviews remain blocking. Route actionable feedback through
 
 ### Reconcile
 
-When the diff or evidence changes, repeat the affected self-review and check
-the saved description again under Publish for review. Update stale claims
-without toggling Draft status just to repeat the review.
+After the initial full review, compare with the last reviewed revision.
+Focus on changes, unresolved findings, affected behavior, new evidence, and
+new risks. Expand review when the baseline is unreliable, assumptions no
+longer hold, or policy requires it. Recheck the saved description under
+Publish for review. Update stale claims without toggling Draft status just
+to repeat the review.
 
 After the last mutation, including Ready, a PR description edit, a reply,
 fix, push, or thread resolution, reconcile again. When the repository

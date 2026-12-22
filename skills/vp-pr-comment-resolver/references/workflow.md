@@ -46,7 +46,10 @@ original feedback.
 Before editing, verify the local checkout matches the recorded PR head or create
 a safe matching checkout with the required authorization. If the head changed
 since retrieval, refresh the queue. Apply focused fixes, run proportionate
-verification, inspect the complete diff, and commit only when authorized.
+verification, inspect the complete fix diff, and commit only when authorized.
+Verify the reported behavior end to end. Focus follow-up on changes since
+the last review, unresolved findings, and newly exposed risks. Expand as
+needed when prior evidence is missing or invalid. Preserve required reviews.
 
 For fixes, push only when authorized and verify the PR's remote head contains the
 commit before replying or resolving. If the fix is not on the PR head, leave the
