@@ -221,6 +221,10 @@ Decide whether a local service needs a public tunnel, gate the exposure, and cho
 
 Implement and review TypeScript, verify runtime and API contracts, diagnose costly types, or configure isolated projects, builds, strictest, caches, and complete coverage.
 
+### vp-visual-guide
+
+Help newcomers find controls and recognize results with screenshot guides that work on phones.
+
 ## Development
 
 Skills live under `skills/vp-<skill-name>/` and each skill must include `SKILL.md` with valid `name` and `description` frontmatter.

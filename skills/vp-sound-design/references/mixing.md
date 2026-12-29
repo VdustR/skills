@@ -4,6 +4,11 @@ Give music a job across time, such as sustaining uncertainty through a
 pause. Give an effect a specific event, material and distance. If both
 announce the same gesture, try dropping one. Keep deliberate silence.
 
+Follow the rhythm of the story. Make room for what matters by reducing
+or dropping the competing layer. A run of actions can carry the rhythm
+while the music drops out, or an effect can give way to a key word.
+Listen through the transition in the final export to check what stands out.
+
 ## Make an editable take
 
 For a procedural score, sketch a motif as pitch, beat, length and velocity.
