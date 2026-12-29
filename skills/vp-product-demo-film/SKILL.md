@@ -88,10 +88,10 @@ guarantee was verified.
 Use the [script and timeline guide](references/timeline.md) to confirm
 the script, align picture and sound, and reproduce each language version.
 
-Write a short sequence of causal beats: the user's request, the obstacle,
-the product's intervention, and the resulting task outcome. Show the product
-where the value happens. If a helper unblocks another app, show the blocked
-task and the handoff rather than spending the film on unrelated app chrome.
+Show what someone is trying to do and why the obstacle matters in that
+situation. Follow the same task through the product action to the outcome.
+If a helper unblocks another app, show the blocked task and the handoff
+rather than spending the film on unrelated app chrome.
 
 Open on the task or its problem, with visible motion from the first
 second. Time the first sound or deliberate silence to that moment.
@@ -114,7 +114,9 @@ text cards when the requested film depends on seeing the product being used.
 For example, an invented inventory assistant receives "Find the missing order,"
 encounters a workspace choice, selects the authorized workspace, and reveals
 the order. The camera follows the choice and result; a character's relief
-follows the result. Decorative movement alone does not communicate the change.
+follows the result. If it suits the tone, exaggerate the frustration or
+relief in an animated cutaway. Keep it visibly separate from real operation
+so viewers can tell which steps, timing, and results the product delivers.
 
 When the film introduces the user's own product, record the real interface in
 a seeded non-production environment rather than drawing a mock of it. Real

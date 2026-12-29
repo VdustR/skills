@@ -1,0 +1,4 @@
+interface:
+  display_name: "VP Visual Guide"
+  short_description: "Help newcomers find controls and verify results"
+  default_prompt: "Use $vp-visual-guide to show how to reach the control and recognize the result with safe screenshots that read well on a phone."
