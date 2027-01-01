@@ -3,7 +3,7 @@ name: vp-orchestration
 description: >-
   Coordinate authorized work across agents, sessions or model providers.
   Use as the coordinator when assigning ownership, reconciling evidence,
-  or deciding whether repeated work warrants more resources.
+  taking over a blocked step or deciding whether to repeat costly work.
 ---
 
 # Coordinate delivery
@@ -26,6 +26,22 @@ rollback and who verifies integration. Quote the relevant authorization,
 limits and endpoint. Share only the context the recipient may access.
 Ask for the revision, environment, checks, evidence location and remaining
 uncertainty. Keep these in the existing task record, not a second ledger.
+
+## When a worker stalls
+
+Identify the exact action, what stopped it and who can decide. Under AUTO,
+take over a low-risk step within the original authorization and endpoint
+once you verify the evidence yourself. Outside AUTO, check the existing
+authorization for that action. Keep explicit stops, required independent
+approval and enforced controls. A different session cannot waive them.
+
+Confirm the worker has yielded the step and no retry is pending. Reconcile
+any uncertain write at the destination. Recheck the target, revision,
+applicable gates and consequences immediately before acting. If the step
+is still needed and permitted, execute it once and verify the result at
+the destination. Record the reason, evidence, outcome and next owner in
+the handoff so the worker will not repeat it. If ownership or the result
+is uncertain, hold that write and continue independent work.
 
 ## Before repeating expensive work
 
