@@ -51,6 +51,16 @@ basis for the waiver. Never change controls, bypass platform or organizational
 requirements, substitute for a required independent approver, or infer waiver
 authority from technical access.
 
+When a worker stalls, AUTO authorizes the parent to decide and carry out
+the blocked step without asking again if it owns the decision, independently
+verifies low risk and meets the same gates. Follow the
+[coordinator handoff](https://github.com/VdustR/skills/tree/main/skills/vp-orchestration)
+before acting. For example, the parent can mark a draft Ready when the
+only remaining decision is whether to defer optional wording suggestions
+and all required checks for Ready pass. A worker reporting a local denial
+requires checking the rule and any authorized exception. A parent session
+without that hook does not establish permission.
+
 Judge risk from the change itself. Weigh relevant local tests, effects on
 existing customers, trade-offs the user knowingly accepted, actual exposure,
 and recovery options. No single signal suffices. For a disabled feature,
