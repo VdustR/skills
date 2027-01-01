@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Coordination"
+  short_description: "Coordinate owners, evidence and shared resource use"
+  default_prompt: "Use $vp-orchestration to coordinate authorized work, verify handoffs and decide which checks justify further cost."
