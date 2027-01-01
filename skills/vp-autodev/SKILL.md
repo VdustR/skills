@@ -215,8 +215,9 @@ that repository's convention instead of a universal mapping. Re-check that a
 positive signal applies to the current head. Keep the run in progress while
 expected CI or bot feedback is pending. For all pass, wait for every applicable
 PR CI check, including advisory checks that run. For merge and release, use
-the repository's evidenced exceptions under integrate. Pending CI is an
-active wait, not a reason to hand control back to the user or evidence that
+the repository's evidenced exceptions under integrate. For delegated work, retain the owner through feedback or confirm a
+[handoff](https://github.com/VdustR/skills/tree/main/skills/vp-orchestration)
+with a working resume path. Pending CI is an active wait, not a reason to hand control back to the user or evidence that
 a gate passed. Fix in-scope failures and actionable feedback, verify, and
 repeat observation on the new head until the selected endpoint's gates pass.
 Use repository rules for successful skips or neutral outcomes. Persistent

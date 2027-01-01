@@ -27,6 +27,21 @@ limits and endpoint. Share only the context the recipient may access.
 Ask for the revision, environment, checks, evidence location and remaining
 uncertainty. Keep these in the existing task record, not a second ledger.
 
+## While waiting for feedback
+
+Keep one owner through the agreed endpoint. A push, a pending check or a
+question is a progress update. Use a resumable wait for the event that
+can change the decision. Before closing an assignment early, confirm who
+accepted the remaining work, what will wake them and what they should
+read first. Respect explicit stops and host limits without keeping a
+model busy.
+
+On wake, match the event to the active assignment, revision and finding.
+Coalesce duplicate notifications. Continue the current assignment when
+possible. If it ended, resume the saved conversation with the changes
+since handoff. Start fresh only when authorized and necessary. Record
+which occurred before attributing cost to a restart.
+
 ## When a worker stalls
 
 Identify the exact action, what stopped it and who can decide. Under AUTO,
