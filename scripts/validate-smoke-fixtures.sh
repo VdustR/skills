@@ -51,6 +51,7 @@ required_skills=(
   "vp-issue-investigator"
   "vp-review-refiner"
   "vp-autodev"
+  "vp-orchestration"
   "vp-minimal-repro"
   "vp-skills"
   "vp-pr-comment-resolver"

@@ -138,6 +138,10 @@ Cleanly uninstall macOS applications with research-backed residual file cleanup.
 
 Reduce an observed failure to a reproduction that fails on demand, and rebuild it standalone when it has to be shared.
 
+### vp-orchestration
+
+Coordinate agent ownership, evidence reuse, resource decisions and handoffs.
+
 ### vp-pixel-art
 
 Create, reconstruct, adapt, edit, and review native-grid pixel artwork with

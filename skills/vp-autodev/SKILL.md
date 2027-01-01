@@ -107,6 +107,13 @@ error-filtering changes, read
 [references/failure-diagnosis.md](references/failure-diagnosis.md) before
 choosing the handling boundary or classification rule.
 
+Before implementing a change that relies on mutable state or an external
+contract, name the condition that must hold at each consequential action.
+Trace every path that relies on it, including retries. Identify what can
+invalidate earlier evidence, where to prevent the failure, and how to
+detect an uncertain result without repeating the action. Exercise a
+counterexample and a valid case at the earliest reliable boundary.
+
 ### Plan delivery units
 
 Default to one PR for the smallest complete behavior you can verify
@@ -397,6 +404,8 @@ Record each repository's own rules, delivery brief, dependencies, risk of shippi
 alone or failing, rollback, and verification gates. Ask first about material risk or
 missing or incompatible rollbacks. Put irreversible legs last.
 
+When coordinating multiple owners, use [`vp-orchestration`](https://github.com/VdustR/skills/tree/main/skills/vp-orchestration)
+for assignment, evidence reuse and shared resource decisions.
 Use a separate session or delegate per other repository. Record ownership,
 reporting, and separate archive authority in the
 [coordination brief](references/cross-repository.md#coordinate-by-assignment).
@@ -479,6 +488,13 @@ automated review only when the user or repository procedure calls for it.
 With `vp-pr-comment-resolver`, reopen only decisions affected by new feedback.
 Defer unrelated changes and preference-only refactors. Pause for severe risk,
 a material product or architecture choice, or substantial scope or cost growth.
+
+Count corrections by the failed assumption across paths and reviewers.
+When a finding exposes a shared cause, check sibling paths before pushing
+the fix. If the same failure recurs, require a distinguishing check before
+another expensive run. Reuse valid results and keep required final checks.
+Judge cost against verified progress across delegates. When usage data is
+unavailable, report repeated work separately from quota consumption.
 
 Respect the user's iteration limit. After two unsuccessful corrections to the
 same finding, record the shared assumption and test what would disprove it.
